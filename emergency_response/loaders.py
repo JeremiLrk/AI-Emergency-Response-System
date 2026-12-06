@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from math import isfinite, isclose
 
-from .models import (Node, Road, Responder, Incident, RoadReport,
+from .models import (Node, Road, Responder, Incident, Shift, RoadReport,
                      TrafficObservation, Scenario, ROAD_STATUSES, TRAFFIC_LEVELS,
                      WEATHER, SOURCES, PRIORITIES, CAPABILITIES)
 
@@ -359,8 +359,43 @@ def validate_traffic_probabilities(data):
         _matrix(data[table], TRAFFIC_LEVELS, TRAFFIC_LEVELS, table)
 
 
-def load_scenario(directory) -> Scenario:
-    """Load all seven input files from one Scenarios/ScenarioN directory.
+def _parse_skills(value, allowed, context):
+    """Validate semicolon-separated skills and preserve their input order."""
+    skills = tuple(skill.strip() for skill in value.split(";"))
+    if any(not skill for skill in skills):
+        raise ValueError(f"{context}: empty skill")
+    if len(set(skills)) != len(skills):
+        raise ValueError(f"{context}: duplicate skill")
+    for skill in skills:
+        _choice(skill, allowed, context)
+    return skills
+
+
+def _load_shifts(path, responder_ids) -> tuple[Shift, ...]:
+    """Load sorted, nonoverlapping duty intervals without changing availability."""
+    columns = {"responder_id", "shift_start", "shift_end"}
+    entries = []
+    for index, row in enumerate(read_csv(path, columns=columns), 2):
+        context = f"{path.name} record {index}"
+        responder_id = _choice(row["responder_id"], responder_ids, context)
+        start = _number(row["shift_start"], f"{context} shift_start", minimum=0)
+        end = _number(row["shift_end"], f"{context} shift_end", minimum=0)
+        if end <= start:
+            raise ValueError(f"{context}: shift_end must be greater than shift_start")
+        entries.append((Shift(responder_id, start, end), index))
+
+    entries.sort(key=lambda entry: (entry[0].responder_id, entry[0].start, entry[0].end))
+    for (previous, previous_row), (current, current_row) in zip(entries, entries[1:]):
+        if previous.responder_id == current.responder_id and current.start < previous.end:
+            raise ValueError(
+                f"{path.name}: overlapping shifts for {current.responder_id} "
+                f"in records {previous_row} and {current_row}"
+            )
+    return tuple(shift for shift, _ in entries)
+
+
+def load_scenario(directory, *, part2=False) -> Scenario:
+    """Load the seven Part 1 files and, in Part 2 mode, the shift roster.
 
     Returns a typed Scenario with directed roads, all incident input records,
     source-specific road reports, sorted per-road traffic histories, validated
@@ -382,8 +417,9 @@ def load_scenario(directory) -> Scenario:
         csv.Error: Input contains malformed CSV syntax.
 
     Parameters:
-        directory: str or pathlib-compatible directory containing the seven expected
-            ScenarioN input files.
+        directory: str or pathlib-compatible directory containing the scenario files.
+        part2: Require shifts.csv and accept sets of skills in incident rows. Responder
+            skill lists are authoritative within the known vocabulary, regardless of type.
 
     Preconditions:
         directory must be accessible and contain the required readable UTF-8 files.
@@ -401,6 +437,9 @@ def load_scenario(directory) -> Scenario:
     """
     # 1. Load nodes first so every later location/road reference can be checked.
     root = Path(directory)
+    shift_path = root / "shifts.csv"
+    if not part2 and shift_path.exists():
+        raise ValueError("shifts.csv: use part2=True to load this roster")
     data = read_json(root / "city_graph.json")
     _fields(data, {"nodes", "roads"}, "city_graph.json")
     if not isinstance(data["nodes"], list) or not data["nodes"] or not isinstance(data["roads"], list):
@@ -430,17 +469,15 @@ def load_scenario(directory) -> Scenario:
 
     # 3. Parse initial responder state; do not expand capabilities from type alone.
     responders, ids = [], set()
+    all_capabilities = set().union(*CAPABILITIES.values())
     columns = {"responder_id", "type", "start_location", "capabilities", "availability", "time_until_available"}
     for index, item in enumerate(read_csv(root / "responders.csv", columns=columns), 2):
         context = f"responders.csv record {index}"
         responder_id = _text(item["responder_id"], context)
         _unique(responder_id, ids, context)
         kind = _choice(item["type"], CAPABILITIES, context)
-        capabilities = item["capabilities"].split(";")
-        if len(set(capabilities)) != len(capabilities):
-            raise ValueError(f"{context}: duplicate capabilities")
-        for capability in capabilities:
-            _choice(capability, CAPABILITIES[kind], context)
+        allowed = all_capabilities if part2 else CAPABILITIES[kind]
+        capabilities = _parse_skills(item["capabilities"], allowed, f"{context} capabilities")
         availability = _choice(item["availability"], {"Available", "Busy"}, context)
         remaining = _number(item["time_until_available"], context, minimum=0)
         if availability == "Available" and remaining != 0:
@@ -449,25 +486,53 @@ def load_scenario(directory) -> Scenario:
                                     _choice(item["start_location"], node_ids, context),
                                     frozenset(capabilities), availability, remaining))
 
+    # Validate roster references once all responder IDs are known.
+    warnings = []
+    shifts = _load_shifts(shift_path, ids) if part2 else None
+    if shifts is not None:
+        responders_with_shifts = {shift.responder_id for shift in shifts}
+        for responder_id in sorted(ids - responders_with_shifts):
+            warnings.append(f"{responder_id}: no shifts in shifts.csv; off duty throughout")
+    roster_skills = set().union(*(responder.capabilities for responder in responders))
+    if shifts is not None:
+        scheduled_skills = set().union(*(responder.capabilities for responder in responders
+                                         if responder.id in responders_with_shifts))
+
     # 4. Parse the incident stream, retaining future records without releasing them.
-    incidents, ids, warnings = [], set(), []
-    all_capabilities = set().union(*CAPABILITIES.values())
+    incidents, ids = [], set()
     columns = {"incident_id", "location", "priority", "deadline", "required_capability", "timestamp", "time_required"}
     for index, item in enumerate(read_csv(root / "incidents.csv", columns=columns), 2):
         context = f"incidents.csv record {index}"
         incident_id = _text(item["incident_id"], context)
         _unique(incident_id, ids, context)
+        required = item["required_capability"]
+        skill_context = f"{context} required_capability"
+        if part2:
+            required = ";".join(_parse_skills(required, all_capabilities, skill_context))
+        else:
+            required = _choice(required, all_capabilities, skill_context)
         incident = Incident(incident_id, _choice(item["location"], node_ids, context),
                             _choice(item["priority"], PRIORITIES, context),
                             _number(item["deadline"], context, minimum=0),
-                            _choice(item["required_capability"], all_capabilities, context),
+                            required,
                             _number(item["timestamp"], context, minimum=0),
                             _number(item["time_required"], context, minimum=0))
         # Structurally valid but infeasible incidents should remain visible in the audit.
         if incident.deadline < incident.timestamp:
             warnings.append(f"{incident.id}: deadline precedes release; cannot be handled on time")
-        if not any(incident.required_capability in r.capabilities for r in responders):
-            warnings.append(f"{incident.id}: no qualified responder in this scenario")
+        required_skills = incident.required_capabilities
+        missing_skills = required_skills - roster_skills
+        if missing_skills:
+            if part2:
+                warnings.append(f"{incident.id}: skills absent from responder roster: "
+                                f"{', '.join(sorted(missing_skills))}")
+            else:
+                warnings.append(f"{incident.id}: no qualified responder in this scenario")
+        if shifts is not None:
+            unscheduled_skills = (required_skills & roster_skills) - scheduled_skills
+            if unscheduled_skills:
+                warnings.append(f"{incident.id}: skills held only by responders with no scheduled shifts: "
+                                f"{', '.join(sorted(unscheduled_skills))}")
         incidents.append(incident)
 
     # 5. Reports are time-zero evidence with known weather local to their directed road.
@@ -521,4 +586,5 @@ def load_scenario(directory) -> Scenario:
     # Return stable input records; timestamp sorting does not expose incidents early.
     return Scenario(root.resolve(), tuple(nodes), tuple(roads), tuple(responders),
                     tuple(sorted(incidents, key=lambda incident: (incident.timestamp, incident.id))),
-                    tuple(reports), history, road_probabilities, traffic_probabilities, tuple(warnings))
+                    tuple(reports), history, road_probabilities, traffic_probabilities,
+                    tuple(warnings), shifts=shifts)

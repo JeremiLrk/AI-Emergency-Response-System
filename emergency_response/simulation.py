@@ -5,6 +5,7 @@ immediate batch. The engine validates it independently and commits atomically.
 All releases/completions/arrivals at a time are applied before a decision. New
 zero-duration events are drained before deadline expiry at that same time.
 """
+from collections import defaultdict
 from dataclasses import dataclass, replace
 from heapq import heappop, heappush
 from itertools import count
@@ -15,7 +16,10 @@ from .graph import Graph
 from .models import Scenario
 from .search import ucs
 from .simulation_models import (AssignmentRequest, AssignmentRecord, Candidate,
-    DecisionSnapshot, IncidentView, ResponderView, SimulationEvent, SimulationResult)
+    DecisionSnapshot, IncidentView, ResponderView, SimulationEvent, SimulationResult,
+    TeamCandidate, TeamMember)
+from .team_generation import minimal_teams
+from .traffic_routing import TrafficRouter
 
 
 def _time(value, name):
@@ -47,6 +51,99 @@ def _add_time(start, duration):
     if not isfinite(result) or (duration > 0 and result <= start):
         raise ValueError("Simulation time advance is not representable")
     return result
+
+
+def _check_route(graph, route, start, goal):
+    """Check injected route endpoints and duration against the original graph."""
+    if (not route.nodes or route.nodes[0] != start or route.nodes[-1] != goal
+            or len(route.nodes) != len(route.roads)+1):
+        raise ValueError("Planner returned invalid route endpoints/shape")
+    seconds = 0.0
+    for a, b, road_id in zip(route.nodes, route.nodes[1:], route.roads):
+        edges = [e for e in graph.neighbors(a) if e.target == b and e.road_id == road_id]
+        if len(edges) != 1:
+            raise ValueError("Planner returned unknown/ambiguous directed edge")
+        seconds += edges[0].seconds
+    if not isfinite(seconds) or route.seconds != seconds:
+        raise ValueError("Planner duration must equal original graph travel seconds")
+
+
+class _CandidateRoutes:
+    """Reuse fixed-graph routes within one decision, never across policy states."""
+
+    def __init__(self, graph, now, strict, route_planner):
+        self.graph = graph
+        self.now = now
+        self.strict = strict
+        self.route_planner = route_planner
+        self.shortest = {}
+        self.traffic_routes = {}
+
+    def _ucs(self, start, goal):
+        key = (start, goal)
+        if key not in self.shortest:
+            self.shortest[key] = ucs(self.graph, start, goal)
+        return self.shortest[key]
+
+    def route_to(self, start, goal, deadline):
+        if self.route_planner is None:
+            return self._ucs(start, goal)
+
+        budget = max(0.0, deadline - self.now) if self.strict else None
+        key = (start, goal, budget)
+        # An injected callback may be stateful. Cache only the known built-in policy.
+        cacheable = type(self.route_planner) is TrafficRouter
+        if cacheable and key in self.traffic_routes:
+            route = self.traffic_routes[key]
+        else:
+            route = self.route_planner(self.graph, start, goal, max_seconds=budget)
+            if route is not None:
+                _check_route(self.graph, route, start, goal)
+            if cacheable:
+                self.traffic_routes[key] = route
+        # Budget subtraction can round down. The absolute arrival check wins.
+        if self.strict and (route is None or _add_time(self.now, route.seconds) > deadline):
+            return self._ucs(start, goal)
+        return route
+
+
+def build_team_candidates(snapshot, graph, *, route_planner=None) -> tuple[TeamCandidate, ...]:
+    """Preview feasible teams from an immutable decision view and a fixed graph.
+
+    Routes are reused within this preview. A custom route planner must treat the
+    graph as read-only. This preview neither updates the snapshot nor dispatches.
+    """
+    now = snapshot.time
+    routes = _CandidateRoutes(graph, now, snapshot.strict_deadlines, route_planner)
+    responders = sorted((r for r in snapshot.responders if r.can_dispatch), key=lambda r: r.id)
+    candidates = []
+    for view in sorted(snapshot.incidents, key=lambda view: view.incident.id):
+        incident = view.incident
+        if view.status != "pending" or incident.timestamp > now:
+            continue
+        required = incident.required_capabilities
+        relevant = [(r, r.capabilities & required) for r in responders]
+        if not required <= set().union(*(skills for _, skills in relevant)):
+            continue
+        members = []
+        for responder, skills in relevant:
+            if not skills:
+                continue
+            route = routes.route_to(responder.location, incident.location, incident.deadline)
+            if route is None:
+                continue
+            arrival = _add_time(now, route.seconds)
+            if snapshot.strict_deadlines and arrival > incident.deadline:
+                continue
+            members.append(TeamMember(responder.id, skills, route, arrival))
+        for team in minimal_teams(required, tuple(members)):
+            arrival = max(member.arrival_time for member in team)
+            completion = _add_time(arrival, incident.time_required)
+            candidates.append(TeamCandidate(
+                incident.id, team, now, arrival, arrival - incident.timestamp,
+                completion, completion - now, arrival <= incident.deadline,
+            ))
+    return tuple(candidates)
 
 
 @dataclass
@@ -110,6 +207,11 @@ class _Simulator:
         self.inputs = {i.id: i for i in scenario.incidents}
         if len(self.inputs) != len(scenario.incidents):
             raise ValueError("Duplicate incident IDs")
+        if any(len(i.required_capabilities) != 1 for i in scenario.incidents):
+            raise ValueError("Simulation supports only single-skill incidents until team dispatch is implemented")
+        self.shifts_by_responder = defaultdict(list)
+        for shift in scenario.shifts or ():
+            self.shifts_by_responder[shift.responder_id].append(shift)
         self.responders = {}
         nodes = {n.id for n in scenario.nodes}
         if len(nodes) != len(scenario.nodes) or any(n not in graph for n in nodes):
@@ -133,10 +235,16 @@ class _Simulator:
             busy = responder.availability == "Busy"
             view = ResponderView(responder.id, responder.capabilities,
                 "initially_busy" if busy else "available",
-                None if busy else responder.start_location, ready, None)
+                None if busy else responder.start_location, ready, None,
+                on_duty=scenario.shifts is None)
             self.responders[responder.id] = _ResponderState(view, responder.start_location)
             if busy:
                 self._schedule(ready, "initial_available", responder.id)
+            shifts = self.shifts_by_responder.get(responder.id, ())
+            # A shared end/start of adjacent shifts is continuous duty.
+            boundaries = {shift.start for shift in shifts} ^ {shift.end for shift in shifts}
+            for time in sorted(boundaries):
+                self._schedule(time, "shift_boundary", responder.id)
         for incident in scenario.incidents:
             if incident.location not in nodes:
                 raise ValueError("Incident location outside scenario")
@@ -190,6 +298,11 @@ class _Simulator:
                 self._deadline(entity)
             else:
                 self._schedule(incident.deadline, "deadline", entity)
+        elif kind == "shift_boundary":
+            state = self.responders[entity]
+            on_duty = any(shift.contains(self.now) for shift in self.shifts_by_responder[entity])
+            state.view = replace(state.view, on_duty=on_duty)
+            self._event("shift_start" if on_duty else "shift_end", responder=entity)
         elif kind == "initial_available":
             state = self.responders[entity]
             state.view = replace(state.view, status="available", location=state.start)
@@ -228,30 +341,18 @@ class _Simulator:
         candidates = []
         responders = tuple(self.responders[key].view for key in sorted(self.responders))
         incidents = tuple(self.revealed[key] for key in sorted(self.revealed))
+        pending = tuple(view.incident for view in incidents if view.status == "pending")
+        routes = _CandidateRoutes(self.graph, self.now, self.strict, self.route_planner)
         for responder in responders:
-            for view in incidents:
-                incident = view.incident
-                if view.status != "pending":
-                    continue
-                if incident.required_capability not in responder.capabilities:
+            for incident in pending:
+                if not incident.required_capabilities <= responder.capabilities:
                     record_check(checks, responder, incident, "lacks_capability")
                     continue
-                if responder.status != "available":
-                    record_check(checks, responder, incident, "busy")
+                if not responder.can_dispatch:
+                    reason = "busy" if responder.on_duty else "off_duty"
+                    record_check(checks, responder, incident, reason)
                     continue
-                if self.route_planner is None:
-                    route = ucs(self.graph, responder.location, incident.location)
-                else:
-                    budget = max(0.0, incident.deadline-self.now) if self.strict else None
-                    route = self.route_planner(self.graph, responder.location,
-                                              incident.location, max_seconds=budget)
-                    if route is not None:
-                        self._check_route(route, responder.location, incident.location)
-                    # Subtraction can round a duration budget below a feasible
-                    # shortest path. The simulator's absolute arrival check wins.
-                    if self.strict and (route is None or
-                            _add_time(self.now, route.seconds) > incident.deadline):
-                        route = ucs(self.graph, responder.location, incident.location)
+                route = routes.route_to(responder.location, incident.location, incident.deadline)
                 if route is None:
                     record_check(checks, responder, incident, "no_route", route_exists=False)
                     continue
@@ -266,26 +367,6 @@ class _Simulator:
                 completion = _add_time(arrival, incident.time_required)
                 candidates.append(Candidate(responder.id, incident.id, route, arrival, completion, on_time))
         return DecisionSnapshot(self.now, responders, incidents, tuple(candidates), self.strict)
-
-    def _check_route(self, route, start, goal):
-        """Check injected route duration against original graph costs.
-
-        Parameters: route is a planner result; start/goal are candidate endpoints.
-        Preconditions: fixed graph; road identifiers identify directed edges.
-        Postconditions: returns None or raises ValueError for invented edges,
-            endpoints or duration. Exposure can never substitute for travel time.
-        """
-        if (not route.nodes or route.nodes[0] != start or route.nodes[-1] != goal
-                or len(route.nodes) != len(route.roads)+1):
-            raise ValueError("Planner returned invalid route endpoints/shape")
-        seconds = 0.0
-        for a, b, road_id in zip(route.nodes, route.nodes[1:], route.roads):
-            edges = [e for e in self.graph.neighbors(a) if e.target == b and e.road_id == road_id]
-            if len(edges) != 1:
-                raise ValueError("Planner returned unknown/ambiguous directed edge")
-            seconds += edges[0].seconds
-        if not isfinite(seconds) or route.seconds != seconds:
-            raise ValueError("Planner duration must equal original graph travel seconds")
 
     def _dispatch(self, snapshot):
         """Validate a proposed batch completely before committing any assignment.
@@ -373,12 +454,20 @@ class _Simulator:
             deadlines = set()
             while True:
                 # This loop also drains arrival->completion chains of zero duration.
+                shift_only = True
                 while self.queue and self.queue[0][0] == self.now:
                     _, _, kind, entity = heappop(self.queue)
+                    shift_only = shift_only and kind == "shift_boundary"
                     if kind == "deadline":
                         deadlines.add(entity)
                     else:
                         self._apply(kind, entity)
+                # Boundaries still update duty and the event log when we skip a decision.
+                if shift_only and (
+                    not any(view.status == "pending" for view in self.revealed.values())
+                    or not any(state.view.can_dispatch for state in self.responders.values())
+                ):
+                    break
                 checks = [] if self.record_diagnostics else None
                 snapshot = self._snapshot(checks)
                 before = len(self.assignments)
@@ -436,7 +525,8 @@ def simulate(scenario: Scenario, graph: Graph, dispatcher, *, strict_deadlines=T
             unhandled explanations; False disables this observer for comparisons.
             No extra routes or allocations are computed in either mode.
         decision_times: Optional explicit nonnegative wake-ups for scripted tests;
-            normal releases/arrivals/completions/deadlines already trigger decisions.
+            releases, arrivals, completions, deadlines and useful shift boundaries
+            trigger decisions automatically.
         route_planner: Optional independent routing callable; None preserves UCS.
             Strict mode caps selected travel at the remaining arrival budget.
             Returned durations are checked against graph costs; historical exposure

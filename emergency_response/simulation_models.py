@@ -34,12 +34,13 @@ class ResponderView:
     Parameters:
         id: Responder identifier.
         capabilities: Explicit immutable capability set.
-        status: initially_busy, available, travelling or treating.
+        status: initially_busy, available (free), travelling or treating.
         location: Current node when available/treating; None when travelling or
             initially busy with an unknown pre-existing job position.
         available_at: Initial readiness or current modeled job completion time;
             may be in the past for an idle responder.
         incident_id: Committed incident ID, or None for idle/initially busy state.
+        on_duty: Whether a shift is active. Legacy inputs have no duty restrictions.
     Preconditions:
         Direct construction assumes consistent values; the simulator maintains them.
     Postconditions:
@@ -51,6 +52,12 @@ class ResponderView:
     location: str | None
     available_at: float
     incident_id: str | None
+    on_duty: bool = True
+
+    @property
+    def can_dispatch(self) -> bool:
+        """A new assignment requires both active duty and freedom from work."""
+        return self.on_duty and self.status == "available"
 
 
 @dataclass(frozen=True)
@@ -101,6 +108,30 @@ class Candidate:
     route: Route
     arrival_time: float
     completion_time: float
+    on_time: bool
+
+
+@dataclass(frozen=True)
+class TeamMember:
+    """One routed responder's contribution to a proposed team."""
+
+    responder_id: str
+    skills: frozenset[str]
+    route: Route
+    arrival_time: float  # Absolute time when this member reaches the incident.
+
+
+@dataclass(frozen=True)
+class TeamCandidate:
+    """An inclusion-minimal team proposed for simultaneous dispatch."""
+
+    incident_id: str
+    members: tuple[TeamMember, ...]  # Sorted by responder ID.
+    departure_time: float  # Absolute dispatch time of every member.
+    arrival_time: float  # Absolute time when all required skills are on scene.
+    response_time: float  # Release to full coverage, including dispatch waiting.
+    completion_time: float  # Absolute time when treatment ends.
+    occupation_time: float  # Dispatch to completion, for each member.
     on_time: bool
 
 
@@ -158,8 +189,8 @@ class SimulationEvent:
 
     Parameters:
         time: Absolute modeled event time.
-        kind: release, initial_available, dispatch, arrival, completion,
-            deadline_missed or closed_unassigned.
+        kind: release, shift_start, shift_end, initial_available, dispatch,
+            arrival, completion, deadline_missed or closed_unassigned.
         responder_id: Affected responder or None.
         incident_id: Affected incident or None.
         message: Human-readable detail, not data used for scheduling.

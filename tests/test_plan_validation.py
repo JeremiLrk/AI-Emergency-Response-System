@@ -11,6 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from emergency_response.models import Shift
 from emergency_response.plan_validation import load_plan, validate_plan
 from test_simulation import fixture, incident, responder
 
@@ -48,6 +49,25 @@ class PlanValidationTests(unittest.TestCase):
         self.assertEqual((report.assignments[0].arrival_time,report.assignments[0].completion_time),(5,7))
         self.assertEqual(report.statistics.average_response_seconds,5)
         self.assertEqual(report.statistics.deadlines_met,1)
+
+    def test_roster_validates_duty_at_dispatch_and_allows_work_after_shift_end(self):
+        # Dispatch at the start is valid even when both arrival and completion
+        # occur after shift end. Before start and at end are off duty.
+        scenario = replace(self.scenario, incidents=(incident(deadline=100),),
+                           shifts=(Shift("R", 2, 4),))
+        report = validate_plan(scenario, [entry(time=2)])
+        self.assertTrue(report.valid)
+        self.assertEqual((report.assignments[0].arrival_time, report.assignments[0].completion_time),
+                         (7, 9))
+        for time in (1, 4):
+            with self.subTest(time=time):
+                rejected = validate_plan(scenario, [entry(time=time)])
+                self.assertEqual({issue.code for issue in rejected.errors}, {"off_duty"})
+
+    def test_empty_roster_disallows_exported_dispatches(self):
+        # A supplied empty roster differs from a legacy scenario with no roster.
+        report = validate_plan(replace(self.scenario, shifts=()), [entry()])
+        self.assertEqual({issue.code for issue in report.errors}, {"off_duty"})
 
     def test_empty_valid_plan_can_have_poor_performance(self):
         report=validate_plan(self.scenario,[])

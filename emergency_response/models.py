@@ -142,8 +142,8 @@ class Responder:
         id: Unique responder identifier in this scenario.
         type: Ambulance, PoliceUnit or FireTruck.
         start_location: Existing node where initial routing starts once ready.
-        capabilities: Nonempty frozenset of explicitly listed capabilities permitted
-            for this type.
+        capabilities: Nonempty frozenset of explicitly listed skills. Part 1
+            limits these by vehicle type; Part 2 uses the supplied skill list.
         availability: Initial Available or Busy status.
         time_until_available: Finite nonnegative remaining duration from time zero, in
             seconds; must be zero when Available.
@@ -200,14 +200,15 @@ class Incident:
         priority: Critical, High, Medium or Low.
         deadline: Finite nonnegative absolute latest arrival time, in seconds; equality
             is allowed in the design.
-        required_capability: Single capability required from an assigned responder.
+        required_capability: One skill or a semicolon-separated list of required
+            skills. Use required_capabilities when checking skill coverage.
         timestamp: Finite nonnegative absolute release/knowledge time in seconds.
         time_required: Finite nonnegative service duration in seconds after arrival.
 
     Preconditions:
         Direct construction does not validate fields. load_scenario checks references,
-        enums and numeric ranges; deadline >= timestamp and presence of a qualified
-        responder are warnings, not guaranteed invariants.
+        enums and numeric ranges; deadline before release and missing skills can
+        produce warnings.
 
     Postconditions:
         Creates a frozen incident record. Does not expose it before release or
@@ -220,6 +221,24 @@ class Incident:
     required_capability: str
     timestamp: float
     time_required: float
+
+    @property
+    def required_capabilities(self) -> frozenset[str]:
+        """Return the required skills as a set, ignoring surrounding whitespace."""
+        return frozenset(skill.strip() for skill in self.required_capability.split(";"))
+
+
+@dataclass(frozen=True)
+class Shift:
+    """One roster interval in absolute simulation seconds, including only its start."""
+
+    responder_id: str
+    start: float
+    end: float
+
+    def contains(self, time: float) -> bool:
+        """Return whether time falls within this half-open interval."""
+        return self.start <= time < self.end
 
 
 @dataclass(frozen=True)
@@ -343,6 +362,8 @@ class Scenario:
             filtered beliefs.
         warnings: Tuple of nonfatal audit messages, such as missing evidence or obvious
             infeasibility.
+        shifts: Sorted roster intervals. None denotes a legacy scenario without a
+            roster; an empty tuple denotes a supplied roster with no intervals.
 
     Preconditions:
         Use load_scenario for validation. Direct dataclass construction assumes all
@@ -363,6 +384,7 @@ class Scenario:
     road_probabilities: dict
     traffic_probabilities: dict
     warnings: tuple[str, ...]
+    shifts: tuple[Shift, ...] | None = None
 
     def known_incidents(self, now):
         """Return incidents released at or before now, in simulation seconds.

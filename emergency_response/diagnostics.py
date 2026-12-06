@@ -13,7 +13,7 @@ class EligibilityCheck:
     Parameters: incident_id/responder_id identify the pair; capabilities are the
         responder's skills; required_capability is the incident's required skill;
         status/location/available_at copy the responder's current view.
-        capable and available record the first two checks. reason is the first
+        capable, available (free) and on_duty are independent. reason is the first
         failing check, or eligible. route_exists, arrival_time and on_time are
         None when no route search was performed. eligible includes deadline policy.
     Preconditions: constructed from the simulator's checks, without extra search.
@@ -33,6 +33,7 @@ class EligibilityCheck:
     arrival_time: float | None = None
     on_time: bool | None = None
     eligible: bool = False
+    on_duty: bool = True
 
 
 @dataclass(frozen=True)
@@ -90,8 +91,8 @@ def record_check(checks, responder, incident, reason, **route_facts):
         checks.append(EligibilityCheck(
             incident.id, responder.id, tuple(sorted(responder.capabilities)), incident.required_capability,
             responder.status, responder.location, responder.available_at,
-            incident.required_capability in responder.capabilities,
-            responder.status == "available", reason, **route_facts))
+            incident.required_capabilities <= responder.capabilities,
+            responder.status == "available", reason, on_duty=responder.on_duty, **route_facts))
 
 
 def explain_unhandled(incidents, histories):
@@ -142,6 +143,8 @@ def render_explanations(explanations):
             lines.append("  Reason: There were no responders.")
         elif not any(c.capable for c in checks):
             lines.append("  Reason: No responder had the required skill.")
+        elif not any(c.capable and c.on_duty for c in checks):
+            lines.append("  Reason: Responders with the right skill were off duty at every check.")
         else:
             lines.append("  Reason: No free responder with the right skill had a usable route.")
 
@@ -164,7 +167,9 @@ def render_explanations(explanations):
         if any(d.allocator_status in {"BUDGET_EXHAUSTED", "UNKNOWN"} and
                any(c.eligible for c in d.checks) for d in e.decisions):
             lines.append("  The solver ran out of time during at least one check with a possible assignment.")
-        if any(c.capable and not c.available for c in checks):
+        if any(c.capable and not c.on_duty for c in checks):
+            lines.append("  During some checks, responders with the right skill were off duty.")
+        if any(c.capable and c.on_duty and not c.available for c in checks):
             lines.append("  During some checks, responders with the right skill were busy.")
         if any(c.reason == "no_route" for c in checks):
             lines.append("  During some checks, no route was allowed by the road rules.")

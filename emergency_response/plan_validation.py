@@ -147,7 +147,7 @@ def validate_plan(scenario, plan, *, routing_policy="baseline", blocked_threshol
         computed Statistics only when valid. Unknown IDs, duplicate incidents, early
         dispatch, missing capability, unavailable units, invalid directed paths,
         rejected roads and invalid numbers/schema are errors. Responders may work
-        again at exact completion, remaining at the incident; initially busy units
+        again at exact completion when on duty, remaining at the incident; initially busy units
         become ready at their supplied start location. Unhandled incidents allowed.
         Does not require shortest routes, good priority decisions or optimal scores;
         cannot establish absence of future-aware reasoning from final output alone.
@@ -163,6 +163,11 @@ def validate_plan(scenario, plan, *, routing_policy="baseline", blocked_threshol
         raise ValueError("Bayesian validation requires a finite blockage threshold in [0,1]")
     responders = {r.id:r for r in scenario.responders}
     incidents = {i.id:i for i in scenario.incidents}
+    if any(len(i.required_capabilities) != 1 for i in incidents.values()):
+        raise ValueError("Plan validation supports only single-skill incidents until team dispatch is implemented")
+    shifts_by_responder = {}
+    for shift in scenario.shifts or ():
+        shifts_by_responder.setdefault(shift.responder_id, []).append(shift)
     nodes = {n.id for n in scenario.nodes}
     roads = {r.key:r for r in scenario.roads}
     if (len(responders) != len(scenario.responders) or len(incidents) != len(scenario.incidents)
@@ -206,12 +211,15 @@ def validate_plan(scenario, plan, *, routing_policy="baseline", blocked_threshol
     locations = {r.id:r.start_location for r in scenario.responders}
     for time, index, row in sorted(entries, key=lambda item:(item[0],item[1])):
         responder, incident = responders[row["responder_id"]], incidents[row["incident_id"]]
-        if incident.required_capability not in responder.capabilities:
+        if not incident.required_capabilities <= responder.capabilities:
             errors.append(PlanIssue(index,"capability","Responder lacks required incident capability"))
         if time < incident.timestamp:
             errors.append(PlanIssue(index,"release","Dispatch precedes incident release"))
         if time < ready[responder.id]:
             errors.append(PlanIssue(index,"availability","Responder still initially busy, travelling or treating"))
+        if scenario.shifts is not None and not any(
+                shift.contains(time) for shift in shifts_by_responder.get(responder.id, ())):
+            errors.append(PlanIssue(index,"off_duty","Responder must be on duty at dispatch"))
         if row["path"][0] != locations[responder.id] or row["path"][-1] != incident.location:
             errors.append(PlanIssue(index,"endpoint","Path must start at current responder location and end at incident"))
         travel, path_ok = 0.0, True
