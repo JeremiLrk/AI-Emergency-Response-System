@@ -3,7 +3,8 @@
 Unknown route/arrival values mean 'not checked', especially for busy or unskilled
 responders. These records describe this execution, not all possible allocations.
 """
-from dataclasses import dataclass
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -179,3 +180,178 @@ def render_explanations(explanations):
             lines.append("  Outcome: Not sent before the simulation ended.")
     lines.extend(["", "Full check-by-check details are available in the simulation result and command-line JSON."])
     return lines
+
+
+@dataclass(frozen=True)
+class TeamSelectionCounts:
+    singleton: int = 0
+    multi_without_solo: int = 0
+    multi_with_solo: int = 0
+    multi_with_on_time_solo: int = 0
+    multi_with_solo_used_elsewhere: int = 0
+
+
+@dataclass(frozen=True)
+class TeamSelectionEvidence:
+    incident_id: str
+    time: float
+    member_ids: tuple[str, ...]
+    solo_ids: tuple[str, ...]
+    on_time_solo_ids: tuple[str, ...]
+    solo_ids_used_elsewhere: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class TeamUnhandledEvidence:
+    incident_id: str
+    closure_reason: str
+    barriers: tuple[str, ...]
+    feasible_team_seen: bool
+    all_options_conflicted_at_a_decision: bool
+    unproven_solve_with_options: bool
+
+
+@dataclass(frozen=True)
+class TeamRuntime:
+    candidate_batches: int
+    skipped_no_dispatchable: int
+    allocation_calls: int
+    proven_allocations: int
+    interrupted_with_incumbent: int
+    interrupted_without_incumbent: int
+    candidate_seconds: float
+    model_build_seconds: float
+    solver_seconds: float
+    simulation_seconds: float
+
+
+@dataclass(frozen=True)
+class TeamReport:
+    mode: str
+    selections: TeamSelectionCounts
+    selection_evidence: tuple[TeamSelectionEvidence, ...]
+    unhandled: tuple[TeamUnhandledEvidence, ...]
+    runtime: TeamRuntime = field(compare=False)
+
+
+def on_duty_skills(responders):
+    return set().union(*(r.capabilities for r in responders if r.on_duty))
+
+
+class TeamReportCollector:
+    """Observe decisions without retaining snapshots, routes or candidate sets."""
+
+    def __init__(self, scenario, mode):
+        self.mode = mode
+        self.detailed = mode == "report"
+        self.selection_counts = Counter()
+        self.runtime_counts = Counter()
+        self.selection_evidence = []
+        self.barriers = defaultdict(set)
+        self.feasible = set()
+        self.conflicts = set()
+        self.unproven = set()
+        if self.detailed:
+            scheduled = {shift.responder_id for shift in scenario.shifts or ()}
+            self.declared_skills = set().union(*(r.capabilities for r in scenario.responders))
+            self.scheduled_skills = set().union(*(r.capabilities for r in scenario.responders
+                                                  if scenario.shifts is None or r.id in scheduled))
+
+    def record_unavailable(self, incident, duty_skills):
+        required = incident.required_capabilities
+        if not required <= self.declared_skills:
+            reason = "skills_absent"
+        elif not required <= self.scheduled_skills:
+            reason = "skills_without_shifts"
+        elif not required <= duty_skills:
+            reason = "off_duty"
+        else:
+            reason = "busy"
+        self.record_barrier(incident.id, reason)
+
+    def record_barrier(self, incident_id, reason):
+        self.barriers[incident_id].add(reason)
+
+    def record_skipped(self, incident_views, responders):
+        pending = [view.incident for view in incident_views if view.status == "pending"]
+        if not pending:
+            return
+        self.runtime_counts["skipped_no_dispatchable"] += 1
+        if self.detailed:
+            duty_skills = on_duty_skills(responders)
+            for incident in pending:
+                self.record_unavailable(incident, duty_skills)
+
+    def record_candidates(self, seconds):
+        self.runtime_counts["candidate_batches"] += 1
+        self.runtime_counts["candidate_seconds"] += seconds
+
+    def record_allocation(self, candidates, selected, diagnostic):
+        rc = self.runtime_counts
+        rc["allocation_calls"] += 1
+        rc["model_build_seconds"] += diagnostic.model_build_seconds
+        rc["solver_seconds"] += diagnostic.solver_seconds
+        if diagnostic.lexicographic_optimal:
+            rc["proven_allocations"] += 1
+        elif diagnostic.status == "FEASIBLE" or diagnostic.fallback_reason == "previous_incumbent_retained":
+            rc["interrupted_with_incumbent"] += 1
+        else:
+            rc["interrupted_without_incumbent"] += 1
+
+        if not self.detailed and all(len(team.members) == 1 for team in selected):
+            self.selection_counts["singleton"] += len(selected)
+            return
+        used = {member.responder_id: team.incident_id for team in selected for member in team.members}
+        selected_ids = {team.incident_id for team in selected}
+        solo = defaultdict(list)
+        for team in candidates:
+            if len(team.members) == 1:
+                solo[team.incident_id].append(team)
+        for team in selected:
+            if len(team.members) == 1:
+                self.selection_counts["singleton"] += 1
+                continue
+            incident_id = team.incident_id
+            choices = solo[incident_id]
+            solo_ids = tuple(t.members[0].responder_id for t in choices)
+            on_time_ids = tuple(t.members[0].responder_id for t in choices if t.on_time)
+            elsewhere = tuple(r for r in solo_ids if r in used and used[r] != incident_id)
+            counter = "multi_with_solo" if choices else "multi_without_solo"
+            self.selection_counts[counter] += 1
+            self.selection_counts["multi_with_on_time_solo"] += bool(on_time_ids)
+            self.selection_counts["multi_with_solo_used_elsewhere"] += bool(elsewhere)
+            if self.detailed:
+                self.selection_evidence.append(TeamSelectionEvidence(
+                    incident_id, team.departure_time, tuple(m.responder_id for m in team.members),
+                    solo_ids, on_time_ids, elsewhere,
+                ))
+
+        if self.detailed:
+            all_conflict = {}
+            for team in candidates:
+                incident_id = team.incident_id
+                if incident_id not in selected_ids:
+                    conflict = any(member.responder_id in used for member in team.members)
+                    all_conflict[incident_id] = all_conflict.get(incident_id, True) and conflict
+            self.feasible.update(all_conflict)
+            self.conflicts.update(i for i, conflict in all_conflict.items() if conflict)
+            if not diagnostic.lexicographic_optimal:
+                self.unproven.update(all_conflict)
+
+    def finish(self, incidents, elapsed):
+        unhandled = ()
+        if self.detailed:
+            unhandled = tuple(
+                TeamUnhandledEvidence(view.incident.id, view.unassigned_reason,
+                                      tuple(sorted(self.barriers[view.incident.id])),
+                                      view.incident.id in self.feasible, view.incident.id in self.conflicts,
+                                      view.incident.id in self.unproven)
+                for view in incidents if view.status == "closed_unassigned"
+            )
+        r = self.runtime_counts
+        runtime = TeamRuntime(r["candidate_batches"], r["skipped_no_dispatchable"], r["allocation_calls"],
+                              r["proven_allocations"], r["interrupted_with_incumbent"],
+                              r["interrupted_without_incumbent"], r["candidate_seconds"],
+                              r["model_build_seconds"], r["solver_seconds"], elapsed)
+        return TeamReport(self.mode, TeamSelectionCounts(**self.selection_counts),
+                          tuple(self.selection_evidence), unhandled, runtime)

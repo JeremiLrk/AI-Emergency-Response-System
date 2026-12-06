@@ -1,9 +1,37 @@
 """Modeled execution metrics with explicit handling of unhandled incidents."""
-from collections import Counter
+from collections import defaultdict
 from dataclasses import dataclass
-from math import fsum
+from math import ceil, fsum
 
+from .models import PRIORITIES
 from .simulation_models import SimulationResult
+
+
+@dataclass(frozen=True)
+class PriorityOutcomes:
+    released: int
+    on_time: int
+    late: int
+    unhandled: int
+    mean_response_seconds: float | None
+
+    @property
+    def on_time_percent(self) -> float | None:
+        return 100 * self.on_time / self.released if self.released else None
+
+
+@dataclass(frozen=True)
+class WorkloadStatistics:
+    """Durations are responder-seconds; initial jobs count only in utilization."""
+
+    occupied_seconds: float
+    late_incident_seconds: float
+    overdue_departure_seconds: float
+    overtime_seconds: float | None
+    scheduled_seconds: float | None
+    initial_busy_on_duty_seconds: float | None
+    occupied_on_duty_seconds: float | None
+    utilization_percent: float | None
 
 
 @dataclass(frozen=True)
@@ -34,24 +62,93 @@ class Statistics:
     deadlines_met_percent_all: float | None
     deadlines_met_percent_handled: float | None
     handled_by_priority: dict[str, int]
+    on_time_average_response_seconds: float | None
+    p90_response_seconds: float | None
+    mean_lateness_seconds: float | None
+    priority_outcomes: dict[str, PriorityOutcomes]
+    workload: WorkloadStatistics
+
+    @property
+    def completed_on_time(self) -> int:
+        return self.deadlines_met
+
+    @property
+    def completed_late(self) -> int:
+        return self.handled - self.completed_on_time
 
 
-def summarize(result: SimulationResult):
-    """Calculate coverage/deadlines/mean response without rewarding unhandled work.
+def _mean(values):
+    return fsum(values) / len(values) if values else None
 
-    Parameters: result is a final execution returned by simulate, not a partial view.
-    Preconditions: simulator invariants hold; completed records have arrival times.
-    Postconditions: returns Statistics. Unhandled incidents count as not met in the
-        all-incident denominator, and are excluded (reported separately) from the
-        average response denominator. Input unchanged; no times are rounded.
-    """
-    completed = [v for v in result.incidents if v.status == "completed"]
-    responses = [v.arrival_time-v.incident.timestamp for v in completed]
-    met = sum(v.deadline_result == "met" for v in result.incidents)
-    total, handled = len(result.incidents), len(completed)
-    priorities = Counter(v.incident.priority for v in completed)
-    return Statistics(total, handled, met, total-handled,
-        len({a.responder_id for a in result.assignments}),
-        fsum(responses)/handled if handled else None,
-        100*met/total if total else None, 100*met/handled if handled else None,
-        {p: priorities[p] for p in ("Critical", "High", "Medium", "Low")})
+
+def _workload(incidents, arrivals, commitments, shifts, initial_busy):
+    occupied = fsum(a.completion_time - a.departure_time for a in commitments)
+    late = fsum(a.completion_time - a.departure_time for a in commitments
+                if arrivals[a.incident_id] > incidents[a.incident_id].deadline)
+    overdue = fsum(a.completion_time - a.departure_time for a in commitments
+                   if a.departure_time > incidents[a.incident_id].deadline)
+    if shifts is None:
+        return WorkloadStatistics(occupied, late, overdue, None, None, None, None, None)
+
+    roster = defaultdict(list)
+    for shift in shifts:
+        roster[shift.responder_id].append(shift)
+
+    def on_duty(responder_id, start, end):
+        return fsum(max(0.0, min(end, shift.end) - max(start, shift.start))
+                    for shift in roster.get(responder_id, ()))
+
+    scheduled = fsum(shift.end - shift.start for shift in shifts)
+    busy_at_start = fsum(on_duty(responder_id, 0.0, ready) for responder_id, ready in initial_busy)
+    duty_commitments = [on_duty(a.responder_id, a.departure_time, a.completion_time)
+                        for a in commitments]
+    on_duty_occupied = fsum((*duty_commitments, busy_at_start))
+    overtime = fsum(max(0.0, (a.completion_time - a.departure_time) - overlap)
+                    for a, overlap in zip(commitments, duty_commitments))
+    return WorkloadStatistics(occupied, late, overdue, overtime, scheduled, busy_at_start,
+                              on_duty_occupied, 100 * on_duty_occupied / scheduled if scheduled else None)
+
+
+def summarize_timeline(incidents, arrivals, commitments, *, shifts, initial_busy) -> Statistics:
+    """Aggregate a completed timeline supplied independently by execution or replay."""
+    incident_by_id = {incident.id: incident for incident in incidents}
+    by_priority = defaultdict(list)
+    responses, on_time_responses, lateness = [], [], []
+    for incident in incidents:
+        arrival = arrivals.get(incident.id)
+        by_priority[incident.priority].append((incident, arrival))
+        if arrival is not None:
+            response = arrival - incident.timestamp
+            responses.append(response)
+            if arrival <= incident.deadline:
+                on_time_responses.append(response)
+            else:
+                lateness.append(arrival - incident.deadline)
+
+    outcomes = {}
+    for priority in sorted(PRIORITIES):
+        rows = by_priority[priority]
+        completed_responses = [arrival - i.timestamp for i, arrival in rows if arrival is not None]
+        met = sum(arrival is not None and arrival <= i.deadline for i, arrival in rows)
+        outcomes[priority] = PriorityOutcomes(
+            len(rows), met, len(completed_responses) - met, len(rows) - len(completed_responses),
+            _mean(completed_responses),
+        )
+    total, handled, met = len(incidents), len(responses), len(on_time_responses)
+    p90 = sorted(responses)[ceil(.9 * handled) - 1] if handled else None
+    return Statistics(
+        total, handled, met, total - handled, len({a.responder_id for a in commitments}),
+        _mean(responses), 100 * met / total if total else None, 100 * met / handled if handled else None,
+        {priority: row.on_time + row.late for priority, row in outcomes.items()},
+        _mean(on_time_responses), p90, _mean(lateness), outcomes,
+        _workload(incident_by_id, arrivals, commitments, shifts, initial_busy),
+    )
+
+
+def summarize(result: SimulationResult) -> Statistics:
+    """Summarize committed work, using full skill coverage as incident arrival."""
+    return summarize_timeline(
+        tuple(view.incident for view in result.incidents),
+        {view.incident.id: view.arrival_time for view in result.incidents if view.status == "completed"},
+        result.assignments, shifts=result.shifts, initial_busy=result.initial_busy,
+    )

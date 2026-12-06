@@ -6,8 +6,8 @@ store values; the simulator checks transitions and constructs validated views.
 """
 from dataclasses import dataclass
 
-from .diagnostics import UnhandledExplanation
-from .models import Incident
+from .diagnostics import TeamReport, UnhandledExplanation
+from .models import Incident, Shift
 from .search import Route
 
 
@@ -34,8 +34,8 @@ class ResponderView:
     Parameters:
         id: Responder identifier.
         capabilities: Explicit immutable capability set.
-        status: initially_busy, available (free), travelling or treating.
-        location: Current node when available/treating; None when travelling or
+        status: initially_busy, available (free), travelling, waiting or treating.
+        location: Current node when available/waiting/treating; None when travelling or
             initially busy with an unknown pre-existing job position.
         available_at: Initial readiness or current modeled job completion time;
             may be in the past for an idle responder.
@@ -66,10 +66,12 @@ class IncidentView:
 
     Parameters:
         incident: Frozen input record, only exposed after timestamp is reached.
-        status: pending, travelling, treating, completed or closed_unassigned.
+        status: pending, travelling, waiting_for_team, treating, completed or
+            closed_unassigned.
         deadline_result: not_due, met or missed; missed need not imply abandoned.
-        responder_id: Assigned responder, or None if never assigned.
-        arrival_time: Modeled arrival event time, None until arrival occurs.
+        responder_id: Assigned responder for a singleton; None for a multi-member team.
+        arrival_time: Modeled full-coverage arrival, None until every required
+            skill is on scene.
         completion_time: Modeled completion event time, None until completed.
         unassigned_reason: Closure policy reason, or None while open/handled.
     Preconditions:
@@ -84,6 +86,7 @@ class IncidentView:
     arrival_time: float | None = None
     completion_time: float | None = None
     unassigned_reason: str | None = None
+    responder_ids: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -190,7 +193,7 @@ class SimulationEvent:
     Parameters:
         time: Absolute modeled event time.
         kind: release, shift_start, shift_end, initial_available, dispatch,
-            arrival, completion, deadline_missed or closed_unassigned.
+            arrival, treatment_start, completion, deadline_missed or closed_unassigned.
         responder_id: Affected responder or None.
         incident_id: Affected incident or None.
         message: Human-readable detail, not data used for scheduling.
@@ -232,3 +235,6 @@ class SimulationResult:
     incidents: tuple[IncidentView, ...]
     events: tuple[SimulationEvent, ...]
     unhandled_explanations: tuple[UnhandledExplanation, ...] = ()
+    shifts: tuple[Shift, ...] | None = None
+    initial_busy: tuple[tuple[str, float], ...] = ()
+    team_report: TeamReport | None = None

@@ -6,12 +6,15 @@ All releases/completions/arrivals at a time are applied before a decision. New
 zero-duration events are drained before deadline expiry at that same time.
 """
 from collections import defaultdict
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from heapq import heappop, heappush
 from itertools import count
 from math import fsum, isfinite
+from time import perf_counter
 
-from .diagnostics import DecisionEvidence, explain_unhandled, record_check
+from .allocation import CspTeamAllocator, TeamAllocationResult, TeamDecisionScope
+from .diagnostics import (DecisionEvidence, TeamReportCollector, explain_unhandled,
+                          on_duty_skills, record_check)
 from .graph import Graph
 from .models import Scenario
 from .search import ucs
@@ -107,15 +110,17 @@ class _CandidateRoutes:
         return route
 
 
-def build_team_candidates(snapshot, graph, *, route_planner=None) -> tuple[TeamCandidate, ...]:
+def build_team_candidates(snapshot, graph, *, route_planner=None, observer=None) -> tuple[TeamCandidate, ...]:
     """Preview feasible teams from an immutable decision view and a fixed graph.
 
     Routes are reused within this preview. A custom route planner must treat the
-    graph as read-only. This preview neither updates the snapshot nor dispatches.
+    graph as read-only. The optional report observer sees existing checks only.
+    This preview neither updates the snapshot nor dispatches.
     """
     now = snapshot.time
     routes = _CandidateRoutes(graph, now, snapshot.strict_deadlines, route_planner)
     responders = sorted((r for r in snapshot.responders if r.can_dispatch), key=lambda r: r.id)
+    duty_skills = None
     candidates = []
     for view in sorted(snapshot.incidents, key=lambda view: view.incident.id):
         incident = view.incident
@@ -124,8 +129,14 @@ def build_team_candidates(snapshot, graph, *, route_planner=None) -> tuple[TeamC
         required = incident.required_capabilities
         relevant = [(r, r.capabilities & required) for r in responders]
         if not required <= set().union(*(skills for _, skills in relevant)):
+            if observer is not None:
+                if duty_skills is None:
+                    duty_skills = on_duty_skills(snapshot.responders)
+                observer.record_unavailable(incident, duty_skills)
             continue
         members = []
+        if observer is not None:
+            reachable, timely = set(), set()
         for responder, skills in relevant:
             if not skills:
                 continue
@@ -133,9 +144,18 @@ def build_team_candidates(snapshot, graph, *, route_planner=None) -> tuple[TeamC
             if route is None:
                 continue
             arrival = _add_time(now, route.seconds)
+            if observer is not None:
+                reachable.update(skills)
+                if arrival <= incident.deadline:
+                    timely.update(skills)
             if snapshot.strict_deadlines and arrival > incident.deadline:
                 continue
             members.append(TeamMember(responder.id, skills, route, arrival))
+        if observer is not None:
+            if not required <= reachable:
+                observer.record_barrier(incident.id, "no_route")
+            elif not required <= timely:
+                observer.record_barrier(incident.id, "no_on_time_team")
         for team in minimal_teams(required, tuple(members)):
             arrival = max(member.arrival_time for member in team)
             completion = _add_time(arrival, incident.time_required)
@@ -159,6 +179,15 @@ class _ResponderState:
     start: str
 
 
+@dataclass
+class _ActiveTeam:
+    """Committed member records and skills that have reached the scene."""
+
+    records: tuple[AssignmentRecord, ...]
+    arrived: set[str] = field(default_factory=set)
+    skills_on_scene: set[str] = field(default_factory=set)
+
+
 class _Simulator:
     """Private single-run controller; use simulate() as the public entry point.
 
@@ -167,7 +196,8 @@ class _Simulator:
     Postconditions: state transitions and commitments are recorded in isolated state.
     """
 
-    def __init__(self, scenario, graph, dispatcher, strict_deadlines, decision_times, route_planner=None, record_diagnostics=True):
+    def __init__(self, scenario, graph, dispatcher, strict_deadlines, decision_times,
+                 route_planner=None, record_diagnostics=True, *, team_mode=False, reporting="report"):
         """Create isolated engine state and a private copy of the routing graph.
 
         Parameters:
@@ -186,7 +216,8 @@ class _Simulator:
         Postconditions: initializes events at zero, releases, initial availability
             and explicit wake-ups; source inputs/graph are not changed.
         """
-        if not isinstance(strict_deadlines, bool) or not callable(dispatcher):
+        policy = getattr(dispatcher, "solve", None) if team_mode else dispatcher
+        if not isinstance(strict_deadlines, bool) or not callable(policy):
             raise ValueError("Expected bool strict_deadlines and callable dispatcher")
         if not isinstance(record_diagnostics, bool):
             raise ValueError("record_diagnostics must be bool")
@@ -194,6 +225,13 @@ class _Simulator:
         self.histories = {}
         self.decision_index = 0
         self.dispatcher = dispatcher
+        self.team_mode = team_mode
+        if team_mode and reporting not in ("summary", "report"):
+            raise ValueError("Team reporting must be 'summary' or 'report'")
+        self.team_reports = TeamReportCollector(scenario, reporting) if team_mode else None
+        self.shifts = scenario.shifts
+        self.initial_busy = tuple((r.id, r.initial_ready_at) for r in scenario.responders
+                                  if r.availability == "Busy")
         if route_planner is not None and not callable(route_planner):
             raise ValueError("route_planner must be callable or None")
         self.route_planner = route_planner
@@ -203,12 +241,13 @@ class _Simulator:
         self.queue = []
         self.log = []
         self.assignments = []
+        self.active_teams: dict[str, _ActiveTeam] = {}
         self.revealed = {}
         self.inputs = {i.id: i for i in scenario.incidents}
         if len(self.inputs) != len(scenario.incidents):
             raise ValueError("Duplicate incident IDs")
-        if any(len(i.required_capabilities) != 1 for i in scenario.incidents):
-            raise ValueError("Simulation supports only single-skill incidents until team dispatch is implemented")
+        if not team_mode and any(len(i.required_capabilities) != 1 for i in scenario.incidents):
+            raise ValueError("Individual dispatch supports only single-skill incidents; use simulate_teams")
         self.shifts_by_responder = defaultdict(list)
         for shift in scenario.shifts or ():
             self.shifts_by_responder[shift.responder_id].append(shift)
@@ -284,7 +323,7 @@ class _Simulator:
         Preconditions: all earlier times processed; deadline events are handled
             separately after same-time dispatch/zero-duration closure.
         Postconditions: updates revealed/operational state, never source records;
-            arrival begins treatment, completion frees at the incident node.
+            full skill coverage begins treatment; completion frees the team.
         """
         if kind in {"start", "wake"}:
             return
@@ -308,25 +347,48 @@ class _Simulator:
             state.view = replace(state.view, status="available", location=state.start)
             self._event("initial_available", responder=entity)
         elif kind == "arrival":
-            record = entity
-            incident = self.revealed[record.incident_id]
-            on_time = self.now <= incident.incident.deadline
-            self.revealed[record.incident_id] = replace(incident, status="treating",
-                deadline_result="met" if on_time else "missed", arrival_time=self.now)
-            state = self.responders[record.responder_id]
-            state.view = replace(state.view, status="treating", location=incident.incident.location)
-            self._event("arrival", record.responder_id, record.incident_id)
-            self._schedule(record.completion_time, "completion", record)
+            self._member_arrived(entity)
         elif kind == "completion":
-            record = entity
-            incident = self.revealed[record.incident_id]
-            self.revealed[record.incident_id] = replace(incident, status="completed", completion_time=self.now)
+            self._complete_team(entity)
+        else:
+            raise ValueError(f"Unknown internal event: {kind}")
+
+    def _member_arrived(self, record):
+        incident_id = record.incident_id
+        team = self.active_teams[incident_id]
+        view = self.revealed[incident_id]
+        state = self.responders[record.responder_id]
+        if state.view.status != "travelling" or state.view.incident_id != incident_id:
+            raise RuntimeError("Unexpected team member arrival")
+        state.view = replace(state.view, status="waiting", location=view.incident.location)
+        team.arrived.add(record.responder_id)
+        team.skills_on_scene.update(state.view.capabilities)
+        self._event("arrival", record.responder_id, incident_id)
+        if not view.incident.required_capabilities <= team.skills_on_scene:
+            self.revealed[incident_id] = replace(view, status="waiting_for_team")
+            return
+        if len(team.arrived) != len(team.records):
+            raise RuntimeError("Committed team reached coverage before all its required members arrived")
+        completion = _add_time(self.now, view.incident.time_required)
+        for assignment in team.records:
+            member = self.responders[assignment.responder_id]
+            member.view = replace(member.view, status="treating")
+        on_time = self.now <= view.incident.deadline
+        self.revealed[incident_id] = replace(view, status="treating",
+            deadline_result="met" if on_time else "missed", arrival_time=self.now)
+        if self.team_mode:
+            self._event("treatment_start", view.responder_id, incident_id)
+        self._schedule(completion, "completion", incident_id)
+
+    def _complete_team(self, incident_id):
+        team = self.active_teams.pop(incident_id)
+        view = self.revealed[incident_id]
+        self.revealed[incident_id] = replace(view, status="completed", completion_time=self.now)
+        for record in team.records:
             state = self.responders[record.responder_id]
             state.view = replace(state.view, status="available", incident_id=None,
                                  available_at=self.now)
-            self._event("completion", record.responder_id, record.incident_id)
-        else:
-            raise ValueError(f"Unknown internal event: {kind}")
+        self._event("completion", view.responder_id, incident_id)
 
     def _snapshot(self, checks=None):
         """Build an immutable current-time decision view and immediate UCS candidates.
@@ -341,6 +403,8 @@ class _Simulator:
         candidates = []
         responders = tuple(self.responders[key].view for key in sorted(self.responders))
         incidents = tuple(self.revealed[key] for key in sorted(self.revealed))
+        if self.team_mode:
+            return DecisionSnapshot(self.now, responders, incidents, (), self.strict)
         pending = tuple(view.incident for view in incidents if view.status == "pending")
         routes = _CandidateRoutes(self.graph, self.now, self.strict, self.route_planner)
         for responder in responders:
@@ -377,9 +441,12 @@ class _Simulator:
             travel state and arrival events. Invalid batches raise ValueError before
             any dispatch in that batch; earlier processed events are not rolled back.
         """
+        if self.team_mode:
+            self._dispatch_teams(snapshot)
+            return
         requests = tuple(self.dispatcher(snapshot))
         eligible = {(c.responder_id, c.incident_id): c for c in snapshot.candidates}
-        chosen, responders, incidents = [], set(), set()
+        chosen = []
         for request in requests:
             if not isinstance(request, AssignmentRequest):
                 raise ValueError("Dispatcher must return AssignmentRequest objects")
@@ -387,24 +454,100 @@ class _Simulator:
                    (request.responder_id, request.incident_id)):
                 raise ValueError("Dispatch IDs must be nonempty strings")
             key = (request.responder_id, request.incident_id)
-            if request.responder_id in responders or request.incident_id in incidents:
-                raise ValueError("Dispatch batch repeats a responder or incident")
             if key not in eligible:
                 raise ValueError(f"Ineligible dispatch at time {self.now}: {key}")
-            responders.add(request.responder_id)
-            incidents.add(request.incident_id)
-            chosen.append(eligible[key])
-        for candidate in chosen:
-            record = AssignmentRecord(candidate.responder_id, candidate.incident_id,
-                self.now, candidate.route, candidate.arrival_time, candidate.completion_time)
-            self.assignments.append(record)
-            state = self.responders[candidate.responder_id]
-            state.view = replace(state.view, status="travelling", location=None,
-                incident_id=candidate.incident_id, available_at=candidate.completion_time)
-            self.revealed[candidate.incident_id] = replace(self.revealed[candidate.incident_id],
-                status="travelling", responder_id=candidate.responder_id)
-            self._event("dispatch", candidate.responder_id, candidate.incident_id)
-            self._schedule(candidate.arrival_time, "arrival", record)
+            candidate = eligible[key]
+            incident = self.revealed[candidate.incident_id].incident
+            member = TeamMember(candidate.responder_id, incident.required_capabilities,
+                                candidate.route, candidate.arrival_time)
+            chosen.append(TeamCandidate(
+                incident.id, (member,), self.now, candidate.arrival_time,
+                candidate.arrival_time - incident.timestamp, candidate.completion_time,
+                candidate.completion_time - self.now, candidate.on_time,
+            ))
+        self._commit_teams(self._stage_teams(chosen))
+
+    def _dispatch_teams(self, snapshot):
+        observer = self.team_reports
+        if not any(view.status == "pending" for view in snapshot.incidents):
+            return
+        if not any(r.can_dispatch for r in snapshot.responders):
+            observer.record_skipped(snapshot.incidents, snapshot.responders)
+            return
+        started = perf_counter()
+        candidates = build_team_candidates(snapshot, self.graph, route_planner=self.route_planner,
+                                           observer=observer if observer.detailed else None)
+        observer.record_candidates(perf_counter() - started)
+        if not candidates:
+            return
+        scope = TeamDecisionScope(retain_diagnostics=observer.detailed)
+        try:
+            result = self.dispatcher.solve(snapshot, candidates, decision_scope=scope)
+            if not isinstance(result, TeamAllocationResult) or result.decision_scope is not scope:
+                raise ValueError("Team allocation result is outside the current decision scope")
+            scope.require_active()
+            eligible = {self._team_key(team): team for team in candidates}
+            chosen = []
+            for selection in result.selected:
+                key = self._team_key(selection)
+                if key not in eligible or selection != eligible[key]:
+                    raise ValueError(f"Ineligible team dispatch at time {self.now}: {key}")
+                chosen.append(eligible[key])
+            staged = self._stage_teams(chosen)
+        finally:
+            # Nothing prepared in this decision can be solved after state changes.
+            scope.close()
+        self._commit_teams(staged)
+        observer.record_allocation(candidates, chosen, result.diagnostic)
+
+    @staticmethod
+    def _team_key(team):
+        if not isinstance(team, TeamCandidate) or any(not isinstance(member, TeamMember) for member in team.members):
+            raise ValueError("Team allocator must select complete TeamCandidate records")
+        return team.incident_id, tuple(member.responder_id for member in team.members)
+
+    def _stage_teams(self, chosen):
+        """Check the complete batch before changing responders, incidents or the heap."""
+        staged = []
+        used_responders, used_incidents = set(), set()
+        for team in chosen:
+            incident_id = team.incident_id
+            if incident_id in used_incidents:
+                raise ValueError("Dispatch batch repeats a responder or incident")
+            used_incidents.add(incident_id)
+            if self.revealed[incident_id].status != "pending" or team.departure_time != self.now:
+                raise ValueError("Team dispatch requires a current pending incident")
+            records = []
+            for member in team.members:
+                responder_id = member.responder_id
+                if responder_id in used_responders:
+                    raise ValueError("Dispatch batch repeats a responder or incident")
+                used_responders.add(responder_id)
+                responder = self.responders[responder_id].view
+                if (not responder.can_dispatch or responder.available_at > self.now
+                        or responder.location != member.route.nodes[0]):
+                    raise ValueError("Team member is no longer eligible for dispatch")
+                records.append(AssignmentRecord(responder_id, incident_id, self.now,
+                    member.route, member.arrival_time, team.completion_time))
+            staged.append(_ActiveTeam(tuple(records)))
+        return staged
+
+    def _commit_teams(self, staged):
+        """Commit a fully validated batch; both dispatch modes use this path."""
+        for team in staged:
+            incident_id = team.records[0].incident_id
+            member_ids = tuple(record.responder_id for record in team.records)
+            self.active_teams[incident_id] = team
+            self.assignments.extend(team.records)
+            self.revealed[incident_id] = replace(self.revealed[incident_id],
+                status="travelling", responder_id=member_ids[0] if len(member_ids) == 1 else None,
+                responder_ids=member_ids)
+            for record in team.records:
+                state = self.responders[record.responder_id]
+                state.view = replace(state.view, status="travelling", location=None,
+                                     incident_id=incident_id, available_at=record.completion_time)
+                self._event("dispatch", record.responder_id, incident_id)
+                self._schedule(record.arrival_time, "arrival", record)
 
     def _deadline(self, incident_id):
         """Record a deadline miss independently, optionally closing pending work.
@@ -444,6 +587,7 @@ class _Simulator:
             all committed travel/treatment finishes. Pending allow-late work closes
             only when no events remain. Empty decisions never cause a busy loop.
         """
+        started = perf_counter() if self.team_reports is not None else None
         while self.queue:
             # Completed/met incidents' obsolete deadline events do not extend horizon.
             time, _, kind, entity = self.queue[0]
@@ -467,6 +611,9 @@ class _Simulator:
                     not any(view.status == "pending" for view in self.revealed.values())
                     or not any(state.view.can_dispatch for state in self.responders.values())
                 ):
+                    if self.team_reports is not None:
+                        self.team_reports.record_skipped(
+                            self.revealed.values(), (state.view for state in self.responders.values()))
                     break
                 checks = [] if self.record_diagnostics else None
                 snapshot = self._snapshot(checks)
@@ -505,7 +652,10 @@ class _Simulator:
         final = self._snapshot()
         return SimulationResult(self.now, self.strict, tuple(self.assignments),
             final.responders, final.incidents, tuple(self.log),
-            explain_unhandled(final.incidents, self.histories) if self.record_diagnostics else ())
+            explain_unhandled(final.incidents, self.histories) if self.record_diagnostics else (),
+            shifts=self.shifts, initial_busy=self.initial_busy,
+            team_report=self.team_reports.finish(final.incidents, perf_counter() - started)
+            if self.team_reports is not None else None)
 
 
 def simulate(scenario: Scenario, graph: Graph, dispatcher, *, strict_deadlines=True,
@@ -548,3 +698,17 @@ def simulate(scenario: Scenario, graph: Graph, dispatcher, *, strict_deadlines=T
         Dispatcher exceptions propagate; an invalid run is not returned as success.
     """
     return _Simulator(scenario, graph, dispatcher, strict_deadlines, decision_times, route_planner, record_diagnostics).run()
+
+
+def simulate_teams(scenario: Scenario, graph: Graph, allocator=None, *, strict_deadlines=True,
+                   decision_times=(), route_planner=None, reporting="report") -> SimulationResult:
+    """Run team execution directly, without CLI activation or team-plan replay.
+
+    The default allocator uses a fixed CP-SAT deterministic work allowance per
+    decision. Summary mode keeps counters and discards team evidence and solver
+    phase histories. Both modes use the same policy-facing snapshots.
+    """
+    if allocator is None:
+        allocator = CspTeamAllocator(deterministic_work_limit=1.0)
+    return _Simulator(scenario, graph, allocator, strict_deadlines, decision_times,
+                      route_planner, False, team_mode=True, reporting=reporting).run()

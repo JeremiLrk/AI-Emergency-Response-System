@@ -6,8 +6,10 @@ Objectives: lexicographic priority counts; optional on-time counts in late mode;
 then minimum predicted response milliseconds. No deadline ranks, lookahead,
 reservations, multi-job scheduling, routing choices or treatment-time objective.
 """
+from __future__ import annotations
+
 from collections import defaultdict
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from math import ceil, fsum, isfinite
 from time import monotonic, perf_counter
 
@@ -44,6 +46,7 @@ class SolvePhase:
     objective_value: int | None
     best_bound: float | None
     wall_seconds: float
+    deterministic_work: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -85,6 +88,22 @@ class TeamAllocationResult:
 
     selected: tuple[TeamCandidate, ...]
     diagnostic: AllocationDiagnostic
+    decision_scope: TeamDecisionScope | None = field(default=None, compare=False, repr=False)
+
+
+class TeamDecisionScope:
+    """One live decision's authority to solve and commit, independent of clock time."""
+
+    def __init__(self, *, retain_diagnostics=True):
+        self._active = True
+        self.retain_diagnostics = retain_diagnostics
+
+    def require_active(self):
+        if not self._active:
+            raise ValueError("Team decision scope has expired")
+
+    def close(self):
+        self._active = False
 
 
 @dataclass(frozen=True)
@@ -112,6 +131,7 @@ class PreparedTeamAllocation:
 
     teams: tuple[TeamCandidate, ...]
     _problem: _PreparedAllocation
+    _decision_scope: TeamDecisionScope | None = field(default=None, compare=False, repr=False)
 
 
 def _snapshot_entities(snapshot):
@@ -270,7 +290,8 @@ class _CspAllocator:
     Postconditions: returns selected option indices and a phase-by-phase diagnostic.
     """
 
-    def __init__(self, *, time_limit_seconds=2.0, response_scale=1000):
+    def __init__(self, *, time_limit_seconds=2.0, response_scale=1000,
+                 deterministic_work_limit=None):
         """Configure a shared wall-time budget per snapshot and integer precision.
 
         Parameters:
@@ -279,6 +300,8 @@ class _CspAllocator:
                 all objective phases. Zero intentionally returns no incumbent.
             response_scale: Positive integer response-cost units per second;
                 default 1000 uses ceil(response_seconds*1000). Execution stays float.
+            deterministic_work_limit: Optional nonnegative solver work budget shared
+                across phases instead of a wall-clock cutoff. Wall time is still measured.
         Preconditions: settings checked; OR-Tools must be installed in this interpreter.
         Postconditions: empty diagnostics, fixed single-worker/seed solver settings.
             No file access, Scenario reference or incident lookahead is introduced.
@@ -288,6 +311,8 @@ class _CspAllocator:
             raise ValueError("Solver time limit must be finite nonnegative seconds")
         if isinstance(response_scale, bool) or not isinstance(response_scale, int) or response_scale < 1:
             raise ValueError("response_scale must be a positive integer")
+        if deterministic_work_limit is not None and not _valid_seconds(deterministic_work_limit):
+            raise ValueError("Deterministic work limit must be finite nonnegative")
         try:
             from ortools.sat.python import cp_model
         except ImportError as error:
@@ -295,6 +320,7 @@ class _CspAllocator:
         self.cp = cp_model
         self.time_limit_seconds = float(time_limit_seconds)
         self.response_scale = response_scale
+        self.deterministic_work_limit = deterministic_work_limit
         self.diagnostics = []
 
     def _solve_phase(self, model, remaining):
@@ -307,17 +333,24 @@ class _CspAllocator:
             unless status is OPTIMAL or FEASIBLE. Search uses one worker/seed 0.
         """
         solver = self.cp.CpSolver()
-        solver.parameters.max_time_in_seconds = remaining
+        if self.deterministic_work_limit is None:
+            solver.parameters.max_time_in_seconds = remaining
+        else:
+            solver.parameters.max_deterministic_time = remaining
         solver.parameters.num_search_workers = 1
         solver.parameters.random_seed = 0
         return solver, solver.solve(model)
 
-    def _solve(self, problem, started):
+    def _record_diagnostic(self, diagnostic, retain):
+        if retain:
+            self.diagnostics.append(diagnostic)
+
+    def _solve(self, problem, started, *, retain_diagnostics=True):
         """Fix only proven objective levels and retain a feasible incumbent on interruption."""
         options = problem.options
         if not options:
             diagnostic = AllocationDiagnostic(problem.time, 0, (), "NO_CANDIDATES", True, 0, None)
-            self.diagnostics.append(diagnostic)
+            self._record_diagnostic(diagnostic, retain_diagnostics)
             return (), diagnostic
         build_started = perf_counter()
         priorities = dict(problem.pending_priorities)
@@ -370,16 +403,20 @@ class _CspAllocator:
         validation_error = model.validate()
         model_build_seconds = perf_counter() - build_started
         if validation_error:
-            self.diagnostics.append(AllocationDiagnostic(problem.time, len(x), (), "MODEL_INVALID", False,
-                0, validation_error, model_build_seconds, tuple(phase[0] for phase in phases)))
+            self._record_diagnostic(AllocationDiagnostic(problem.time, len(x), (), "MODEL_INVALID", False,
+                0, validation_error, model_build_seconds, tuple(phase[0] for phase in phases)), retain_diagnostics)
             raise AllocationError(f"Invalid CP-SAT model: {validation_error}")
         incumbent = None
         phase_results = []
         status_name = "BUDGET_EXHAUSTED"
         complete = True
         reason = None
+        work_used = 0.0
         for name, maximize, expression, coefficients in phases:
-            remaining = self.time_limit_seconds-(monotonic()-started)
+            if self.deterministic_work_limit is None:
+                remaining = self.time_limit_seconds - (monotonic() - started)
+            else:
+                remaining = self.deterministic_work_limit - work_used
             if remaining <= 0:
                 complete = False
                 status_name = "BUDGET_EXHAUSTED"
@@ -392,11 +429,13 @@ class _CspAllocator:
                 model.minimize(expression)
             solver, status = self._solve_phase(model, remaining)
             status_name = solver.status_name(status)
+            work = float(solver.response_proto.deterministic_time) if self.deterministic_work_limit is not None else 0.0
+            work_used += work
             if status in (self.cp.OPTIMAL, self.cp.FEASIBLE):
                 incumbent = tuple(k for k, variable in enumerate(x) if solver.value(variable))
                 value = sum(coefficients[k] for k in incumbent)
                 phase_results.append(SolvePhase(name, status_name, value,
-                                                float(solver.best_objective_bound), float(solver.wall_time)))
+                                                float(solver.best_objective_bound), float(solver.wall_time), work))
                 if status == self.cp.FEASIBLE:
                     complete = False
                     reason = "feasible_solution_not_proven_optimal"
@@ -404,20 +443,20 @@ class _CspAllocator:
                 model.add(expression == value)
             elif status == self.cp.UNKNOWN:
                 complete = False
-                phase_results.append(SolvePhase(name, status_name, None, None, float(solver.wall_time)))
+                phase_results.append(SolvePhase(name, status_name, None, None, float(solver.wall_time), work))
                 reason = "previous_incumbent_retained" if incumbent is not None else "no_incumbent_available"
                 break  # No solver.value calls are valid here.
             else:
-                phase_results.append(SolvePhase(name, status_name, None, None, float(solver.wall_time)))
-                self.diagnostics.append(AllocationDiagnostic(problem.time, len(x), tuple(phase_results),
+                phase_results.append(SolvePhase(name, status_name, None, None, float(solver.wall_time), work))
+                self._record_diagnostic(AllocationDiagnostic(problem.time, len(x), tuple(phase_results),
                     status_name, False, 0, "solver_model_error", model_build_seconds,
-                    tuple(phase[0] for phase in phases[len(phase_results):])))
+                    tuple(phase[0] for phase in phases[len(phase_results):])), retain_diagnostics)
                 raise AllocationError(f"Unexpected CP-SAT status {status_name}: optional assignments must admit all-zero")
         selected = () if incumbent is None else incumbent
         diagnostic = AllocationDiagnostic(problem.time, len(x), tuple(phase_results), status_name,
             complete, len(selected), reason, model_build_seconds,
             tuple(phase[0] for phase in phases[len(phase_results):]))
-        self.diagnostics.append(diagnostic)
+        self._record_diagnostic(diagnostic, retain_diagnostics)
         return selected, diagnostic
 
 
@@ -441,8 +480,10 @@ class CspDispatcher(_CspAllocator):
 class CspTeamAllocator(_CspAllocator):
     """Select whole teams from a snapshot without dispatching anyone."""
 
-    def prepare(self, snapshot, team_candidates) -> PreparedTeamAllocation:
+    def prepare(self, snapshot, team_candidates, *, decision_scope=None) -> PreparedTeamAllocation:
         """Validate once before optimizing this immutable set of candidates."""
+        if decision_scope is not None:
+            decision_scope.require_active()
         responders, incidents = _snapshot_entities(snapshot)
         by_key = {}
         for candidate in team_candidates:
@@ -458,17 +499,23 @@ class CspTeamAllocator(_CspAllocator):
             _AllocationOption(team.incident_id, member_ids, team.on_time, team.response_time)
             for (_, member_ids), team in zip(ordered_keys, teams)
         ))
-        return PreparedTeamAllocation(teams, problem)
+        return PreparedTeamAllocation(teams, problem, decision_scope)
 
-    def solve(self, snapshot, team_candidates) -> TeamAllocationResult:
+    def solve(self, snapshot, team_candidates, *, decision_scope=None) -> TeamAllocationResult:
         """Validate and solve one batch within the configured shared budget."""
         started = monotonic()
-        return self._solve_prepared(self.prepare(snapshot, team_candidates), started)
+        return self._solve_prepared(
+            self.prepare(snapshot, team_candidates, decision_scope=decision_scope), started)
 
     def solve_prepared(self, prepared: PreparedTeamAllocation) -> TeamAllocationResult:
         """Solve an already validated batch with a fresh budget and working model."""
         return self._solve_prepared(prepared, monotonic())
 
     def _solve_prepared(self, prepared, started):
-        selected, diagnostic = self._solve(prepared._problem, started)
-        return TeamAllocationResult(tuple(prepared.teams[k] for k in selected), diagnostic)
+        scope = prepared._decision_scope
+        if scope is not None:
+            scope.require_active()
+        selected, diagnostic = self._solve(
+            prepared._problem, started, retain_diagnostics=scope is None or scope.retain_diagnostics)
+        return TeamAllocationResult(tuple(prepared.teams[k] for k in selected),
+                                    diagnostic, scope)

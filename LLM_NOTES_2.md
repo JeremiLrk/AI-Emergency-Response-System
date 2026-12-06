@@ -322,3 +322,208 @@ Phase diagnostics identify proven values and retain each attempted phase's statu
 - Benchmarked 60 multi-pending snapshots sampled across the supplied generator's seed 101, training days 1 and 2, using the existing single-responder replay for responder positions and availability. At sampled release times, the pending set combined pending singleton calls with released, unexpired multi-skill incidents. These are proxy snapshots, not a live team rollout. Each mode used the same snapshots and the default two-second budget. Candidate generation was outside the measured allocation time.
 - Strict mode had 2 to 20 pending calls per snapshot, with a median candidate count of 9 and a maximum of 127. Median model construction and CP-SAT phase time were 0.708 ms and 1.512 ms; their 95th percentiles were 1.852 ms and 11.114 ms. The 55 nonempty batches proved all 157 attempted phases optimal, and five batches had no candidates.
 - Allow-late mode had a median candidate count of 23.5 and a maximum of 150. Median model construction and CP-SAT phase time were 1.024 ms and 3.751 ms; their 95th percentiles were 3.314 ms and 27.362 ms. The 59 nonempty batches proved all 293 attempted phases optimal, and one batch had no candidates. No benchmark batch timed out. These timings describe the sampled workloads rather than a scaling guarantee.
+
+## Plan live team dispatch and same-time events
+
+```text
+The team allocator looks good. Make sure prepared candidates cannot be reused after the simulation state changes, and that allocation decisions are reproducible with the same configuration.
+The next step should be integrating team allocation into the live simulator. Give me a detailed coding plan explaining how we will dispatch whole teams, process individual arrivals, make early responders wait, start treatment when all required skills are present and release all team members after treatment.
+Pay particular attention to event ordering, shift changes, deadlines and preventing partial team dispatches. Explain how the existing single-responder logic can be reused instead of maintaining two separate simulation systems.
+Also explain whether plan validation, diagnostics and statistics should be updated in the same increment or separately.
+Include proposed code snippets, affected files, examples and tests. Do not modify any code yet.
+```
+
+### Discussion
+
+I asked to make prepared candidates expire when live state changes, including when a second decision happens at the same clock time. Codex proposed limiting preparation and solving to a single live decision, then requiring a current decision identity and a match to a canonical candidate before committing anything. The standalone prepared batch can still be reused for experiments on its original frozen inputs. It cannot authorize a dispatch in a later decision or a different episode. Clock time or matching responder IDs alone would miss same-time state changes.
+
+I asked for reproducible decisions under the same configuration. The allocator already uses one worker and a fixed seed, but a wall-clock budget can interrupt the same model at different points. Codex checked that the installed, pinned OR-Tools 9.15.6755 supports deterministic solver time. The proposed reproducible live mode would use stable ordering and a shared deterministic-time budget across phases, while retaining explicit diagnostics for interrupted phases. Repeated runs should compare selected teams and operational events, excluding measured runtimes.
+
+The proposed execution path keeps one event engine. Legacy individual requests become singleton teams before commit. For a selected batch, every incident, member, route and current duty state is checked before any job is recorded or any arrival is queued. Each team member then remains committed through shared completion. Arrivals add their skills to the on-scene union. Early members wait. When all required skills are present, that event sets incident arrival and starts treatment once. A single completion releases the whole team at the incident location, preserving each member's duty flag. A shift ending in the meantime affects future dispatches only. Exact-deadline and zero-duration behavior stays under the existing same-time event loop.
+
+Codex proposed implementing the engine and independent grouped-plan replay as separate reviewable pieces of the same integration milestone. The Part 2 CLI should only be enabled when exported member rows can be replayed as one synchronized incident and written statistics agree with the resulting team timeline. Core counts should stay per incident, with responder usage counted separately. Basic team diagnostics should avoid solo assumptions at launch. Detailed unhandled-reason aggregation and overtime reporting can follow after the execution and replay invariants are verified. No executable code or tests were changed in this planning turn.
+
+## Approval, implementation and verification of shared team execution
+
+```text
+I agree with the shared team execution approach. A few additions before implementation:
+
+- Check every function that uses responder status and make sure waiting responders remain occupied and cannot receive new assignments.
+- The independent plan validator should reconstruct full skill coverage, treatment start and completion from individual arrivals and required skills, rather than trusting the exported times.
+- Test zero-duration assignments where the same responder legitimately handles two incidents sequentially at the same timestamp. Distinguish this from conflicting simultaneous assignments.
+- Keep the deterministic solver budget simple and continue measuring actual runtime.
+- Clearly distinguish completed-on-time, completed-late and unhandled incidents in the statistics.
+
+I approve the shared team execution path and its lifecycle tests. Keep Part 2 CLI activation disabled until independent plan validation and the core statistics are working.
+
+
+
+Comment the new tests, rerun the full suite, report the actual results and update LLM_NOTES. Do not start RL yet. Again Summary at the end
+```
+
+### Discussion and implementation
+
+I asked to protect the waiting state across every responder-eligibility check. Codex audited the simulator, shared candidate generation, allocator input checks and the legacy diagnostic availability field. Candidate generation and commit checks require `can_dispatch`, which is true only when the responder is on duty and their work status is `available`. Waiting members stay at the incident node while occupied, with their availability time set to the shared completion. Shift events update duty without canceling the job. At the final required arrival, the active team's skill union starts treatment and records the incident arrival once. A single completion frees all members at the scene while preserving their duty flags.
+
+I wanted legitimate sequential use at the same timestamp distinguished from conflicting simultaneous use. Codex used one staged batch commit, one member-arrival path and one team-completion path for both singleton and larger teams. A batch that repeats a responder fails before any assignment is recorded. A zero-duration team can complete at that timestamp before the next decision and its members can then be selected again. Scoped allocation results are checked before commit, and the decision scope expires before execution state changes. A previously captured prepared batch can no longer be solved after that scope closes, even if the clock has not advanced.
+
+I asked to keep deterministic budgeting simple while still recording runtime. Codex added one optional solver-work allowance shared across optimization phases. The team entry point defaults to a work limit of 1.0, using the existing one worker and fixed solver seed. This is measured in deterministic solver units, not elapsed seconds. The wall-clock model and solve timings are still captured separately. In-memory statistics now distinguish completed on time, completed late, and unhandled, and use full team arrival to measure response. Each finished incident counts once regardless of how many responders were used.
+
+### Verification performed by Codex
+
+- All 235 tests passed, including 10 new commented lifecycle and budget tests. They cover waiting and retained location, exact-deadline full coverage, late completion, strict rejection, zero-duration sequential reuse, conflicting simultaneous requests, atomic failure of a malformed second team, stale scope rejection, deterministic work shared across phases, and fresh episode state.
+- Ran the complete generated days directly through the Python team API, with Bayesian routing, HMM traffic preference and a deterministic work budget. Seed 101 day 1 in strict mode had 369 incidents: 291 completed on time, none completed late, and 78 unhandled. There were 43 multi-member completions and all 286 solver decisions were optimal. The two executions took 2.644 and 2.624 seconds overall, including 0.301 and 0.284 seconds of solver wall time.
+- Between the two strict runs, ran seed 101 day 2 in allow-late mode. Its 406 incidents included 230 on-time completions, 170 late completions and 6 unhandled, with 46 multi-member completions and all 380 solver decisions optimal. Execution took 6.252 seconds overall, including 0.909 seconds of solver wall time. These are different incident days and are not a paired comparison between deadline policies.
+- The two strict runs matched in allocations, routes, event order, generated plan rows and solver phase evidence. The plan rows were compared for reproducibility. Independent grouped-plan replay was not part of this execution increment and must reconstruct full coverage, treatment start and completion from member routes and arrivals when implemented.
+
+Part 2 CLI activation remains disabled. Team-aware unhandled explanations, independent team-plan replay, overtime reporting and RL remain deferred.
+
+## Plan independent replay, baseline statistics and CLI integration
+
+```text
+The team execution implementation and results look good.
+
+I think the next step is completing the baseline through independent team-plan validation, statistics and Part 2 CLI integration.
+
+Give me a detailed coding plan explaining how the validator will reconstruct individual arrivals, full skill coverage, treatment completion, responder availability and shift eligibility without simply trusting the simulator's calculations.
+
+Also explain how we will measure total overtime, reasons for unhandled incidents, and how often multiple responders were needed compared to when they were chosen despite a solo alternative.
+
+I want to be able to generate scenarios, run the complete baseline and independently validate the resulting plans through the CLI.
+
+Explain the required file changes, proposed logic and tests. Should we complete these changes together or in separate increments?
+
+Do not modify any code yet.
+```
+
+### Discussion
+
+I proposed completing the baseline with an independent validator, reporting and a usable CLI. Codex found that the current exporter already checks replayed member timings and statistics before writing, but the validator still rejects a repeated incident ID, which is valid across distinct members of one team. The proposal is to group membership rows into one departure, reconstruct every route and member arrival from the original roads and road belief inputs, and accumulate skills in chronological arrival batches until the full required set is present. That time is the incident's arrival and treatment start. The verifier then adds service duration, checks duty at departure, and advances every member's availability and location together. For zero-duration jobs with equal departure times, emitted group order distinguishes sequential reuse from conflicting commitments. The plan does not contain or prove decision-time alternatives or optimality.
+
+I asked for overtime and an explanation of how often teams were necessary. We proposed summing each responder's commitment interval outside the union of their roster intervals, including travel and waiting. We separated replayable totals, such as completed teams and overtime, from decision-time evidence, such as whether a feasible solo responder was available when a team was selected. A solo candidate can still be occupied by another assignment in the same decision batch, so its existence does not prove that the selected team was unnecessary. Allow-late mode should distinguish any feasible solo candidate from an on-time one.
+
+For unhandled reasons, Codex proposed collecting evidence during normal candidate creation rather than searching again after the simulation. The stages distinguish absent skills, no scheduled skill holders, lack of duty or availability, route failure, deadline failure, and a feasible team that was not selected. Solver proof and interruption evidence should accompany the last category. These are observed barriers at decisions, not claims that one cause explains the entire incident history.
+
+The proposed order is independent replay and export verification first, overtime and decision evidence second, and explicit Part 2 CLI activation with end-to-end tests third. The supplied generator remains a separate command, with the run and validator consuming its generated CSVs under the same routing and deadline settings. No source code or tests were changed in this planning turn.
+
+## Approval, implementation and verification of independent team-plan replay
+
+```text
+I agree with splitting this into three increments.
+
+For independent validation, make sure the validator reconstructs the team timeline without relying on the simulator's team execution logic.
+
+Also check that teams are inclusion-minimal. Otherwise, an unnecessary responder could arrive after full skill coverage or even after treatment finishes, which conflicts with our current team rules.
+
+Make sure the exporter preserves the correct order of zero-duration assignments at the same timestamp, and document why this ordering matters.
+
+For the later statistics increment, distinguish observed barriers from the actual reason an incident remains unhandled. Also consider lightweight statistics during RL training to avoid unnecessary memory and runtime overhead.
+
+I approve the first increment: independent team-plan replay and export verification. Implement this part and its tests only. Comment the tests, rerun the full suite, validate complete generated days and report the actual results. Update LLM_NOTES as usual.
+
+Do not start the remaining statistics, CLI integration or RL yet. Again a full explanation of the code after
+```
+
+### Discussion and implementation
+
+I asked for a validator that can build its own timeline without using the simulator's team execution. Codex kept the JSON schema and added explicit team replay. It groups rows for one incident, checks that responders are distinct and depart together, and reconstructs each arrival from the original directed roads and declared travel policy. Each responder's ready time and location come from earlier independently replayed assignments. Duty is checked at departure. The validator processes equal-time member arrivals together, unions the responders' original skills until all required skills are present, and adds treatment duration to calculate shared completion. It updates no responder timeline until the whole incident group passes.
+
+I also pointed out why a redundant member breaks the team rules, especially when that person arrives after full coverage or treatment. The validator recomputes coverage without each member in turn and rejects a team if any removal still covers the requirements. This test is independent of the team generator's backtracking. The tests reject redundant specialists both before and after the hypothetical treatment completion.
+
+I asked to document why equal departure times need stable ordering. The exporter keeps the original commitment sequence. The validator breaks equal-time dispatch ties by the first row of each group. A zero-duration team can finish, move its members to the incident node, and release them for another dispatch at the same timestamp. Sorting such rows by incident ID could reverse that dependency and make the next path start at the wrong node. The integration test demonstrates that the emitted order passes while reversing the groups fails.
+
+Before any output is written, the exporter compares independently replayed member travel and arrivals, shared completion, team membership and full-coverage arrival, deadline outcomes, and existing incident-level statistics with the simulator's result. The request to distinguish observed barriers from causal claims remains a requirement for the later reporting increment. For training, we would prefer counters or optional detail collection so full diagnostic histories do not accumulate on every episode. Neither reporting design was implemented in this increment.
+
+### Verification performed by Codex
+
+- Added 11 commented tests for independent source-road and skill reconstruction, simultaneous arrivals, roster and occupancy checks, strict versus late deadlines, minimality, invalid team groups, Bayesian edge validation, stable zero-duration ordering, and export rejection when recorded timing or membership is tampered with. The first run exposed a malformed mock setup in one new test. Codex corrected the context-manager syntax. The full rerun passed all 246 tests.
+- Ran the complete generated days from seed 101, training days 1 and 2, using Bayesian routing, bounded HMM traffic preference and the deterministic team API. Both deadline modes were exported for each day, then a separate Python process reopened the four plan files and validated them without importing the simulator. All four passed. Replay of a saved plan took about 21–23 ms on this machine.
+
+| Day | Mode | Incident count | Member rows | On time | Late | Unhandled |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | Strict | 369 | 334 | 291 | 0 | 78 |
+| 1 | Allow late | 369 | 421 | 226 | 142 | 1 |
+| 2 | Strict | 406 | 343 | 311 | 0 | 95 |
+| 2 | Allow late | 406 | 446 | 230 | 170 | 6 |
+
+The strict plans had no validator warnings. The allow-late plans had one warning per late incident, rather than one per team member. Part 2 CLI activation, additional statistics and decision diagnostics, and RL remain deferred.
+
+## Plan baseline statistics and decision diagnostics
+
+```text
+The independent validation results look good.
+
+The strict versus allow-late results are interesting. Allow-late handles almost every incident but handles fewer incidents on time. Could this be because responders remain occupied with already-late incidents instead of serving new calls?
+
+Make sure the validator handles small floating-point differences correctly and counts incidents missing from the plan as unhandled.
+
+For the next step, give me a detailed coding plan for statistics and diagnostics. Include outcomes per priority, response times, overtime, total responder occupation time, team necessity versus team selection, observed barriers for unhandled incidents and computational runtime.
+
+Also explain how we can keep statistics lightweight during future RL training without changing simulation decisions.
+
+Be critical about which metrics are actually useful. Avoid unnecessary complexity and distinguish independently verifiable statistics from information collected during allocation decisions.
+
+Do not modify any code yet.
+```
+
+### Discussion and read-only checks
+
+I hypothesized that allow-late dispatch occupies responders who could serve new calls on time. Codex rechecked the four saved plans on the two paired generated days. On day 1, 79 incidents that were on time under strict became late or unhandled under allow-late, while 14 previously unhandled incidents became on time. On day 2, the corresponding counts were 89 and eight. For 42 and 50 of the respective losses, at least one member of the strict team was occupied in allow-late on a different incident that ultimately arrived late at the strict departure time. For 28 and 29 of those losses, that other incident was already overdue when dispatched. For example, on day 1 strict dispatched R1 to Critical I22 at 3053 seconds and reached it before the deadline. The allow-late plan had committed R1 to the already-overdue I11 until about 3333 seconds, and I22 completed late. These are observed overlaps between two different timelines, not proof that skipping one assignment would restore the strict outcome. Earlier decisions also change locations and which other calls can be covered.
+
+I asked about float boundaries and omissions. Codex checked a two-incident fixture: strict replay rejected departure 0.1 plus travel 0.2 with a float deadline of 0.3 because the result was 0.30000000000000004. At a deadline equal to that representable arrival, the plan was valid and the missing second incident counted as unhandled in the denominator of two. The proposed policy keeps operational boundaries exact under the shared float model and limits any tolerance to comparing independently aggregated continuous totals, leaving counts, membership, event ordering, and deadline outcomes exact. If decimal equality is required, the clock representation would need a separate design across both simulator and validator.
+
+The reporting plan separates independently replayable outcomes and workload from allocation-only observations. Outcomes by priority should partition all incidents into on time, late, and unhandled. Response means are for completed incidents and should always be read alongside coverage and sample counts. Occupation is summed per responder from dispatch through shared completion, and overtime is the part outside scheduled duty. Occupation on late jobs can help investigate the policy trade-off. Team necessity is measured against feasible solo options at the actual dispatch decision, including whether the solo option was on time or assigned elsewhere in the batch.
+
+For missed calls, the final engine closure outcome and decision-time barriers should be reported separately. Duty, availability, route and deadline checks can provide evidence of what was observed, and a feasible team that was not selected can be reported with observed resource overlap or incomplete solver proof. Neither the final plan nor these observations establishes a unique causal explanation. Runtime reporting should separate candidate construction, allocation model and solver time, and total wall time. Codex proposed a lightweight mode with aggregate counters and no retained per-decision histories for future training, plus parity tests comparing allocations, paths and operational events under deterministic solving. No source or test files were changed in this planning turn.
+
+## Approval, implementation and verification of baseline reporting
+
+```text
+I agree with the reporting plan, with a few additions:
+
+- Keep time comparisons consistent between the simulator, allocator and validator. Document the floating-point limitation rather than introducing different comparison rules.
+- Include mean lateness and distinguish response times for all completed incidents from on-time incidents.
+- Add responder utilization based on occupied time during scheduled shifts. Keep overtime separate and clarify how initial busy periods are treated.
+- Distinguish occupation on late incidents from occupation caused by assignments dispatched after their deadline had already passed.
+- Do not describe multi-member teams with a solo alternative as unnecessary, since that solo responder might be needed elsewhere.
+- Make sure unhandled diagnostics also account for situations where candidate generation is skipped because no responders are dispatchable.
+- Keep lightweight reporting separate from the information the future RL agent will need for its observations and rewards.
+
+I approve the reporting increment with these additions. Keep the implementation simple and avoid unnecessary statistics.
+
+
+
+Implement and test the replayable metrics first, followed by decision evidence and lightweight reporting. Verify that both reporting modes produce identical simulation decisions on the same generated days.
+
+
+
+Comment the new tests, rerun the full suite, report the actual results and update LLM_NOTES. Do not start CLI integration or RL yet. In the end full explanation of the code
+```
+
+### Discussion and implementation
+
+I chose consistent exact floating-point rules over giving the validator its own comparison tolerance. Codex documented the limitation and tested the boundary: the modeled sum 0.1 plus 0.2 is one representable float above 0.3. Strict execution and replay both reject against 0.3 and accept against the exact reconstructed value. Missing incidents remain in the denominator of all released calls and are counted as unhandled.
+
+I asked to distinguish response and lateness measures and clarify workload. The core report partitions outcomes by priority and records a response mean for all completed incidents and another for on-time completions. The overall p90 uses the nearest rank among completed incidents. Mean lateness measures full-coverage arrival minus deadline only for late completions. Occupation is summed in responder-seconds from member departure to shared treatment completion. Overtime is the part of assigned occupation outside scheduled intervals, including gaps. Utilization is the fraction of total scheduled time occupied. Initial busy periods contribute their on-duty overlap only to the utilization numerator. Neither assigned occupation nor overtime includes that pre-existing work. Late-incident occupation includes every commitment on an incident that eventually arrives late. The overdue-departure subset includes commitments whose departure was strictly after the deadline.
+
+Codex implemented replayable totals first. The simulator and independent replay each construct a timeline from their own data, then feed the same pure aggregation formulas. The export check compares their statistics before writing. A hand-calculated test separates team size from incident counts and checks duty overlap, overtime and initial busyness against explicit expected values.
+
+I asked not to label multi-member teams with a solo option as unnecessary. The observer counts whether a feasible solo was present, whether it was on time, and whether at least one such responder was assigned to a different incident in that batch. The detailed output separates the engine's closure reason from observed barriers, including busy or off-duty evidence when the engine skips candidate generation. It can record a previously feasible option, overlapping resources and incomplete solver proof without claiming these caused a particular missed call.
+
+Summary mode keeps aggregate selection and runtime counters but discards the full solver history and per-incident observations. Report mode stores compact incident evidence, without retaining complete snapshots or candidate sets. Both consume the same candidate and solver outputs and leave the policy-facing observations unchanged. Future training observations and rewards are a separate design. Actual execution, candidate-generation, model-building and solver wall times are tracked as runtime measurements rather than simulation seconds.
+
+### Verification performed by Codex
+
+- The original 246 tests passed after adding replayable totals. After diagnostics and summary reporting were added, all 256 tests passed, including 10 new commented tests. These check hand-calculated totals, explicit outcome and float boundaries, alternative team choices, skipped batches, closure versus observed barriers, solver proof and retention parity.
+- Ran summary and report on seed 101 training days 1 and 2, both strict and allow-late. All four pairs produced identical assignments, routes, plan rows, event order, responder and incident state, core statistics and team-selection counts. The saved reporting plans all passed independent validation. Summary retained zero solver decision records, versus 286, 356, 309 and 380 in report mode. One-run wall-time samples were mixed, so this check establishes reduced retention and unchanged decisions rather than a speed improvement.
+
+| Generated day and mode | Assigned occupation (responder-s) | Overtime (responder-s) | Utilization | Late-incident occupation | Overdue-departure occupation |
+|---|---:|---:|---:|---:|---:|
+| 1 strict | 463157.9 | 22345.8 | 51.02% | 0.0 | 0.0 |
+| 1 allow late | 617587.0 | 31206.7 | 67.87% | 276345.9 | 169881.1 |
+| 2 strict | 477164.0 | 26680.8 | 52.14% | 0.0 | 0.0 |
+| 2 allow late | 664814.9 | 44907.0 | 71.75% | 323945.7 | 221665.1 |
+
+Day 1 allow-late had 48 selected multi-member teams without a feasible solo and five with one. Day 2 allow-late had 42 without and four with one. Three of the four Day 2 alternatives were on time, and for two selections a feasible solo responder was assigned elsewhere. These are counts at the dispatch decision. They do not prove that replacing the team would preserve the rest of the batch.
+
+CLI integration and RL remain deferred.
