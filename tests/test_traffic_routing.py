@@ -44,7 +44,7 @@ def network(arcs, **options):
 
 class TrafficRoutingTests(unittest.TestCase):
     def test_cli_bounded_run_and_explicit_configuration(self):
-        args=[sys.executable,str(ROOT/"run.py"),str(ROOT/"Scenarios/Scenario3"),
+        args=[sys.executable,str(ROOT/"run.py"),str(ROOT/"Part 1/Scenarios/Scenario3"),
               "--routing-policy","bayesian","--block-threshold",".2",
               "--traffic-policy","hmm-bounded","--max-extra-fraction",".05","--route","N3","H1"]
         completed=subprocess.run(args,capture_output=True,text=True,check=True)
@@ -142,7 +142,7 @@ class TrafficRoutingTests(unittest.TestCase):
     def test_simulation_uses_selected_travel_seconds_and_deadline_cap(self):
         arcs=[("A","B",10,.9),("B","D",10,.9),("A","C",10,.1),("C","D",11,.1)]
         graph, roads, router=network(arcs,policy="bounded",max_extra_fraction=.05)
-        base=load_scenario(ROOT/"Scenarios/Scenario1")
+        base=load_scenario(ROOT/"Part 1/Scenarios/Scenario1")
         scenario=replace(base,nodes=tuple(Node(n,n,0,0,"normal") for n in "ABCD"), roads=roads,
             responders=(Responder("R","Ambulance","A",frozenset({"First aid"}),"Available",0),),
             incidents=(Incident("I","D","High",100,"First aid",0,7),),
@@ -164,7 +164,7 @@ class TrafficRoutingTests(unittest.TestCase):
 
     def test_actual_scenarios_tie_and_bounded_preserve_bayesian_times(self):
         for number in (1,2,3):
-            scenario=load_scenario(ROOT/f"Scenarios/Scenario{number}")
+            scenario=load_scenario(ROOT/f"Part 1/Scenarios/Scenario{number}")
             graph=build_bayesian_graph(scenario,infer_scenario(scenario),blocked_threshold=.2)
             traffic=infer_traffic(scenario)
             tie=TrafficRouter(scenario.roads,traffic)

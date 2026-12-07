@@ -27,7 +27,7 @@ class BayesianTests(unittest.TestCase):
         Preconditions: Scenario1 exists. Postconditions: self.s and self.tables
         contain valid inputs; no source files change.
         """
-        self.s = load_scenario(ROOT / "Scenarios/Scenario1")
+        self.s = load_scenario(ROOT / "Part 1/Scenarios/Scenario1")
         self.tables = self.s.road_probabilities
 
     def assert_distribution(self, actual, expected):
@@ -109,7 +109,7 @@ class BayesianTests(unittest.TestCase):
 
     def test_all_scenarios_normalize(self):
         """All supplied roads receive full finite distributions summing to one."""
-        for directory in sorted((ROOT / "Scenarios").glob("Scenario*")):
+        for directory in sorted((ROOT / "Part 1/Scenarios").glob("Scenario*")):
             s = load_scenario(directory)
             beliefs = infer_scenario(s)
             self.assertEqual(len(beliefs), len(s.roads))

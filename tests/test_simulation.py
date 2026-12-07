@@ -58,7 +58,7 @@ def fixture(incidents, responders=None, edges=(("A", "B", 5), ("B", "A", 3))):
     Postconditions: returns (scenario, graph); replaces evidence with empty inputs
         rather than retaining unrelated Scenario1 references. No files are changed.
     """
-    base = load_scenario(ROOT / "Scenarios/Scenario1")
+    base = load_scenario(ROOT / "Part 1/Scenarios/Scenario1")
     s = replace(base,
         nodes=tuple(Node(n, n, 0, 0, "normal") for n in ("A", "B", "C")),
         roads=tuple(Road(a, b, seconds, 1, "main") for a, b, seconds in edges),
@@ -515,9 +515,9 @@ class SimulationTests(unittest.TestCase):
 
     def test_real_scenario_script_uses_estimates_and_finishes_service_after_deadline(self):
         """Real Scenario1 scripts exercise Bayesian routing, initial busy time and completion."""
-        s = load_scenario(ROOT / "Scenarios/Scenario1")
+        s = load_scenario(ROOT / "Part 1/Scenarios/Scenario1")
         g = build_bayesian_graph(s, infer_scenario(s), blocked_threshold=.2)
-        script = load_script(ROOT / "examples/scenario1_script.json")
+        script = load_script(ROOT / "Part 1/examples/scenario1_script.json")
         result = simulate(s, g, script, decision_times=script.decision_times)
         self.assertEqual(len(result.assignments), 4)
         states = {v.incident.id: v for v in result.incidents}
@@ -532,7 +532,7 @@ class SimulationTests(unittest.TestCase):
     def test_all_real_scenarios_reveal_all_incidents_without_an_allocator(self):
         """No-op dispatch verifies complete streams and finite strict/late termination."""
         for name in ("Scenario1", "Scenario2", "Scenario3"):
-            s = load_scenario(ROOT / "Scenarios" / name)
+            s = load_scenario(ROOT / "Part 1/Scenarios" / name)
             g = build_bayesian_graph(s, infer_scenario(s), blocked_threshold=.2)
             for strict in (True, False):
                 result = simulate(s, g, lambda view: (), strict_deadlines=strict)
@@ -542,9 +542,9 @@ class SimulationTests(unittest.TestCase):
 
     def test_real_commitments_independent_replay(self):
         """Replay Scenario1 commitments without consulting the controller's private state."""
-        s = load_scenario(ROOT / "Scenarios/Scenario1")
+        s = load_scenario(ROOT / "Part 1/Scenarios/Scenario1")
         graph = build_bayesian_graph(s, infer_scenario(s), blocked_threshold=.2)
-        script = load_script(ROOT / "examples/scenario1_script.json")
+        script = load_script(ROOT / "Part 1/examples/scenario1_script.json")
         result = simulate(s, graph, script, decision_times=script.decision_times)
         responders = {r.id: r for r in s.responders}
         incidents = {i.id: i for i in s.incidents}

@@ -14,7 +14,7 @@ from emergency_response.routing import build_graph
 from emergency_response.search import astar, straight_line_heuristic, ucs
 
 ROOT = Path(__file__).resolve().parents[1]
-SCENARIOS = ROOT / "Scenarios"
+SCENARIOS = ROOT / "Part 1/Scenarios"
 
 
 class Part2LoadingTests(unittest.TestCase):

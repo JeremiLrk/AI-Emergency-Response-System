@@ -1,11 +1,12 @@
 """Assignment section 5 outputs, projected from the existing final simulation.
 
 No dispatch, routing or event scheduling is performed here. Independent replay
-must agree with simulation records and statistics before either file is written.
+must agree with simulation records and statistics before any output is written.
 """
 from collections import Counter
 from dataclasses import asdict
 import json
+from os.path import relpath
 from pathlib import Path
 
 from .diagnostics import render_explanations
@@ -141,6 +142,9 @@ def render_statistics(statistics, validation, *, configuration, incidents, expla
     time_limit = configuration.get("solver_time_limit_seconds")
     if time_limit is not None and allocator == "csp":
         lines.append(f"  Solver time limit per decision: {time_limit:g} seconds")
+    work_limit = configuration.get("deterministic_work_limit")
+    if work_limit is not None and allocator == "csp":
+        lines.append(f"  Solver deterministic work allowance per decision: {work_limit:g}")
     if unhandled and not configuration.get("team_plan"):
         if explanations:
             lines.extend(render_explanations(explanations))
@@ -235,7 +239,7 @@ def write_outputs(scenario, result, output_directory, *, routing_policy="baselin
     Parameters:
         scenario: Original validated inputs, used only by independent replay.
         result: Final immutable SimulationResult, sole source of exported decisions.
-        output_directory: Destination for exact names plan.json/statistics.txt.
+        output_directory: Destination for plan.json, statistics.txt and config.json.
         routing_policy/blocked_threshold: Original run's travel estimation policy;
             passed explicitly to independent validation, not encoded in plan schema.
         configuration: Optional JSON-compatible extra run settings (allocator,
@@ -245,9 +249,9 @@ def write_outputs(scenario, result, output_directory, *, routing_policy="baselin
         execution. Source inputs and output files must not change concurrently.
     Postconditions: validates schema/operational constraints, reconstructed durations,
         arrival/completion and independent statistics BEFORE writing. Returns output
-        paths and validation. Writes required files, replacing same-name previous
-        outputs; never changes input data, dispatch decisions or Git index. File I/O
-        errors propagate; two separate files are not a filesystem transaction.
+        paths and validation. Writes the plan, statistics and configuration, replacing
+        same-name previous outputs. Input data, dispatch decisions and the Git index
+        are untouched. File I/O errors propagate; the writes are not a transaction.
     Raises: ValueError for invalid/inconsistent results, including fabricated timing;
         OSError for inaccessible output. No invalid plan is deliberately published.
     """
@@ -279,19 +283,26 @@ def write_outputs(scenario, result, output_directory, *, routing_policy="baselin
         raise ValueError("Export statistics disagree with independent original-data replay")
     settings = dict(configuration or {})
     settings.setdefault("scenario", scenario.directory.name)
-    settings.update(routing_policy=routing_policy,blocked_threshold=blocked_threshold,
-                    strict_deadlines=result.strict_deadlines)
-    if team_plan:
-        settings["team_plan"] = True
+    destination = Path(output_directory).resolve()
+    try:
+        scenario_reference = Path(relpath(scenario.directory, destination)).as_posix()
+    except ValueError:  # Windows cannot express a relative path across drives.
+        scenario_reference = scenario.directory.as_posix()
+    settings.update(assignment_part=2 if team_plan else 1, scenario_directory=scenario_reference,
+                    team_plan=team_plan, routing_policy=routing_policy,
+                    blocked_threshold=blocked_threshold, strict_deadlines=result.strict_deadlines)
     plan_text = json.dumps(plan,indent=2,allow_nan=False)+"\n"
+    config_text = json.dumps(settings, indent=2, allow_nan=False) + "\n"
     statistics_text = render_statistics(
         statistics, validation, configuration=settings, incidents=scenario.incidents,
         explanations=result.unhandled_explanations, team_report=result.team_report,
     )
-    destination = Path(output_directory)
     destination.mkdir(parents=True,exist_ok=True)
-    plan_path, statistics_path = destination/"plan.json", destination/"statistics.txt"
+    plan_path, statistics_path, config_path = (destination / name for name in
+                                               ("plan.json", "statistics.txt", "config.json"))
     plan_path.write_text(plan_text,encoding="utf-8")
     statistics_path.write_text(statistics_text,encoding="utf-8")
+    config_path.write_text(config_text, encoding="utf-8")
     return {"plan":str(plan_path.resolve()),"statistics":str(statistics_path.resolve()),
+            "config": str(config_path),
             "validation":asdict(validation)}

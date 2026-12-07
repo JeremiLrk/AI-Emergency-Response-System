@@ -527,3 +527,77 @@ Summary mode keeps aggregate selection and runtime counters but discards the ful
 Day 1 allow-late had 48 selected multi-member teams without a feasible solo and five with one. Day 2 allow-late had 42 without and four with one. Three of the four Day 2 alternatives were on time, and for two selections a feasible solo responder was assigned elsewhere. These are counts at the dispatch decision. They do not prove that replacing the team would preserve the rest of the batch.
 
 CLI integration and RL remain deferred.
+
+## Plan the Part 2 CLI and baseline gate
+
+```text
+The reporting implementation looks good. Make sure utilization is handled correctly when there is no scheduled duty time.
+
+I am making another Git commit at this checkpoint.
+
+The next step should be Part 2 CLI activation and final baseline testing. Give me a coding plan explaining how I can generate scenarios, run the complete simulator and independently validate the exported plans through the CLI.
+
+Include the required file changes, commands, README updates and end-to-end tests. Make sure the generator inputs remain unchanged and that all existing AI components work together correctly.
+
+Keep this increment simple. I want to finish the baseline so we can move on to Reinforcement Learning.
+
+Do not modify any code yet.
+```
+
+### Discussion
+
+I asked to finish the baseline with a simple CLI workflow and to protect the supplied generator inputs. Codex confirmed that the tracked ZIP matches the original download byte for byte. The proposed workflow extracts it into an ignored working directory, calls the supplied generator unchanged, uses an explicit Part 2 run flag, and independently replays the saved plan in a separate process. The runner would reuse the loader and Bayesian, search, HMM, CP-SAT and simulation pipeline. The verifier would need original road and deadline settings but not the traffic preference or solver settings.
+
+I asked to verify zero scheduled duty. The targeted test passed: a supplied header-only shift roster has zero scheduled seconds, undefined utilization and no dispatches. A legacy scenario has no roster-based utilization measure. The proposed CLI test also checks the text and JSON rendering and that omitted incidents are unhandled.
+
+The CLI plan keeps the original Part 1 menu and commands. Part 2 would use the existing deterministic solver budget and full reporting, save to a separately named output directory, and reject unsupported legacy modes. Test the same fresh generated day in both deadline modes, independently validate each saved plan, compare repeat plan rows, and fingerprint the archive, supplied source inputs and generated scenario to catch writes. This is a plan awaiting approval. The repository and Git checkpoint were left untouched while drafting it.
+
+## Separate the Part 1 archive before activating the Part 2 CLI
+
+```text
+okay before we move on, get known with the code, i unpacked the zip for assigbnment 2, and teh results and scenarios of part 1 i want them seperately, fix the readmes code etc, so the part 1 parts are separate, from the part 2 parts, and then lets move on further. of the plan you just gave, regive it knwoing these changes i just gave you and you will implement
+```
+
+I unpacked the official Part 2 package under `Assignment 2 Scenarios/` and asked for the original Part 1 material to be separated before CLI activation. Codex kept my extracted files in place and moved the original scenarios, saved outputs, examples, submitted report, and documentation under `Part 1/`. The earlier README duplicates were kept as historical snapshots. The root README now points to the shared code, each assignment's inputs, and the intended generated-data and results folders. The menu, benchmark defaults, documentation, and tests use the relocated files. Explicit Part 1 runs default to a separate directory per scenario and deadline mode, while an explicit output directory still overrides that default.
+
+Codex tested both original benchmark entry points, independently replayed all six saved Part 1 experimental plans, and reran the full suite with 257 tests passing. The extracted generator produced 314 incidents on a separate development smoke run. Hash checks found no changes to the extracted generator or city inputs. No solver, routing, simulation, or replay rules were changed by the layout work.
+
+The revised CLI plan now runs the extracted generator directly, writes generated incident days under `Part 2/Generated/`, and will write baseline outputs under `Part 2/results/`. The planned `--part2` entry points still need approval and implementation. The older extraction instructions above reflect the layout that existed when that plan was written.
+
+## Approval, implementation and end-to-end verification of the Part 2 CLI
+
+```text
+I agree with the revised CLI plan, with a few changes:
+
+- Move the extracted Assignment 2 generator and its supplied files inside `Part 2/Generator/`. Keep the shared source code at the repository root.
+- Avoid tracking both the ZIP and extracted files unnecessarily.
+- I want to be able to simply run `python run.py`, like in Assignment 1, and use an interactive menu. Let me choose between Part 1 and Part 2, select or generate a scenario, choose the deadline mode and configure the relevant AI components.
+- Provide sensible default settings so I don't have to configure everything manually each time. Keep command-line arguments available for automated experiments and future RL training.
+- Save the actual run configuration in `config.json` for reproducibility and independent validation.
+- Use a controlled test scenario that guarantees a multi-member team when testing rejection of incomplete teams.
+- Ignore generated scenarios and temporary results in Git, while allowing selected evaluation results and trained models to be committed later.
+
+I approve the CLI implementation with these changes. Keep the menu simple, consistent with Assignment 1 and easy to use. Update the READMEs and run the complete end-to-end tests for both deadline modes on the same generated day.
+
+
+
+Comment the new tests, report the actual results and update LLM_NOTES. Do not start RL yet.
+```
+
+### Discussion and implementation
+
+I chose one menu at the existing `run.py` entry point instead of separate programs for each assignment. Codex added a menu that first selects the assignment, then the scenario, deadline rule and AI settings. In Part 2, it lists generated folders, accepts a separate directory or invokes the supplied generator. Pressing Enter at the settings prompts uses strict deadlines, Bayesian routing with a 20% blockage cutoff, bounded HMM traffic preference, and CP-SAT with its existing budget. Custom settings and explicit CLI switches reach the same parser and baseline. There is no separate menu-only allocator or simulator.
+
+I requested saved settings rather than relying on memory of command-line flags. The exporter now writes `config.json` next to the validated plan and report. It records the scenario reference, assignment, routing and deadline rules, solver settings and versions when applicable, and the seed and day when the menu actually generated them. The standalone validator can derive its input paths and replay rules from that file, without invoking simulation or reading predictions from the solver. Explicit validation options are still available. They cannot silently override the configuration's replay rules.
+
+I requested a controlled way to test an incomplete team. The test makes one responder capable of First aid and the other capable of Rescue, then uses a call requiring both skills at their shared node. The real CLI emits exactly two rows, and removing one row causes independent replay to return exit 1 with a capability error. The zero-duty fixture exports a valid empty plan, leaves the call unhandled and reports undefined utilization.
+
+The supplied generator and fixed city files were moved under `Part 2/Generator/` without editing their contents. The ZIP is not duplicated in the working tree. Generated days and ordinary local results are ignored; selected evaluation results and later model artifacts have locations that remain trackable.
+
+### Verification performed by Codex
+
+- The full suite passed all 263 tests, including six new commented CLI tests. They cover the real generator, both deadline policies, independent replay using saved and explicit settings, deterministic plan output in summary mode, invalid inputs, the guaranteed incomplete team and both Part 2 menu paths.
+- Generated seed 101, training day 1 once and ran the same 369 incidents through both policies. Strict had 291 on-time completions, no late completions and 78 unhandled. Allow-late had 226 on-time completions, 142 late completions and one unhandled. Both saved plans passed standalone config-based replay. Strict emitted 334 member rows and no replay warnings. Allow-late emitted 421 member rows and one warning per late incident. An initial PowerShell acceptance command expanded a single flag character by character; the corrected command replayed both modes successfully. The CLI itself passed its subprocess tests.
+- Input hashes confirmed that the supplied generator and city files, and the generated scenario files used in the test, stayed unchanged.
+
+This finishes the baseline CLI increment. No RL was implemented.

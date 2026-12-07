@@ -1,3 +1,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+/Part 1/results/runs/
+/Part 2/Generated/
+/Part 2/results/*
+!/Part 2/results/evaluation/

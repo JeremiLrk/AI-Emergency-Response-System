@@ -1,4 +1,4 @@
-"""Load and validate the supplied Scenarios/ScenarioN input schema.
+"""Load and validate the supplied emergency-response scenario schemas.
 
 Errors carry a filename and record context. Probabilities are checked, never
 silently normalized. Missing report/history coverage is allowed and reported.
@@ -399,7 +399,7 @@ def load_scenario(directory, *, part2=False) -> Scenario:
 
     Returns a typed Scenario with directed roads, all incident input records,
     source-specific road reports, sorted per-road traffic histories, validated
-    probability tables, and warnings. Units follow Scenarios/README.md: metres,
+    probability tables, and warnings. Units follow Part 1/Scenarios/README.md: metres,
     metres/second, and seconds. No inference, allocation or simulation is performed.
 
     Structural errors (for example duplicate IDs, unknown roads, inconsistent
@@ -423,7 +423,7 @@ def load_scenario(directory, *, part2=False) -> Scenario:
 
     Preconditions:
         directory must be accessible and contain the required readable UTF-8 files.
-        Caller interprets units according to Scenarios/README.md (metres,
+        Caller interprets units according to Part 1/Scenarios/README.md (metres,
         metres/second, seconds); units cannot be deduced from numeric cells.
         Structural/domain checks run before a Scenario is returned.
 

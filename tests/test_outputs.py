@@ -35,7 +35,7 @@ class OutputTests(unittest.TestCase):
         expected={(1,True):(6,6),(1,False):(7,5),(2,True):(11,11),
                   (2,False):(12,10),(3,True):(13,13),(3,False):(20,11)}
         for number in (1,2,3):
-            scenario=load_scenario(ROOT/f"Scenarios/Scenario{number}")
+            scenario=load_scenario(ROOT/f"Part 1/Scenarios/Scenario{number}")
             graph=build_bayesian_graph(scenario,infer_scenario(scenario),blocked_threshold=.2)
             traffic=infer_traffic(scenario)
             for strict in (True,False):
@@ -124,6 +124,19 @@ class OutputTests(unittest.TestCase):
 
 
 class OutputCLITests(unittest.TestCase):
+    def test_explicit_default_outputs_stay_under_part1_and_separate_deadline_modes(self):
+        # Redirect the Part 1 result root so the test never overwrites saved runs.
+        with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory:
+            results = Path(directory)
+            for mode, flags in (("strict", []), ("allow-late", ["--allow-late"])):
+                with self.subTest(mode=mode), patch.object(run, "PART1_RESULTS", results), \
+                        patch("sys.argv", ["run.py", str(ROOT / "Part 1/Scenarios/Scenario1"), *flags]), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    run.main()
+                destination = results / "runs" / "Scenario1" / mode
+                self.assertTrue((destination / "plan.json").is_file())
+                self.assertTrue((destination / "statistics.txt").is_file())
+
     def call_cli(self,directory,*options):
         """Run real CLI entry in-process with captured output and temporary destination.
 
@@ -131,7 +144,7 @@ class OutputCLITests(unittest.TestCase):
         Preconditions: Scenario1 readable. Postconditions: decoded stdout; argv restored.
         """
         stream=io.StringIO()
-        with patch("sys.argv",["run.py",str(ROOT/"Scenarios/Scenario1"),"--output-dir",str(directory),*options]),contextlib.redirect_stdout(stream):
+        with patch("sys.argv",["run.py",str(ROOT/"Part 1/Scenarios/Scenario1"),"--output-dir",str(directory),*options]),contextlib.redirect_stdout(stream):
             run.main()
         return json.loads(stream.getvalue())
 
@@ -145,7 +158,7 @@ class OutputCLITests(unittest.TestCase):
                     return original_writer(scenario, result, directory, **options)
 
                 stream = io.StringIO()
-                with patch("sys.argv", ["run.py"]), patch("builtins.input", return_value=str(number)), \
+                with patch("sys.argv", ["run.py"]), patch("builtins.input", side_effect=["1", str(number), "", ""]), \
                      patch("run.write_outputs", side_effect=redirected_writer), contextlib.redirect_stdout(stream):
                     run.main()
 
@@ -162,6 +175,7 @@ class OutputCLITests(unittest.TestCase):
                 self.assertIn("Minimum reduction in traffic exposure: 10%", report)
                 self.assertIn("Mode: Strict deadlines", report)
                 self.assertEqual(len(load_plan(Path(directory) / "plan.json")), expected_handled[number])
+                self.assertEqual(json.loads((Path(directory) / "config.json").read_text())["assignment_part"], 1)
 
     def test_menu_invalid_choice_exit_and_end_of_input(self):
         """Invalid input is retried, while exit and closed input end cleanly."""
@@ -173,7 +187,7 @@ class OutputCLITests(unittest.TestCase):
                 run.main()
                 writer.assert_not_called()
             if answers[0] == "bad":
-                self.assertIn("Please enter 1, 2, 3 or 0.", stream.getvalue())
+                self.assertIn("Please enter one of the listed choices.", stream.getvalue())
 
     def test_normal_and_comparison_outputs_match_stdout(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory:
@@ -190,10 +204,10 @@ class OutputCLITests(unittest.TestCase):
                 self.assertTrue(report["valid"])
                 self.assertEqual(report["statistics"],compared["comparison"][allocator]["statistics"])
 
-    def test_default_output_directory_is_working_directory(self):
+    def test_explicit_dot_output_directory_is_working_directory(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory:
-            completed=subprocess.run([sys.executable,str(ROOT/"run.py"),str(ROOT/"Scenarios/Scenario1"),
-                "--allocator","nearest"],cwd=directory,capture_output=True,text=True,check=True)
+            completed=subprocess.run([sys.executable,str(ROOT/"run.py"),str(ROOT/"Part 1/Scenarios/Scenario1"),
+                "--allocator","nearest","--output-dir","."],cwd=directory,capture_output=True,text=True,check=True)
             data=json.loads(completed.stdout)
             self.assertTrue((Path(directory)/"plan.json").is_file())
             self.assertTrue((Path(directory)/"statistics.txt").is_file())
@@ -202,7 +216,7 @@ class OutputCLITests(unittest.TestCase):
     def test_standalone_validator_and_late_policy_exit_codes(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory:
             data=self.call_cli(directory,"--routing-policy","bayesian","--block-threshold",".2")
-            command=[sys.executable,str(ROOT/"validate_plan.py"),str(ROOT/"Scenarios/Scenario1"),
+            command=[sys.executable,str(ROOT/"validate_plan.py"),str(ROOT/"Part 1/Scenarios/Scenario1"),
                      data["output_files"]["plan"],"--routing-policy","bayesian","--block-threshold",".2"]
             completed=subprocess.run(command,capture_output=True,text=True)
             self.assertEqual(completed.returncode,0,completed.stderr)
@@ -217,7 +231,7 @@ class OutputCLITests(unittest.TestCase):
 
     def test_route_only_diagnostic_does_not_write_artifacts(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory:
-            subprocess.run([sys.executable,str(ROOT/"run.py"),str(ROOT/"Scenarios/Scenario1"),
+            subprocess.run([sys.executable,str(ROOT/"run.py"),str(ROOT/"Part 1/Scenarios/Scenario1"),
                 "--route","N1","N2"],cwd=directory,capture_output=True,text=True,check=True)
             self.assertFalse((Path(directory)/"plan.json").exists())
             self.assertFalse((Path(directory)/"statistics.txt").exists())
@@ -229,7 +243,7 @@ class OutputCLITests(unittest.TestCase):
             result=self.call_cli(directory,"--simulate-script",str(script),"--allow-late")
             self.assertTrue(result["output_files"]["validation"]["valid"])
             self.assertFalse(result["output_files"]["validation"]["deadline_compliant"])
-            command=[sys.executable,str(ROOT/"validate_plan.py"),str(ROOT/"Scenarios/Scenario1"),str(Path(directory)/"plan.json")]
+            command=[sys.executable,str(ROOT/"validate_plan.py"),str(ROOT/"Part 1/Scenarios/Scenario1"),str(Path(directory)/"plan.json")]
             strict=subprocess.run(command,capture_output=True,text=True)
             self.assertEqual(strict.returncode,1,strict.stderr)
             self.assertIn("deadline",{e["code"] for e in json.loads(strict.stdout)["errors"]})

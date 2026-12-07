@@ -145,7 +145,7 @@ class DiagnosticTests(unittest.TestCase):
 
     def test_all_three_scenarios_recording_on_off_are_identical(self):
         for number in (1, 2, 3):
-            scenario = load_scenario(ROOT / f"Scenarios/Scenario{number}")
+            scenario = load_scenario(ROOT / f"Part 1/Scenarios/Scenario{number}")
             graph = build_bayesian_graph(scenario, infer_scenario(scenario), blocked_threshold=.2)
             traffic = infer_traffic(scenario)
             for strict in (True, False):

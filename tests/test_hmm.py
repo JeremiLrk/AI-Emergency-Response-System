@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class ForwardTests(unittest.TestCase):
     def setUp(self):
         """Load actual Scenario2 for each independent test; no input changes."""
-        self.scenario = load_scenario(ROOT / "Scenarios/Scenario2")
+        self.scenario = load_scenario(ROOT / "Part 1/Scenarios/Scenario2")
 
     def test_worked_actual_sequence_all_prefixes(self):
         rows = self.scenario.traffic_history[("H2", "N8")]
@@ -53,12 +53,12 @@ class ForwardTests(unittest.TestCase):
         self.assertEqual(traffic[("N8", "H2")].probabilities, {"Low": .5, "Medium": .35, "High": .15})
         self.assertTrue(traffic[("N8", "H2")].prior_only)
         self.assertFalse(traffic[("H2", "N8")].prior_only)
-        s3 = load_scenario(ROOT / "Scenarios/Scenario3")
+        s3 = load_scenario(ROOT / "Part 1/Scenarios/Scenario3")
         self.assertEqual(forward_filter(s3.traffic_probabilities, []), {"Low": .6, "Medium": .3, "High": .1})
 
     def test_all_scenarios_coverage_counts_and_no_mutation(self):
         for number, histories, observations in ((1,14,140),(2,3,15),(3,10,100)):
-            scenario = load_scenario(ROOT / f"Scenarios/Scenario{number}")
+            scenario = load_scenario(ROOT / f"Part 1/Scenarios/Scenario{number}")
             before = copy.deepcopy(scenario)
             result = infer_traffic(scenario)
             self.assertEqual(set(result), {r.key for r in scenario.roads})

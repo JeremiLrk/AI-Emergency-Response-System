@@ -34,7 +34,7 @@ class RiskRoutingTests(unittest.TestCase):
         Parameters: self is the test receiver. Preconditions: Scenario1 readable.
         Postconditions: valid scenario and a fresh full posterior mapping exist.
         """
-        self.s = load_scenario(ROOT / "Scenarios/Scenario1")
+        self.s = load_scenario(ROOT / "Part 1/Scenarios/Scenario1")
         self.beliefs = infer_scenario(self.s)
 
     def test_conditional_time_includes_normalization(self):
@@ -125,7 +125,7 @@ class RiskRoutingTests(unittest.TestCase):
 
     def test_all_pairs_bayesian_graph_against_astar(self):
         """Compare UCS/A* costs, reachability and both paths for 845 Bayesian pairs."""
-        for directory in sorted((ROOT / "Scenarios").glob("Scenario*")):
+        for directory in sorted((ROOT / "Part 1/Scenarios").glob("Scenario*")):
             s = load_scenario(directory)
             graph = build_bayesian_graph(s, infer_scenario(s), blocked_threshold=.2)
             for goal in (n.id for n in s.nodes):
@@ -169,7 +169,7 @@ class CLITests(unittest.TestCase):
     def test_bayesian_cli_preserves_full_beliefs(self):
         """The CLI emits distributions, conditional cost, detour and honest risk bounds."""
         output = io.StringIO()
-        args = ["run.py", str(ROOT / "Scenarios/Scenario1"), "--route", "N1", "N2",
+        args = ["run.py", str(ROOT / "Part 1/Scenarios/Scenario1"), "--route", "N1", "N2",
                 "--routing-policy", "bayesian", "--block-threshold", ".2"]
         with patch("sys.argv", args), contextlib.redirect_stdout(output):
             run.main()
@@ -191,7 +191,7 @@ class CLITests(unittest.TestCase):
         for options in (["--route", "N1", "N2", "--routing-policy", "bayesian"],
                         ["--block-threshold", ".2"],
                         ["--routing-policy", "bayesian"]):
-            with patch("sys.argv", ["run.py", str(ROOT / "Scenarios/Scenario1"), *options]), contextlib.redirect_stderr(io.StringIO()):
+            with patch("sys.argv", ["run.py", str(ROOT / "Part 1/Scenarios/Scenario1"), *options]), contextlib.redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit):
                     run.main()
 

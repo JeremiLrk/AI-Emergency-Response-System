@@ -9,6 +9,7 @@ from emergency_response.allocation import CspDispatcher
 from emergency_response.baseline import NearestDispatcher
 from emergency_response.bayesian import infer_scenario
 from emergency_response.loaders import load_scenario
+from emergency_response.project_paths import PART1_RESULTS, PART1_SCENARIOS
 from emergency_response.risk_routing import build_bayesian_graph
 from emergency_response.simulation import simulate
 from emergency_response.statistics import summarize
@@ -58,10 +59,10 @@ def main():
         counts, mean response seconds and proof warnings; scenarios unchanged.
     """
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scenario-root", default="Scenarios")
+    parser.add_argument("--scenario-root", default=PART1_SCENARIOS)
     parser.add_argument("--block-threshold", required=True, type=float)
     parser.add_argument("--solver-time-limit", default=2.0, type=float)
-    parser.add_argument("--output", default="results/allocation_comparison.json")
+    parser.add_argument("--output", default=PART1_RESULTS / "allocation_comparison.json")
     args = parser.parse_args()
     result = compare_scenarios(args.scenario_root, blocked_threshold=args.block_threshold,
                                time_limit_seconds=args.solver_time_limit)

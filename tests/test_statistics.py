@@ -71,7 +71,7 @@ class AutomaticCLITests(unittest.TestCase):
         Postconditions: returns decoded output; restores sys.argv and stdout.
         """
         output = io.StringIO()
-        with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory, patch("sys.argv", ["run.py", str(ROOT / "Scenarios/Scenario1"), "--output-dir", directory, *options]), contextlib.redirect_stdout(output):
+        with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory, patch("sys.argv", ["run.py", str(ROOT / "Part 1/Scenarios/Scenario1"), "--output-dir", directory, *options]), contextlib.redirect_stdout(output):
             run.main()
         return json.loads(output.getvalue())
 

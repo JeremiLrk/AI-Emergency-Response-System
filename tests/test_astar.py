@@ -136,7 +136,7 @@ class AstarTests(unittest.TestCase):
 
     def test_actual_heuristic_is_consistent_and_admissible_on_both_graphs(self):
         for number in (1,2,3):
-            scenario = load_scenario(ROOT/f'Scenarios/Scenario{number}')
+            scenario = load_scenario(ROOT/f'Part 1/Scenarios/Scenario{number}')
             graphs = [build_graph(scenario), build_bayesian_graph(scenario,infer_scenario(scenario),blocked_threshold=.2)]
             for graph in graphs:
                 for goal in (n.id for n in scenario.nodes):
@@ -183,7 +183,7 @@ class AstarTests(unittest.TestCase):
         h = straight_line_heuristic(scenario,graph,'B')
         self.assertIsNone(astar(graph,'A','B',h))
         self.assertEqual(astar(graph,'B','B',h).seconds,0)
-        scenario = load_scenario(ROOT/'Scenarios/Scenario1')
+        scenario = load_scenario(ROOT/'Part 1/Scenarios/Scenario1')
         graph = build_bayesian_graph(scenario,infer_scenario(scenario),blocked_threshold=0)
         h = straight_line_heuristic(scenario,graph,'N1')
         self.assertIsNone(astar(graph,'H1','N1',h))

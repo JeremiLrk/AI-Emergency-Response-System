@@ -10,6 +10,7 @@ from emergency_response.baseline import NearestDispatcher
 from emergency_response.bayesian import infer_scenario
 from emergency_response.hmm import infer_traffic
 from emergency_response.loaders import load_scenario
+from emergency_response.project_paths import PART1_RESULTS, PART1_SCENARIOS
 from emergency_response.risk_routing import build_bayesian_graph, route_blockage_bounds
 from emergency_response.search import ucs
 from emergency_response.simulation import simulate
@@ -102,12 +103,12 @@ def main():
     Postconditions: writes one report, prints metrics; no scenario/code changes.
     """
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scenario-root", default="Scenarios")
+    parser.add_argument("--scenario-root", default=PART1_SCENARIOS)
     parser.add_argument("--block-threshold", required=True, type=float)
     parser.add_argument("--max-extra-fraction", type=float, default=.05)
     parser.add_argument("--min-exposure-reduction", type=float, default=.10)
     parser.add_argument("--solver-time-limit", type=float, default=2.0)
-    parser.add_argument("--output", default="results/traffic_comparison.json")
+    parser.add_argument("--output", default=PART1_RESULTS / "traffic_comparison.json")
     args = parser.parse_args()
     report = compare_scenarios(args.scenario_root, blocked_threshold=args.block_threshold,
         max_extra_fraction=args.max_extra_fraction, min_exposure_reduction=args.min_exposure_reduction,

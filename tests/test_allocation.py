@@ -278,7 +278,7 @@ class ActualAllocationTests(unittest.TestCase):
 
     def test_scenario1_initial_priority_conflict_and_busy_responder(self):
         """R2 goes to Critical I4, not the shorter High I1; initially busy R4 is unused."""
-        s = load_scenario(ROOT / "Scenarios/Scenario1")
+        s = load_scenario(ROOT / "Part 1/Scenarios/Scenario1")
         graph = build_bayesian_graph(s, infer_scenario(s), blocked_threshold=.2)
         initial = []
         def collect(view):
@@ -292,7 +292,7 @@ class ActualAllocationTests(unittest.TestCase):
 
     def test_scenario2_choice_between_two_responders_and_police_conflict(self):
         """Choose R7 or R8 for I4, one only; R10 handles Critical I3 over High I2."""
-        s = load_scenario(ROOT / "Scenarios/Scenario2")
+        s = load_scenario(ROOT / "Part 1/Scenarios/Scenario2")
         graph = build_bayesian_graph(s, infer_scenario(s), blocked_threshold=.2)
         initial = []
         def collect(view):
@@ -317,7 +317,7 @@ class ActualAllocationTests(unittest.TestCase):
     def test_all_scenarios_online_boundary_independent_replay_and_metrics(self):
         """Both policies/modes preserve releases, capability, locations, occupancy and statistics."""
         from emergency_response.statistics import summarize
-        for directory in sorted((ROOT / "Scenarios").glob("Scenario*")):
+        for directory in sorted((ROOT / "Part 1/Scenarios").glob("Scenario*")):
             s = load_scenario(directory)
             graph = build_bayesian_graph(s, infer_scenario(s), blocked_threshold=.2)
             for strict in (True, False):
