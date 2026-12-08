@@ -1,0 +1,2 @@
+{"round": 1, "training": {"reward": 32964.0, "critical_on_time": 678, "unhandled": 376}, "validation": {"reward": 4046.5, "critical_on_time": 87, "unhandled": 199}, "eligible": false, "best_round": 0}
+{"round": 2, "training": {"reward": 33630.5, "critical_on_time": 731, "unhandled": 535}, "validation": {"reward": 4010.5, "critical_on_time": 82, "unhandled": 193}, "eligible": false, "best_round": 0}

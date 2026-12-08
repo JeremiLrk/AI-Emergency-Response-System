@@ -1,0 +1,4 @@
+{"round": 1, "training": {"reward": 16322.5, "critical_on_time": 328, "unhandled": 150}, "validation": {"reward": 3899.0, "critical_on_time": 88, "unhandled": 358}, "eligible": true, "best_round": 0}
+{"round": 2, "training": {"reward": 16427.25, "critical_on_time": 333, "unhandled": 159}, "validation": {"reward": 3991.25, "critical_on_time": 83, "unhandled": 159}, "eligible": false, "best_round": 0}
+{"round": 3, "training": {"reward": 16325.25, "critical_on_time": 327, "unhandled": 135}, "validation": {"reward": 3886.5, "critical_on_time": 72, "unhandled": 72}, "eligible": false, "best_round": 0}
+{"round": 4, "training": {"reward": 16366.5, "critical_on_time": 333, "unhandled": 110}, "validation": {"reward": 3859.0, "critical_on_time": 70, "unhandled": 62}, "eligible": false, "best_round": 0}
