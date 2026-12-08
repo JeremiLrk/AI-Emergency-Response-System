@@ -79,6 +79,18 @@ class Graph:
             raise ValueError("Duplicate node IDs")
         # Each key is a source node; its list contains only outgoing arcs.
         self._adj = {node: [] for node in nodes}
+        self._frozen = False
+
+    @property
+    def frozen(self):
+        return self._frozen
+
+    def freeze(self):
+        """Fix the graph's topology and costs for reuse across searches."""
+        if not self._frozen:
+            self._adj = {node: tuple(edges) for node, edges in self._adj.items()}
+            self._frozen = True
+        return self
 
     def __contains__(self, node):
         """Return whether a node exists, including nodes with no outgoing roads.
@@ -96,6 +108,10 @@ class Graph:
             Returns a bool indicating node membership. No graph state changes.
         """
         return node in self._adj
+
+    @property
+    def node_count(self):
+        return len(self._adj)
 
     def add_edge(self, source, target, seconds, road_id):
         """Add one directed arc with a fixed travel duration in seconds.
@@ -124,6 +140,8 @@ class Graph:
             other lists and node IDs are unchanged. No reverse edge is added. Checked
             validation failures occur before any edge is appended.
         """
+        if self._frozen:
+            raise ValueError("Cannot add edges to a frozen graph")
         if source not in self or target not in self:
             raise ValueError("Edge endpoint is not in graph")
         if isinstance(seconds, bool) or not isinstance(seconds, (int, float)):

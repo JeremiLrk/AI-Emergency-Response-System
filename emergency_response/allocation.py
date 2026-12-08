@@ -8,7 +8,7 @@ reservations, multi-job scheduling, routing choices or treatment-time objective.
 """
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import OrderedDict, defaultdict
 from dataclasses import dataclass, field, replace
 from math import ceil, fsum, isfinite
 from time import monotonic, perf_counter
@@ -133,6 +133,37 @@ class _PreparedAllocation:
     responder_ids: tuple[str, ...]
     pending_priorities: tuple[tuple[str, str], ...]
     options: tuple[_AllocationOption, ...]
+
+
+class AllocationMemo:
+    """Bounded, process-local memo for deterministic CP-SAT results."""
+
+    def __init__(self):
+        self.phases = _ResultCache()
+        self.problems = _ResultCache()
+
+    def clear(self):
+        self.phases.clear()
+        self.problems.clear()
+
+
+class _ResultCache:
+    def __init__(self):
+        self._entries = OrderedDict()
+
+    def get(self, key):
+        result = self._entries.get(key)
+        if result is not None:
+            self._entries.move_to_end(key)
+        return result
+
+    def store(self, key, result):
+        self._entries[key] = result
+        if len(self._entries) > 4096:
+            self._entries.popitem(last=False)
+
+    def clear(self):
+        self._entries.clear()
 
 
 @dataclass(frozen=True)
@@ -302,7 +333,7 @@ class _CspAllocator:
     """
 
     def __init__(self, *, time_limit_seconds=2.0, response_scale=1000,
-                 deterministic_work_limit=None):
+                 deterministic_work_limit=None, memo=None):
         """Configure a shared wall-time budget per snapshot and integer precision.
 
         Parameters:
@@ -332,6 +363,7 @@ class _CspAllocator:
         self.time_limit_seconds = float(time_limit_seconds)
         self.response_scale = response_scale
         self.deterministic_work_limit = deterministic_work_limit
+        self._memo = memo
         self.diagnostics = []
 
     def _solve_phase(self, model, remaining):
@@ -359,6 +391,27 @@ class _CspAllocator:
     def _solve(self, problem, started, *, retain_diagnostics=True, deterministic_work_used=0.0,
                deterministic_work_ceiling=None):
         """Fix only proven objective levels and retain a feasible incumbent on interruption."""
+        memo = self._memo if self.deterministic_work_limit is not None and problem.options else None
+        if memo is not None:
+            key = (problem.strict_deadlines, problem.responder_ids, problem.pending_priorities, problem.options,
+                   self.response_scale, self.deterministic_work_limit, deterministic_work_used,
+                   deterministic_work_ceiling)
+            cached = memo.problems.get(key)
+            if cached is not None:
+                selected, diagnostic = cached
+                diagnostic = replace(diagnostic, time=problem.time)
+                self._record_diagnostic(diagnostic, retain_diagnostics)
+                return selected, diagnostic
+        selected, diagnostic = self._solve_uncached(
+            problem, started, retain_diagnostics=retain_diagnostics,
+            deterministic_work_used=deterministic_work_used, deterministic_work_ceiling=deterministic_work_ceiling)
+        if memo is not None:
+            memo.problems.store(key, (selected, replace(diagnostic, model_build_seconds=0.0,
+                                phases=tuple(replace(phase, wall_seconds=0.0) for phase in diagnostic.phases))))
+        return selected, diagnostic
+
+    def _solve_uncached(self, problem, started, *, retain_diagnostics, deterministic_work_used,
+                        deterministic_work_ceiling):
         options = problem.options
         if not options:
             diagnostic = AllocationDiagnostic(problem.time, 0, (), "NO_CANDIDATES", True, 0, None)
@@ -427,6 +480,12 @@ class _CspAllocator:
         work_limit = self.deterministic_work_limit
         if deterministic_work_ceiling is not None:
             work_limit = min(work_limit, deterministic_work_ceiling)
+        memo = self._memo.phases if self._memo is not None and work_limit is not None else None
+        if memo is not None:
+            # Keep ordering and variable identities, which are part of the model.
+            structure = (problem.strict_deadlines, problem.responder_ids, problem.pending_priorities,
+                         tuple((o.incident_id, o.responder_ids, o.on_time) for o in options))
+            fixed_bounds = ()
         for name, maximize, expression, coefficients in phases:
             if self.deterministic_work_limit is None:
                 remaining = self.time_limit_seconds - (monotonic() - started)
@@ -438,35 +497,52 @@ class _CspAllocator:
                 phase_results.append(SolvePhase(name, status_name, None, None, 0))
                 reason = "previous_incumbent_retained" if incumbent is not None else "no_incumbent_available"
                 break
-            if maximize:
-                model.maximize(expression)
-            else:
-                model.minimize(expression)
-            solver, status = self._solve_phase(model, remaining)
-            status_name = solver.status_name(status)
             requested_work = remaining if self.deterministic_work_limit is not None else None
-            work = float(solver.response_proto.deterministic_time) if requested_work is not None else 0.0
+            cached = None
+            if memo is not None:
+                # Coverage phases do not contain response costs. Earlier proven
+                # bounds and the exact remaining budget affect every subsequent solve.
+                key = (structure, fixed_bounds, name, remaining, None if maximize else coefficients)
+                cached = memo.get(key)
+            if cached is None:
+                if maximize:
+                    model.maximize(expression)
+                else:
+                    model.minimize(expression)
+                solver, status = self._solve_phase(model, remaining)
+                status_name = solver.status_name(status)
+                work = float(solver.response_proto.deterministic_time) if requested_work is not None else 0.0
+                selected = (tuple(k for k, variable in enumerate(x) if solver.value(variable))
+                            if status in (self.cp.OPTIMAL, self.cp.FEASIBLE) else None)
+                bound = float(solver.best_objective_bound) if selected is not None else None
+                wall_time = float(solver.wall_time)
+                if memo is not None and status in (self.cp.OPTIMAL, self.cp.FEASIBLE, self.cp.UNKNOWN):
+                    memo.store(key, (status, status_name, work, selected, bound))
+            else:
+                status, status_name, work, selected, bound = cached
+                wall_time = 0.0
             work_used += work
             if status in (self.cp.OPTIMAL, self.cp.FEASIBLE):
-                incumbent = tuple(k for k, variable in enumerate(x) if solver.value(variable))
+                incumbent = selected
                 value = sum(coefficients[k] for k in incumbent)
-                phase_results.append(SolvePhase(name, status_name, value,
-                                                float(solver.best_objective_bound), float(solver.wall_time),
+                phase_results.append(SolvePhase(name, status_name, value, bound, wall_time,
                                                 work, requested_work))
                 if status == self.cp.FEASIBLE:
                     complete = False
                     reason = "feasible_solution_not_proven_optimal"
                     break  # Never freeze an unproven priority optimum.
                 model.add(expression == value)
+                if memo is not None:
+                    fixed_bounds += ((name, value),)
             elif status == self.cp.UNKNOWN:
                 complete = False
                 phase_results.append(SolvePhase(name, status_name, None, None,
-                                                float(solver.wall_time), work, requested_work))
+                                                wall_time, work, requested_work))
                 reason = "previous_incumbent_retained" if incumbent is not None else "no_incumbent_available"
                 break  # No solver.value calls are valid here.
             else:
                 phase_results.append(SolvePhase(name, status_name, None, None,
-                                                float(solver.wall_time), work, requested_work))
+                                                wall_time, work, requested_work))
                 self._record_diagnostic(AllocationDiagnostic(problem.time, len(x), tuple(phase_results),
                     status_name, False, 0, "solver_model_error", model_build_seconds,
                     tuple(phase[0] for phase in phases[len(phase_results):])), retain_diagnostics)

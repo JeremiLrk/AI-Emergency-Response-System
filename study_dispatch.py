@@ -107,8 +107,9 @@ def reference(args):
         paths = [path for path in paths if path.name == args.day]
     if not paths:
         raise ValueError("No matching validation day")
+    cities = {}
     for path in paths:
-        day = Day.load(path)
+        day = Day.load(path, cities=cities)
         location = models / path.name
         location.mkdir()
         learner = LinearQ(alpha=ALPHA)
@@ -149,9 +150,10 @@ def fit(args):
     rng = Random(seed + 1)
     Random(seed).shuffle(paths)
     rows = []
+    cities = {}
     for path in paths:
         probe = Probe(learner)
-        row = run_day(Day.load(path), "learned", REWARDS, OPTIONAL_WORK, learner=learner,
+        row = run_day(Day.load(path, cities=cities), "learned", REWARDS, OPTIONAL_WORK, learner=learner,
                       rng=rng, training=True, epsilon=EPSILON, trace=probe)
         rows.append({**row, "probe": probe.report(), "weight_norm": hypot(*learner.weights)})
         print(f"{args.initial}-{args.seed} round {args.round}: {len(rows)}/16 {path.name}", flush=True)
@@ -165,11 +167,13 @@ def validate(args):
     paths = load_splits(args.days)["validation"]
     if not paths:
         raise ValueError("No validation split")
+    fingerprints = {path: scenario_hash(path) for path in paths}
+    configuration = settings()
     references = {}
     for path in paths:
         with gzip.open(args.cache / f"{path.name}.json.gz", "rt", encoding="utf-8") as file:
             reference = json.load(file)
-        if reference["hash"] != scenario_hash(path) or reference["settings"] != settings():
+        if reference["hash"] != fingerprints[path] or reference["settings"] != configuration:
             raise ValueError("Reference trajectory does not match the scenario or run settings")
         rows = json.loads((args.output / "reference" / path.name / "results.json").read_text(encoding="utf-8"))
         references[path] = (reference["decisions"], rows[0])
@@ -178,11 +182,13 @@ def validate(args):
         for saved in sorted(args.cache.glob(f"candidate-*-{path.name}.json.gz")):
             with gzip.open(saved, "rt", encoding="utf-8") as file:
                 cached_fit = json.load(file)
-            if cached_fit["hash"] != scenario_hash(path) or cached_fit["settings"] != settings():
+            if cached_fit["hash"] != fingerprints[path] or cached_fit["settings"] != configuration:
                 raise ValueError(f"Cached candidate does not match the scenario or run settings: {saved}")
             cached[path].append((cached_fit["decisions"], cached_fit["row"]))
     floor = totals([row for _, row in references.values()])["critical_on_time"]
     studied = []
+    cities = {}
+    loaded_days = {}
     for path in sorted(args.output.glob("*-*/round-*.json")):
         fitted = json.loads(path.read_text(encoding="utf-8"))
         model = fitted["model"]
@@ -208,12 +214,14 @@ def validate(args):
                     trace.append((options, action))
 
                 location = args.output / "candidate-plans" / path.parent.name / path.stem / day_path.name
-                row = run_day(Day.load(day_path), "learned", REWARDS, OPTIONAL_WORK, learner=learner,
+                if day_path not in loaded_days:
+                    loaded_days[day_path] = Day.load(day_path, cities=cities)
+                row = run_day(loaded_days[day_path], "learned", REWARDS, OPTIONAL_WORK, learner=learner,
                               output=location, trace=observe)
                 catalog.append((trace, row))
                 cache_path = args.cache / f"candidate-{path.parent.name}-{path.stem}-{day_path.name}.json.gz"
                 with gzip.open(cache_path, "wt", encoding="utf-8") as file:
-                    json.dump({"hash": scenario_hash(day_path), "settings": settings(),
+                    json.dump({"hash": fingerprints[day_path], "settings": configuration,
                                "decisions": trace, "row": row}, file)
             rows.append({**row, "probe": probe.report()})
         score = totals(rows)

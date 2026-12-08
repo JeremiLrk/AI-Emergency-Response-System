@@ -1,5 +1,6 @@
 """Typed input records. Distances are metres; all times are seconds."""
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 
 # Keep accessibility and traffic vocabularies separate, even where both imply delays.
@@ -222,7 +223,7 @@ class Incident:
     timestamp: float
     time_required: float
 
-    @property
+    @cached_property
     def required_capabilities(self) -> frozenset[str]:
         """Return the required skills as a set, ignoring surrounding whitespace."""
         return frozenset(skill.strip() for skill in self.required_capability.split(";"))

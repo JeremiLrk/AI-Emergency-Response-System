@@ -10,6 +10,7 @@ import random
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 from emergency_response.graph import Graph
 from emergency_response.hmm import TrafficBelief, infer_traffic
@@ -43,6 +44,43 @@ def network(arcs, **options):
 
 
 class TrafficRoutingTests(unittest.TestCase):
+    def test_frozen_graph_routes_match_uncached_queries_and_respect_budget(self):
+        arcs = [("A", "B", 10, .9), ("B", "D", 10, .9),
+                ("A", "C", 10, .1), ("C", "D", 11, .1), ("D", "A", 0, 0)]
+        graph, _, router = network(arcs, policy="bounded", max_extra_fraction=.05)
+        requests = [("A", "D", 21), ("A", "D", 19), ("A", "D", 20),
+                    ("A", "B", None), ("D", "C", None), ("A", "A", 0)]
+        expected = [router(graph, a, b, max_seconds=cap) for a, b, cap in requests]
+        graph.freeze()
+        for a, b, cap in reversed(requests):
+            self.assertEqual(router(graph, a, b, max_seconds=cap),
+                             expected[requests.index((a, b, cap))])
+        self.assertEqual(router(graph, "A", "D").nodes, ("A", "C", "D"))
+        with self.assertRaises(ValueError):
+            graph.add_edge("A", "B", 1, "A->B")
+        # The same endpoints, exposure and cap can refer to a different graph.
+        changed = Graph("ABCD")
+        changed.add_edge("A", "B", 1, "A->B")
+        changed.add_edge("B", "D", 1, "B->D")
+        self.assertEqual(router(changed.freeze(), "A", "D").seconds, 2)
+        self.assertEqual(router(graph, "A", "D").seconds, 21)
+        router.label_limit = 1
+        with self.assertRaises(TrafficSearchLimit):
+            router(graph, "A", "D")
+
+    def test_wider_bounded_result_is_reused_only_when_it_still_fits(self):
+        graph, _, router = network(
+            [("A", "B", 10, .9), ("B", "D", 10, .9),
+             ("A", "C", 10, .1), ("C", "D", 10.5, .1)],
+            policy="bounded", max_extra_fraction=.05)
+        graph.freeze()
+        with patch.object(router, "_bounded_with_limit", wraps=router._bounded_with_limit) as search:
+            route = router(graph, "A", "D", max_seconds=21)
+            self.assertEqual(router(graph, "A", "D", max_seconds=20.75), route)
+            self.assertEqual(search.call_count, 1)
+            self.assertEqual(router(graph, "A", "D", max_seconds=20.25).seconds, 20)
+            self.assertEqual(search.call_count, 2)
+
     def test_cli_bounded_run_and_explicit_configuration(self):
         args=[sys.executable,str(ROOT/"run.py"),str(ROOT/"Part 1/Scenarios/Scenario3"),
               "--routing-policy","bayesian","--block-threshold",".2",

@@ -1,6 +1,7 @@
 """Exact minimum-by-inclusion skill covers over already-routed responders."""
 
 from collections import Counter
+from functools import lru_cache
 
 from .simulation_models import TeamMember
 
@@ -18,9 +19,16 @@ def minimal_teams(
     by_id = {member.responder_id: member for member in members}
     if len(by_id) != len(members):
         raise ValueError("A responder must appear at most once in the routed pool")
-    contributions = {key: member.skills & required_skills for key, member in by_id.items()}
+    pool = tuple(sorted((key, member.skills & required_skills) for key, member in by_id.items()))
+    return tuple(tuple(by_id[key] for key in team)
+                 for team in _minimal_covers(frozenset(required_skills), pool))
+
+
+@lru_cache(maxsize=4096)
+def _minimal_covers(required_skills, pool):
+    contributions = dict(pool)
     providers = {
-        skill: tuple(key for key in sorted(by_id) if skill in contributions[key])
+        skill: tuple(key for key, skills in pool if skill in skills)
         for skill in required_skills
     }
     if any(not ids for ids in providers.values()):
@@ -47,4 +55,4 @@ def minimal_teams(
             visit(selected | {responder_id})
 
     visit(frozenset())
-    return tuple(tuple(by_id[key] for key in team) for team in sorted(teams))
+    return tuple(sorted(teams))

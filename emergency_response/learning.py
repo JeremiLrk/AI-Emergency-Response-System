@@ -128,7 +128,7 @@ class DispatchFeatures:
         demand = frozenset().union(*(i.required_capabilities for i in urgent)) or roster_skills
         open_counts = Counter(i.priority for i in pending.values() if i.deadline >= now)
         overdue_counts = Counter(i.priority for i in pending.values() if i.deadline < now)
-        _, reserve, anchor_delay = self._capacity(snapshot, anchor, demand)
+        anchor_free, reserve, anchor_delay = self._capacity(snapshot, anchor, demand)
 
         def count(value):
             return min(value / QUEUE_SCALE, 1.0)
@@ -148,7 +148,10 @@ class DispatchFeatures:
         encoded = {}
         for action, batch in options.items():
             extra = batch[len(anchor):]
-            free, after, recovery = self._capacity(snapshot, batch, demand)
+            if action == "preserve":
+                free, after, recovery = anchor_free, reserve, anchor_delay
+            else:
+                free, after, recovery = self._capacity(snapshot, batch, demand)
             late_counts = Counter(pending[t.incident_id].priority for t in extra)
             occupied = sum(len(t.members) for t in extra)
             seconds = fsum(len(t.members) * t.occupation_time for t in extra)

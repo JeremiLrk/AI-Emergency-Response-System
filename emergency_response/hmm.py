@@ -59,6 +59,10 @@ def forward_filter(probabilities, observations):
         including numerical underflow; no fabricated fallback is supplied.
     """
     validate_traffic_probabilities(probabilities)
+    return _forward_filter(probabilities, observations)
+
+
+def _forward_filter(probabilities, observations):
     belief = dict(probabilities["initial"])
     for index, observed in enumerate(observations):
         if observed not in STATES:
@@ -96,6 +100,7 @@ def infer_traffic(scenario: Scenario):
     if set(scenario.traffic_history)-keys:
         raise ValueError("Traffic history references an unknown directed road")
     result = {}
+    patterns = {}
     for road in scenario.roads:
         rows = tuple(scenario.traffic_history.get(road.key, ()))
         if any(row.road != road.key for row in rows):
@@ -106,6 +111,11 @@ def infer_traffic(scenario: Scenario):
         rows = tuple(sorted(rows, key=lambda row: row.observation_nr))
         if [row.observation_nr for row in rows] != list(range(1, len(rows)+1)):
             raise ValueError("Traffic history needs unique contiguous indices starting at 1")
-        result[road.key] = TrafficBelief(forward_filter(scenario.traffic_probabilities,
-            (row.traffic_observation for row in rows)), len(rows))
+        observations = tuple(row.traffic_observation for row in rows)
+        for observed in observations:
+            if observed not in STATES:
+                raise ValueError(f"Invalid traffic observation: {observed!r}")
+        if observations not in patterns:
+            patterns[observations] = _forward_filter(scenario.traffic_probabilities, observations)
+        result[road.key] = TrafficBelief(patterns[observations].copy(), len(rows))
     return result

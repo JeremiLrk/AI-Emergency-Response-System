@@ -142,30 +142,32 @@ def build_team_candidates(snapshot, graph, *, route_planner=None, observer=None,
     routes = _CandidateRoutes(graph, now, timely_only, route_planner,
                               prefer_on_time_routes=prefer_on_time_routes, uncapped_routes=uncapped_routes)
     responders = sorted((r for r in snapshot.responders if r.can_dispatch), key=lambda r: r.id)
+    dispatchable_skills = set().union(*(responder.capabilities for responder in responders))
+    relevant_by_requirements = {}
     duty_skills = None
     candidates = []
-    for view in sorted(snapshot.incidents, key=lambda view: view.incident.id):
+    pending = (view for view in snapshot.incidents
+               if view.status == "pending" and view.incident.timestamp <= now)
+    for view in sorted(pending, key=lambda view: view.incident.id):
         incident = view.incident
-        if view.status != "pending" or incident.timestamp > now:
-            continue
         if on_time_candidates_only and incident.deadline < now:
             if observer is not None:
                 observer.record_barrier(incident.id, "no_on_time_team")
             continue
         required = incident.required_capabilities
-        relevant = [(r, r.capabilities & required) for r in responders]
-        if not required <= set().union(*(skills for _, skills in relevant)):
+        if not required <= dispatchable_skills:
             if observer is not None:
                 if duty_skills is None:
                     duty_skills = on_duty_skills(snapshot.responders)
                 observer.record_unavailable(incident, duty_skills)
             continue
+        if required not in relevant_by_requirements:
+            relevant_by_requirements[required] = tuple(
+                (r, skills) for r in responders if (skills := r.capabilities & required))
         members = []
         if observer is not None:
             reachable, timely = set(), set()
-        for responder, skills in relevant:
-            if not skills:
-                continue
+        for responder, skills in relevant_by_requirements[required]:
             route = routes.route_to(responder.location, incident.location, incident.deadline)
             if route is None:
                 continue
@@ -286,12 +288,18 @@ class _Simulator:
         if len(nodes) != len(scenario.nodes) or any(n not in graph for n in nodes):
             raise ValueError("Routing graph must contain every unique scenario node")
         # Copy edges before the dispatcher can run: it receives neither graph nor Scenario.
-        self.graph = Graph(nodes)
-        for node in sorted(nodes):
-            for edge in graph.neighbors(node):
-                if edge.target not in nodes:
-                    raise ValueError("Routing edge endpoint outside scenario")
-                self.graph.add_edge(node, edge.target, edge.seconds, edge.road_id)
+        if (type(route_planner) is TrafficRouter and type(graph) is Graph
+                and graph.frozen and graph.node_count == len(nodes)):
+            self.graph = graph
+        else:
+            self.graph = Graph(nodes)
+            for node in sorted(nodes):
+                for edge in graph.neighbors(node):
+                    if edge.target not in nodes:
+                        raise ValueError("Routing edge endpoint outside scenario")
+                    self.graph.add_edge(node, edge.target, edge.seconds, edge.road_id)
+            if type(route_planner) is TrafficRouter:
+                self.graph.freeze()
         # Uncapped routes have no clock input on this fixed graph with the built-in HMM router.
         # Capped routes and injected callbacks retain their existing per-decision behavior.
         self.uncapped_team_routes = None

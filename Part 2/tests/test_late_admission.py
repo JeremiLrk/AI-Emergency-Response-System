@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from emergency_response.allocation import TeamDecisionScope
+from emergency_response.allocation import AllocationMemo, TeamDecisionScope
 from emergency_response.late_admission import LateAdmissionAllocator, simulate_late_admission
 from emergency_response.models import Shift
 from emergency_response.outputs import make_plan
@@ -31,6 +31,42 @@ def portfolio_fixture():
 
 
 class LateAdmissionTests(unittest.TestCase):
+    def test_deterministic_cache_preserves_phase_evidence_and_respects_budget(self):
+        snapshot, teams = portfolio_fixture()
+        memo = AllocationMemo()
+        allocator = LateAdmissionAllocator("accept", optional_work_limit=.03, memo=memo)
+        cold = allocator.solve(snapshot, teams)
+        with patch.object(allocator, "_solve_phase", side_effect=AssertionError("identical model")):
+            warm = allocator.solve(snapshot, teams)
+        self.assertEqual(warm.selected, cold.selected)
+        self.assertEqual(warm.portfolio_diagnostic, replace(
+            cold.portfolio_diagnostic, model_build_seconds=0.0,
+            phases=tuple(replace(phase, wall_seconds=0.0) for phase in cold.portfolio_diagnostic.phases)))
+        self.assertEqual(*allocator.late_admission_decisions)
+
+        updated = LateAdmissionAllocator("accept", optional_work_limit=0.0, memo=memo)
+        fresh = LateAdmissionAllocator("accept", optional_work_limit=0.0)
+        self.assertEqual(updated.solve(snapshot, teams).selected, fresh.solve(snapshot, teams).selected)
+        self.assertEqual(updated.late_admission_decisions, fresh.late_admission_decisions)
+        self.assertTrue(updated.late_admission_decisions[0].optional_budget_unavailable)
+
+        # A later decision has the same coverage model and new response costs.
+        later = replace(snapshot, time=1.0)
+        later_teams = tuple(replace(
+            team, departure_time=1.0, arrival_time=team.arrival_time + 1,
+            response_time=team.response_time + 1, completion_time=team.completion_time + 1,
+            members=tuple(replace(member, arrival_time=member.arrival_time + 1)
+                          for member in team.members),
+        ) for team in teams)
+        control = LateAdmissionAllocator("accept", optional_work_limit=.03)
+        with (patch.object(allocator, "_solve_phase", wraps=allocator._solve_phase) as reused,
+              patch.object(control, "_solve_phase", wraps=control._solve_phase) as uncached):
+            self.assertEqual(allocator.solve(later, later_teams).selected,
+                             control.solve(later, later_teams).selected)
+        self.assertGreater(reused.call_count, 0)
+        self.assertLess(reused.call_count, uncached.call_count)
+        self.assertEqual(allocator.late_admission_decisions[-1], control.late_admission_decisions[-1])
+
     def assert_replays(self, scenario, result):
         replay = validate_plan(scenario, make_plan(result), strict_deadlines=False, team_plan=True)
         self.assertEqual(replay.errors, ())

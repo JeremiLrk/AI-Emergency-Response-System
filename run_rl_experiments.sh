@@ -9,11 +9,14 @@ cd "$(git rev-parse --show-toplevel)"
 DATA='Part 2/Generated/RL-Lab-137'
 RESULTS='Part 2/results/rl-lab'
 PY='.venv/bin/python'
+EXPERIMENT_JOBS=${RL_EXPERIMENT_JOBS:-1}
+VALIDATION_WORKERS=${RL_VALIDATION_WORKERS:-1}
 
 # Fixed settings: same generated world, learning rate, and optional CP-SAT budget.
 # --generator-seed records provenance; --seed controls learner randomness.
 # --optional-work is deterministic solver work, NOT seconds.
 COMMON=(--days "$DATA" --generator-seed 137 --alpha .003 --optional-work .03 --optional-initial-q 0)
+if [[ -n ${RL_VALIDATION_CACHE:-} ]]; then COMMON+=(--validation-cache "$RL_VALIDATION_CACHE"); fi
 
 usage() {
   cat <<'HELP'
@@ -28,6 +31,11 @@ Usage: bash run_rl_experiments.sh COMMAND [arguments]
   generalize RUN_NAME [primary|reward|last] Validate on new generator seeds 42 and 101
   help                          Show this menu
 
+Set RL_EXPERIMENT_JOBS to run independent data/exploration experiments concurrently.
+Set RL_VALIDATION_WORKERS for parallel frozen validation within a run. Both default to 1.
+On a four-core Codespace, use 4 experiment jobs with 1 validation worker, or vice versa.
+Set RL_VALIDATION_CACHE to a new cache directory to reuse matching preserve baselines.
+
 Recommended: setup -> generate -> data 31 -> summary -> exploration DAYS ROUNDS 31
 Then repeat promising configurations with learner seeds 57 and 83.
 Do not choose a model merely because one seed was lucky. Inspect Critical timeliness.
@@ -37,6 +45,15 @@ HELP
 require_python() {
   [[ -x "$PY" ]] || { echo 'Run setup first.' >&2; exit 1; }
   [[ -f train_dispatch.py ]] || { echo 'Missing train_dispatch.py; check your Git branch.' >&2; exit 1; }
+  [[ "$EXPERIMENT_JOBS" =~ ^[1-9][0-9]*$ && "$VALIDATION_WORKERS" =~ ^[1-9][0-9]*$ ]] || {
+    echo 'RL_EXPERIMENT_JOBS and RL_VALIDATION_WORKERS must be positive integers.' >&2; exit 1;
+  }
+  local cpus
+  cpus=$(getconf _NPROCESSORS_ONLN)
+  if command -v nproc >/dev/null; then cpus=$(nproc); fi
+  (( EXPERIMENT_JOBS * VALIDATION_WORKERS <= cpus )) || {
+    echo "The requested experiment jobs × validation workers exceeds $cpus available CPUs." >&2; exit 1;
+  }
 }
 
 # Generate each dataset only once. Never overwrite an existing dataset of unknown origin.
@@ -85,8 +102,29 @@ train_one() {
   # tee shows progress and saves it; pipefail ensures trainer errors stop the script.
   "$PY" -B train_dispatch.py train "${COMMON[@]}" \
     --seed "$seed" --training-days "$days" --rounds "$rounds" \
-    --epsilon-start "$start" --epsilon-end "$end" --output "$out" \
+    --epsilon-start "$start" --epsilon-end "$end" --workers "$VALIDATION_WORKERS" --output "$out" \
     2>&1 | tee "$RESULTS/logs/$name.log"
+}
+
+train_group() {
+  local days rounds seed start end pid failed=0
+  local -a pids=()
+  while (( $# )); do
+    days=$1 rounds=$2 seed=$3 start=$4 end=$5
+    shift 5
+    if (( EXPERIMENT_JOBS == 1 )); then
+      train_one "$days" "$rounds" "$seed" "$start" "$end"
+    else
+      train_one "$days" "$rounds" "$seed" "$start" "$end" &
+      pids+=("$!")
+      if (( ${#pids[@]} == EXPERIMENT_JOBS )); then
+        for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+        pids=()
+      fi
+    fi
+  done
+  for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+  return "$failed"
 }
 
 # Evaluate the selected checkpoint, reward-best checkpoint, or last-round weights.
@@ -174,19 +212,15 @@ case "${1:-help}" in
     require_python; generate_pool 137 96 4 "$DATA"
     seed=${2:-31}
     # A, B and C each have 64 episodes; D has 96.
-    train_one 16 4 "$seed" .35 .35
-    train_one 32 2 "$seed" .35 .35
-    train_one 64 1 "$seed" .35 .35
-    train_one 96 1 "$seed" .35 .35
+    train_group 16 4 "$seed" .35 .35 32 2 "$seed" .35 .35 \
+      64 1 "$seed" .35 .35 96 1 "$seed" .35 .35
     summary ;;
   exploration)
     require_python; generate_pool 137 96 4 "$DATA"
     days=${2:?Supply training days}; rounds=${3:?Supply training rounds}; seed=${4:-31}
     # Constant control is reused if it already exists; the third arm matches its mean epsilon.
-    train_one "$days" "$rounds" "$seed" .35 .35
-    train_one "$days" "$rounds" "$seed" .35 .10
-    train_one "$days" "$rounds" "$seed" .55 .15
-    train_one "$days" "$rounds" "$seed" .50 .05
+    train_group "$days" "$rounds" "$seed" .35 .35 "$days" "$rounds" "$seed" .35 .10 \
+      "$days" "$rounds" "$seed" .55 .15 "$days" "$rounds" "$seed" .50 .05
     summary ;;
   train)
     require_python; generate_pool 137 96 4 "$DATA"
@@ -199,14 +233,14 @@ case "${1:-help}" in
     if [[ $1 == evaluate ]]; then
       generate_pool 137 96 4 "$DATA"
       "$PY" -B train_dispatch.py evaluate --days "$DATA" --split validation \
-        --model "$MODEL" --output "$run/validation-$kind"
+        --model "$MODEL" --workers "$VALIDATION_WORKERS" --output "$run/validation-$kind"
     else
       # These are additional validation streams, never final held-out evaluation.
       for seed in 42 101; do
         dest="Part 2/Generated/RL-Lab-Validation-$seed"
         generate_pool "$seed" 0 8 "$dest"
         "$PY" -B train_dispatch.py evaluate --days "$dest" --split validation \
-          --model "$MODEL" --output "$run/generalization-$seed-$kind"
+          --model "$MODEL" --workers "$VALIDATION_WORKERS" --output "$run/generalization-$seed-$kind"
       done
     fi ;;
   help|-h|--help) usage ;;

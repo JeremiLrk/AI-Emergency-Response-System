@@ -1,18 +1,100 @@
 """Verify split isolation, checkpoint selection, and saved-feature compatibility."""
 
 import json
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from emergency_response.bayesian import infer_scenario
+from emergency_response.hmm import infer_traffic
 from emergency_response.learning import FEATURE_NAMES, FEATURE_SCALES, FEATURE_VERSION, LinearQ, RewardTable
-from train_dispatch import (ROUTING, SOLVER, checkpoint_key, load_checkpoint, load_splits, reward_key,
-                            totals, train, write_json)
+from emergency_response.risk_routing import build_bayesian_graph
+from train_dispatch import (Day, ROUTING, SOLVER, checkpoint_key, evaluate_days, frozen_evaluator,
+                            load_checkpoint, load_splits, reward_key, totals, train, validate_plan, write_json)
+from fixtures import fixture, incident
 
 
 class RunnerTests(unittest.TestCase):
+    def test_static_city_reuse_accounts_for_changed_inputs(self):
+        first, _ = fixture([incident("first")])
+        second = replace(first, directory=Path("Day2"), incidents=(incident("second", timestamp=10),))
+        revised_roads = (replace(second.roads[0], distance=12), *second.roads[1:])
+        revised = replace(second, roads=revised_roads)
+        cities = {}
+        with patch("train_dispatch.load_scenario", side_effect=[first, second, revised]):
+            a, b, changed = [Day.load(Path(name), cities=cities) for name in ("Day1", "Day2", "Day3")]
+        self.assertIs(a.graph, b.graph)
+        self.assertIs(a._router(), b._router())
+        self.assertEqual([row.id for row in b.scenario.incidents], ["second"])
+        self.assertIsNot(b.graph, changed.graph)
+        self.assertNotEqual(b.graph.neighbors("A"), changed.graph.neighbors("A"))
+        beliefs = b.traffic[("A", "B")].probabilities
+        prior = a.traffic[("A", "B")].probabilities.copy()
+        beliefs.update(Low=1.0, Medium=0.0, High=0.0)
+        self.assertEqual(a.traffic[("A", "B")].probabilities, prior)
+        self.assertIsNot(b._router(), a._router())
+
+    def test_validation_replays_matching_actions_and_simulates_a_divergent_policy(self):
+        days = [self.late_day("Day1")]
+        learner, rewards = LinearQ(), RewardTable()
+        with frozen_evaluator(days, 1, checkpoints=True) as evaluate:
+            baseline = evaluate(days, learner, rewards, .03, policies=("preserve",))
+            with (patch("train_dispatch.run_day", side_effect=AssertionError("same actions")),
+                  patch("train_dispatch.validate_plan", wraps=validate_plan) as replay):
+                matched = evaluate(days, learner, rewards, .03, policies=("learned",))
+                replay.assert_called_once()
+            self.assertEqual(matched[0]["reward"], baseline[0]["reward"])
+            learner.weights = tuple(1.0 if name == "accept_one/bias" else 0.0 for name in FEATURE_NAMES)
+            changed = evaluate(days, learner, rewards, .03, policies=("learned",))
+        self.assertGreater(changed[0]["reward"], baseline[0]["reward"])
+
+    def test_parallel_frozen_days_match_serial_policy_and_day_order(self):
+        days = [self.late_day("Day2"), self.late_day("Day1")]
+        learner, rewards = LinearQ(), RewardTable()
+        with frozen_evaluator(days, 2) as evaluate:
+            parallel = evaluate(days, learner, rewards, .03)
+        serial = evaluate_days(days, learner, rewards, .03)
+        for row in parallel + serial:
+            row["runtime"] = {key: value for key, value in row["runtime"].items()
+                              if not key.endswith("_seconds")}
+        self.assertEqual(parallel, serial)
+
+    def test_persistent_preserve_cache_checks_configuration_and_replays_the_plan(self):
+        days = [self.late_day("Day1")]
+        learner, rewards = LinearQ(), RewardTable()
+        with TemporaryDirectory() as work:
+            directory = Path(work)
+            with frozen_evaluator(days, 1, checkpoints=True, validation_cache=directory) as evaluate:
+                original, = evaluate(days, learner, rewards, .03, policies=("preserve",))
+            with (frozen_evaluator(days, 1, checkpoints=True, validation_cache=directory) as evaluate,
+                  patch("train_dispatch.run_day", side_effect=AssertionError("identical baseline")),
+                  patch("train_dispatch.validate_plan", wraps=validate_plan) as replay):
+                matched, = evaluate(days, learner, rewards, .03, policies=("preserve",))
+                replay.assert_called_once()
+                with self.assertRaisesRegex(AssertionError, "identical baseline"):
+                    evaluate(days, learner, rewards, .01, policies=("preserve",))
+            for row in (original, matched):
+                row["runtime"] = {key: value for key, value in row["runtime"].items()
+                                  if not key.endswith("_seconds")}
+            self.assertEqual(matched, original)
+            artifact, = directory.glob("*.json.gz")
+            artifact.write_bytes(b"incomplete")
+            with frozen_evaluator(days, 1, checkpoints=True, validation_cache=directory) as evaluate:
+                recovered, = evaluate(days, learner, rewards, .03, policies=("preserve",))
+            self.assertEqual(recovered["reward"], original["reward"])
+            self.assertTrue(artifact.read_bytes().startswith(b"\x1f\x8b"))
+
+    @staticmethod
+    def late_day(name):
+        scenario, _ = fixture([incident("late", deadline=0)])
+        scenario = replace(scenario, directory=Path(name))
+        graph = build_bayesian_graph(scenario, infer_scenario(scenario),
+                                     blocked_threshold=ROUTING["blocked_threshold"])
+        return Day(scenario, graph.freeze(), infer_traffic(scenario))
+
     def test_return_cannot_override_validation_critical_floor(self):
         # A high-reward checkpoint is ineligible if it loses a timely Critical.
         row = {"reward": 1000, "priority": {"Critical": {"on_time": 4}}, "unhandled": 1}

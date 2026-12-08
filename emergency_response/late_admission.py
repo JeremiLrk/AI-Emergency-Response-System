@@ -72,7 +72,7 @@ class LateAdmissionAllocator(CspTeamAllocator):
     """Protect an on-time CP-SAT batch, then offer a late extension if possible."""
 
     def __init__(self, policy, *, deterministic_work_limit=1.0, preview_full_portfolio=True,
-                 chooser=None, optional_work_limit=None):
+                 chooser=None, optional_work_limit=None, memo=None):
         """Preview all choices, or only those needed by the fixed policy."""
         if policy not in ACTIONS:
             raise ValueError("Late admission policy must be 'preserve', 'accept_one' or 'accept'")
@@ -84,7 +84,7 @@ class LateAdmissionAllocator(CspTeamAllocator):
             raise ValueError("The late admission chooser must be callable")
         if optional_work_limit is not None and not _valid_seconds(optional_work_limit):
             raise ValueError("The optional work limit must be finite and nonnegative")
-        super().__init__(deterministic_work_limit=deterministic_work_limit)
+        super().__init__(deterministic_work_limit=deterministic_work_limit, memo=memo)
         self.policy = policy
         self.preview_full_portfolio = preview_full_portfolio
         self.chooser = chooser

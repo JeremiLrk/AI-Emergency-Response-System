@@ -59,6 +59,8 @@ Training saves the feature layout and scales, rewards, weights, solver settings,
 
 Use `--training-days` to fit on a reproducible prefix of the training split, and `--alpha`, `--epsilon-start`, and `--epsilon-end` to compare training settings. `--random-ties` and `--optional-initial-q` allow separate experiments with exact training ties and the initial action values. Frozen evaluation reloads the saved settings, uses deterministic greedy ties, runs the same days with the learned policy and all three fixed controls, and independently validates the exported plans. Use `--split evaluation` with a separate held-out generated split for a final evaluation.
 
+Use `--workers 4` on a four-core Codespace to distribute frozen validation or evaluation days. Q-learning still updates weights in the original sequential order. Use `--validation-cache DIRECTORY` to share matching preserve baselines across experiments with independent replay on every read. The experiment script supports `RL_EXPERIMENT_JOBS` for concurrent independent fits, `RL_VALIDATION_WORKERS` for frozen days, and `RL_VALIDATION_CACHE` for the shared baseline directory. See the [performance report and reproduction commands](PERFORMANCE.md).
+
 The six-day development study used the following settings. This configuration reduced TD errors relative to the original pilot and still selected preserve on validation.
 
 ```powershell
@@ -72,5 +74,5 @@ The [paired sixteen-day initialization study](<results/init-study/README.md>) re
 
 - Generated scenarios in `Part 2/Generated/` and ordinary outputs under `Part 2/results/` are ignored by Git.
 - Selected results under `Part 2/results/evaluation/` and artifacts under `Part 2/models/` can be committed later.
-- For repeated experiments, use separate output directories and retain the generated source scenarios or their exact generation commands. A rerun in the same directory replaces its outputs.
+- For repeated experiments, use separate output directories and retain the generated scenarios or their exact generation commands. The training and evaluation commands require a fresh output directory. Direct plan exports replace matching files in their chosen directory.
 - Explicit runs may use `--deterministic-work-limit` to change the team solver budget and `--reporting summary` to keep aggregate reporting without retaining detailed decision histories.

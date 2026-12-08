@@ -43,6 +43,10 @@ def infer_road_status(probabilities, *, weather=None, reports=None):
             (including numerical underflow). No arbitrary fallback is returned.
     """
     validate_road_probabilities(probabilities)
+    return _infer_road_status(probabilities, weather, reports)
+
+
+def _infer_road_status(probabilities, weather, reports):
     if weather is not None and weather not in WEATHER:
         raise ValueError(f"Unknown local weather: {weather!r}")
     if reports is not None and not isinstance(reports, Mapping):
@@ -107,8 +111,16 @@ def infer_scenario(scenario: Scenario):
             raise ValueError(f"Conflicting known weather on {report.road}")
         if report.weather not in WEATHER:
             raise ValueError(f"Invalid report weather: {report.weather!r}")
+        if report.source not in SOURCES or report.reported_status not in STATUSES:
+            raise ValueError(f"Invalid report source/status: {report.source!r}/{report.reported_status!r}")
         weather[report.road] = report.weather
         evidence[report.road][report.source] = report.reported_status
-    return {road: infer_road_status(scenario.road_probabilities,
-                                  weather=weather.get(road), reports=reports)
-            for road, reports in evidence.items()}
+    patterns = {}
+    result = {}
+    for road, reports in evidence.items():
+        local_weather = weather.get(road)
+        key = local_weather, tuple(sorted(reports.items()))
+        if key not in patterns:
+            patterns[key] = _infer_road_status(scenario.road_probabilities, local_weather, reports)
+        result[road] = patterns[key].copy()
+    return result
