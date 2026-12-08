@@ -43,6 +43,10 @@ python -m unittest discover -s "Part 2/tests" -q
 
 The suite covers loading, shifts, team generation and allocation, team execution, independent plan replay, reporting, the Part 2 CLI, and the fixed late-admission policies. The CLI tests generate a test day in a temporary directory.
 
+## RL experiments
+
+See the [automated RL experiment workflow](../experiments/README.md) for historical reproduction, policy comparison, generalization, and explicit held-out evaluation. Historical artifacts remain under `Part 2/results/rl-lab/`.
+
 ## Linear Q-learning pilot
 
 The learning runner uses the same team simulator and three late-admission actions. Run its small training and validation pilot from the repository root with the project environment active.

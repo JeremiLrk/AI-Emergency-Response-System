@@ -5,9 +5,9 @@ from pathlib import Path
 directory = Path("Part 2/results/rl-lab")
 
 runs = {
-    "d32-r2-s31-e.50-.05",
-    "reward-critical24",
     "reward-critical36",
+    "reward-critical36-s57",
+    "reward-critical36-s83",
 }
 
 with (directory / "summary.csv").open() as file:
@@ -15,10 +15,13 @@ with (directory / "summary.csv").open() as file:
     columns = reader.fieldnames
     rows = [row for row in reader if row["run"] in runs]
 
-with (directory / "experiment4_rewards.csv").open("w", newline="") as file:
+with (directory / "experiment5_learner_seeds.csv").open(
+    "w", newline=""
+) as file:
     writer = csv.DictWriter(file, fieldnames=columns)
     writer.writeheader()
     writer.writerows(rows)
 
-print(f"Experiment 4: {len(rows)} rows saved")
+print(f"Experiment 5: {len(rows)} rows saved")
+print("Learner seeds:", sorted({row["learner_seed"] for row in rows}))
 PY

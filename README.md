@@ -40,4 +40,6 @@ Run `python run.py` and choose **Part 1**, then one of the original scenarios. P
 
 Run `python run.py` and choose **Part 2**. Select an existing generated day, generate one from a seed, or enter a scenario directory. Each execution saves `plan.json`, `statistics.txt`, and `config.json`. Pass the saved configuration to `python validate_plan.py --config "<path to config.json>"` to replay the plan independently. See the [Part 2 guide](<Part 2/README.md>) for defaults and explicit commands for automated experiments.
 
+The [RL experiment workflow](experiments/README.md) provides one Bash entry point per experiment. Run `bash experiments/experiment6_policy_comparison.sh` to compare the saved models and fixed policies on development validation.
+
 See [LLM_NOTES_2.md](LLM_NOTES_2.md) for the Part 2 implementation decisions and measured results.

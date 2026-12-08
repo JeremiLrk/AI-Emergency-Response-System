@@ -1,0 +1,37 @@
+RESULTS="Part 2/results/rl-lab"
+CACHE="Part 2/Generated/ValidationCache"
+
+mkdir -p "$RESULTS/logs" "$CACHE"
+
+# Train two independent models using different learner seeds.
+for seed in 57 83; do
+
+    NAME="reward-critical36-s${seed}"
+
+    # Prevent duplicate training or overwriting results.
+    if [ -e "$RESULTS/$NAME" ]; then
+        echo "Skipping existing run: $NAME"
+        continue
+    fi
+
+    python -B train_dispatch.py train \
+        --days "Part 2/Generated/RL-Lab-137" \
+        --generator-seed 137 \
+        --seed "$seed" \
+        --training-days 32 \
+        --rounds 2 \
+        --alpha .003 \
+        --epsilon-start .50 \
+        --epsilon-end .05 \
+        --optional-work .03 \
+        --optional-initial-q 0 \
+        --rewards "$RESULTS/rewards/critical36.json" \
+        --workers 2 \
+        --validation-cache "$CACHE" \
+        --output "$RESULTS/$NAME" \
+        > "$RESULTS/logs/$NAME.log" 2>&1 &
+
+    echo "Started $NAME with PID $!"
+done
+
+wait

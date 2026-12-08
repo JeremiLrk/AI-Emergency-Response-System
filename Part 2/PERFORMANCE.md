@@ -129,7 +129,7 @@ done
 "$PY" -m unittest discover -s "Part 2/tests" -q
 ~~~
 
-For frozen-day parallelism, repeat the optimized training command with a fresh output directory and **--workers 4**. For experiment-level throughput, run **RL_EXPERIMENT_JOBS=4 bash run_rl_experiments.sh data** on a four-core Codespace. Use one validation worker per fit at that concurrency. To parallelize validation instead, use **RL_VALIDATION_WORKERS=4** with the default single experiment job.
+For frozen-day parallelism, repeat the optimized training command with a fresh output directory and **--workers 4**. For experiment-level throughput, run **RL_EXPERIMENT_JOBS=4 RL_VALIDATION_WORKERS=1 bash experiments/experiment1_training_data.sh** on a four-core Codespace. Use one validation worker per fit at that concurrency. To parallelize validation instead, use **RL_VALIDATION_WORKERS=4** with the default single experiment job.
 To reproduce the warm four-worker fit, run the four-worker command with **--validation-cache "$ROOT/preserve-cache"** twice, using distinct output directories.
 
 To time the shorter training run, build a manifest from the same complete scenario directories and use **--days "$ROOT/short-days" --training-days 2** in both training commands. Give each command a fresh output directory.
