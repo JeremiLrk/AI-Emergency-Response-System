@@ -38,6 +38,8 @@ class SolvePhase:
         objective_value: Exact integer achieved by the selected variables, or None.
         best_bound: Solver bound if a feasible solution exists, otherwise None.
         wall_seconds: Solver-reported wall time, zero when no solve was attempted.
+        deterministic_work: Actual time reported by this solver, in deterministic units.
+        requested_work: Deterministic allowance passed to this solve, when configured.
     Preconditions: constructed by CspDispatcher; direct construction not validated.
     Postconditions: frozen audit record; FEASIBLE is not a proof of optimality.
     """
@@ -47,6 +49,13 @@ class SolvePhase:
     best_bound: float | None
     wall_seconds: float
     deterministic_work: float = 0.0
+    requested_work: float | None = None
+
+    @property
+    def work_overrun(self) -> float:
+        if self.requested_work is None:
+            return 0.0
+        return max(0.0, self.deterministic_work - self.requested_work)
 
 
 @dataclass(frozen=True)
@@ -89,6 +98,7 @@ class TeamAllocationResult:
     selected: tuple[TeamCandidate, ...]
     diagnostic: AllocationDiagnostic
     decision_scope: TeamDecisionScope | None = field(default=None, compare=False, repr=False)
+    portfolio_diagnostic: AllocationDiagnostic | None = None  # Includes alternatives that were evaluated and declined.
 
 
 class TeamDecisionScope:
@@ -132,6 +142,7 @@ class PreparedTeamAllocation:
     teams: tuple[TeamCandidate, ...]
     _problem: _PreparedAllocation
     _decision_scope: TeamDecisionScope | None = field(default=None, compare=False, repr=False)
+    _snapshot: DecisionSnapshot | None = field(default=None, compare=False, repr=False)
 
 
 def _snapshot_entities(snapshot):
@@ -345,7 +356,8 @@ class _CspAllocator:
         if retain:
             self.diagnostics.append(diagnostic)
 
-    def _solve(self, problem, started, *, retain_diagnostics=True):
+    def _solve(self, problem, started, *, retain_diagnostics=True, deterministic_work_used=0.0,
+               deterministic_work_ceiling=None):
         """Fix only proven objective levels and retain a feasible incumbent on interruption."""
         options = problem.options
         if not options:
@@ -411,12 +423,15 @@ class _CspAllocator:
         status_name = "BUDGET_EXHAUSTED"
         complete = True
         reason = None
-        work_used = 0.0
+        work_used = deterministic_work_used
+        work_limit = self.deterministic_work_limit
+        if deterministic_work_ceiling is not None:
+            work_limit = min(work_limit, deterministic_work_ceiling)
         for name, maximize, expression, coefficients in phases:
             if self.deterministic_work_limit is None:
                 remaining = self.time_limit_seconds - (monotonic() - started)
             else:
-                remaining = self.deterministic_work_limit - work_used
+                remaining = work_limit - work_used
             if remaining <= 0:
                 complete = False
                 status_name = "BUDGET_EXHAUSTED"
@@ -429,13 +444,15 @@ class _CspAllocator:
                 model.minimize(expression)
             solver, status = self._solve_phase(model, remaining)
             status_name = solver.status_name(status)
-            work = float(solver.response_proto.deterministic_time) if self.deterministic_work_limit is not None else 0.0
+            requested_work = remaining if self.deterministic_work_limit is not None else None
+            work = float(solver.response_proto.deterministic_time) if requested_work is not None else 0.0
             work_used += work
             if status in (self.cp.OPTIMAL, self.cp.FEASIBLE):
                 incumbent = tuple(k for k, variable in enumerate(x) if solver.value(variable))
                 value = sum(coefficients[k] for k in incumbent)
                 phase_results.append(SolvePhase(name, status_name, value,
-                                                float(solver.best_objective_bound), float(solver.wall_time), work))
+                                                float(solver.best_objective_bound), float(solver.wall_time),
+                                                work, requested_work))
                 if status == self.cp.FEASIBLE:
                     complete = False
                     reason = "feasible_solution_not_proven_optimal"
@@ -443,11 +460,13 @@ class _CspAllocator:
                 model.add(expression == value)
             elif status == self.cp.UNKNOWN:
                 complete = False
-                phase_results.append(SolvePhase(name, status_name, None, None, float(solver.wall_time), work))
+                phase_results.append(SolvePhase(name, status_name, None, None,
+                                                float(solver.wall_time), work, requested_work))
                 reason = "previous_incumbent_retained" if incumbent is not None else "no_incumbent_available"
                 break  # No solver.value calls are valid here.
             else:
-                phase_results.append(SolvePhase(name, status_name, None, None, float(solver.wall_time), work))
+                phase_results.append(SolvePhase(name, status_name, None, None,
+                                                float(solver.wall_time), work, requested_work))
                 self._record_diagnostic(AllocationDiagnostic(problem.time, len(x), tuple(phase_results),
                     status_name, False, 0, "solver_model_error", model_build_seconds,
                     tuple(phase[0] for phase in phases[len(phase_results):])), retain_diagnostics)
@@ -499,7 +518,7 @@ class CspTeamAllocator(_CspAllocator):
             _AllocationOption(team.incident_id, member_ids, team.on_time, team.response_time)
             for (_, member_ids), team in zip(ordered_keys, teams)
         ))
-        return PreparedTeamAllocation(teams, problem, decision_scope)
+        return PreparedTeamAllocation(teams, problem, decision_scope, snapshot)
 
     def solve(self, snapshot, team_candidates, *, decision_scope=None) -> TeamAllocationResult:
         """Validate and solve one batch within the configured shared budget."""

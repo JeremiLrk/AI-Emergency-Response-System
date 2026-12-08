@@ -1,0 +1,112 @@
+Emergency response results | Scenario19
+Mode: Late arrivals allowed
+
+--------------------------------------------------------
+Overview
+--------------------------------------------------------
+  Incidents handled: 413 of 436
+  Incidents not handled: 23
+  Responders used: 30
+  Average response time: 2231.1 seconds
+
+--------------------------------------------------------
+Arrival deadlines
+--------------------------------------------------------
+  Reached on time: 282 of 436 (64.7%)
+  Reached late: 131
+  The on-time percentage includes every incident, even those not handled.
+
+--------------------------------------------------------
+Incidents handled by priority
+--------------------------------------------------------
+  Critical: 56 of 56 handled
+  High: 131 of 134 handled
+  Medium: 164 of 172 handled
+  Low: 62 of 74 handled
+  All Critical incidents handled: Yes
+  Critical incidents not handled: None
+  All incidents not handled: I124, I127, I310, I314, I325, I328, I329, I338, I343, I345, I356, I360, I361, I370, I375, I385, I391, I392, I396, I397, I423, I427, I428
+
+--------------------------------------------------------
+How to read these numbers
+--------------------------------------------------------
+  Handled means treatment was completed.
+  The deadline is the latest time all required skills can be on scene.
+  Average response time includes waiting and travel for handled incidents only.
+
+--------------------------------------------------------
+Plan check: Passed under the selected rules and estimated travel times.
+
+--------------------------------------------------------
+Run configuration:
+--------------------------------------------------------
+  Scenario: Scenario19
+  Deadline rule: Late arrivals allowed
+  Responder assignment: accept_one
+  Road estimates: Bayesian (uses road reports and weather)
+  Road blockage cutoff: 20% (roads at or above this are excluded)
+  Traffic preference: Use historical traffic to consider detours
+  Maximum extra travel time: 5%
+  Minimum reduction in traffic exposure: 10%
+
+Team outcomes by priority
+Priority | Released | On time | Late | Unhandled | On-time rate | Mean response (completed)
+Critical | 56 | 21 | 35 | 0 | 37.5% | 2071.26 s
+High | 134 | 82 | 49 | 3 | 61.2% | 2586.66 s
+Medium | 172 | 128 | 36 | 8 | 74.4% | 2136.62 s
+Low | 74 | 51 | 11 | 12 | 68.9% | 1873.88 s
+
+Mean response (all completed): 2231.07 s
+Mean response (on-time completed): 556.04 s
+P90 response (all completed): 7287.88 s
+Mean lateness (late completed): 4958.65 s
+
+Responder workload (responder-seconds)
+  Assigned occupation: 657482.44
+  Occupation on late incidents: 221290.00
+  Occupation on assignments dispatched after the deadline: 201732.78
+  Assigned overtime: 32478.81
+  Scheduled-duty utilization: 72.34%
+  On-duty occupied / scheduled: 625003.62 / 864000.00
+  Initially busy on-duty time included only in utilization: 0.00
+
+Dispatch-time team choices
+  Singleton: 374
+  Multi-member, no feasible solo candidate: 36
+  Multi-member, feasible solo candidate existed: 3
+  Of those, with an on-time solo candidate: 3
+  Of those, at least one solo candidate was assigned elsewhere: 0
+
+Runtime (wall seconds)
+  Simulation loop: 6.672
+  Candidate generation: 5.096 across 1380 batches
+  Pending batches skipped without dispatchable responders: 75
+  Model construction: 0.288
+  Solver phases: 0.625
+  Allocation calls: 393; proven: 393; interrupted with incumbent: 0; interrupted without incumbent: 0
+
+Unhandled incidents: closure and observed decision evidence
+Observations describe the sampled decisions; they do not prove a unique cause.
+  I124 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I127 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I310 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I314 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I325 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I328 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I329 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I338 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I343 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I345 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I356 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I360 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I361 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I370 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I375 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I385 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I391 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I392 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I396 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I397 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I423 | no_more_events_unassigned | insufficient free on-duty skills; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I427 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision
+  I428 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision

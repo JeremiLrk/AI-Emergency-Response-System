@@ -1,0 +1,90 @@
+Emergency response results | Scenario20
+Mode: Late arrivals allowed
+
+--------------------------------------------------------
+Overview
+--------------------------------------------------------
+  Incidents handled: 380 of 381
+  Incidents not handled: 1
+  Responders used: 30
+  Average response time: 1625.1 seconds
+
+--------------------------------------------------------
+Arrival deadlines
+--------------------------------------------------------
+  Reached on time: 278 of 381 (73.0%)
+  Reached late: 102
+  The on-time percentage includes every incident, even those not handled.
+
+--------------------------------------------------------
+Incidents handled by priority
+--------------------------------------------------------
+  Critical: 35 of 35 handled
+  High: 124 of 124 handled
+  Medium: 150 of 150 handled
+  Low: 71 of 72 handled
+  All Critical incidents handled: Yes
+  Critical incidents not handled: None
+  All incidents not handled: I289
+
+--------------------------------------------------------
+How to read these numbers
+--------------------------------------------------------
+  Handled means treatment was completed.
+  The deadline is the latest time all required skills can be on scene.
+  Average response time includes waiting and travel for handled incidents only.
+
+--------------------------------------------------------
+Plan check: Passed under the selected rules and estimated travel times.
+
+--------------------------------------------------------
+Run configuration:
+--------------------------------------------------------
+  Scenario: Scenario20
+  Deadline rule: Late arrivals allowed
+  Responder assignment: accept_one
+  Road estimates: Bayesian (uses road reports and weather)
+  Road blockage cutoff: 20% (roads at or above this are excluded)
+  Traffic preference: Use historical traffic to consider detours
+  Maximum extra travel time: 5%
+  Minimum reduction in traffic exposure: 10%
+
+Team outcomes by priority
+Priority | Released | On time | Late | Unhandled | On-time rate | Mean response (completed)
+Critical | 35 | 16 | 19 | 0 | 45.7% | 1174.72 s
+High | 124 | 88 | 36 | 0 | 71.0% | 1245.73 s
+Medium | 150 | 119 | 31 | 0 | 79.3% | 1604.27 s
+Low | 72 | 55 | 16 | 1 | 76.4% | 2553.64 s
+
+Mean response (all completed): 1625.09 s
+Mean response (on-time completed): 512.97 s
+P90 response (all completed): 5214.83 s
+Mean lateness (late completed): 3610.60 s
+
+Responder workload (responder-seconds)
+  Assigned occupation: 614563.51
+  Occupation on late incidents: 202052.01
+  Occupation on assignments dispatched after the deadline: 144324.40
+  Assigned overtime: 35688.94
+  Scheduled-duty utilization: 67.00%
+  On-duty occupied / scheduled: 578874.57 / 864000.00
+  Initially busy on-duty time included only in utilization: 0.00
+
+Dispatch-time team choices
+  Singleton: 335
+  Multi-member, no feasible solo candidate: 44
+  Multi-member, feasible solo candidate existed: 1
+  Of those, with an on-time solo candidate: 1
+  Of those, at least one solo candidate was assigned elsewhere: 1
+
+Runtime (wall seconds)
+  Simulation loop: 4.844
+  Candidate generation: 3.431 across 1245 batches
+  Pending batches skipped without dispatchable responders: 41
+  Model construction: 0.359
+  Solver phases: 0.532
+  Allocation calls: 369; proven: 369; interrupted with incumbent: 0; interrupted without incumbent: 0
+
+Unhandled incidents: closure and observed decision evidence
+Observations describe the sampled decisions; they do not prove a unique cause.
+  I289 | no_more_events_unassigned | insufficient free on-duty skills; full coverage predicted after deadline; insufficient skills on duty; feasible team seen but not assigned; all options shared a selected responder at a decision

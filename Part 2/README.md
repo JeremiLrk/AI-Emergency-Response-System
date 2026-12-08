@@ -33,6 +33,41 @@ python validate_plan.py "Part 2/Generated/Day1" "Part 2/results/Day1/strict/plan
 
 For manual allow-late replay, add `--allow-late`. Exit codes are `0` for a plan valid under the selected rules, `1` for an invalid plan, and `2` for missing files or invalid configuration. A valid allow-late plan can still have missed deadlines.
 
+## Testing
+
+Run the Part 2 suite from the repository root with the project environment active.
+
+```console
+python -m unittest discover -s "Part 2/tests" -q
+```
+
+The suite covers loading, shifts, team generation and allocation, team execution, independent plan replay, reporting, the Part 2 CLI, and the fixed late-admission policies. The CLI tests generate a test day in a temporary directory.
+
+## Linear Q-learning pilot
+
+The learning runner uses the same team simulator and three late-admission actions. Run its small training and validation pilot from the repository root with the project environment active.
+
+```powershell
+python "Part 2/Generator/incident_generator.py" --seed 137 --training 4 --validation 2 --output "Part 2/Generated/QPilot"
+python train_dispatch.py train --days "Part 2/Generated/QPilot" --output "Part 2/results/QPilot" --rounds 2 --seed 31 --generator-seed 137 --optional-work .03
+python train_dispatch.py evaluate --days "Part 2/Generated/QPilot" --model "Part 2/results/QPilot/model.json" --split validation --output "Part 2/results/QPilotValidation"
+```
+
+The trainer uses only the training and validation splits. A checkpoint must match or exceed the matched preserve policy's on-time Critical count on validation. Eligible checkpoints rank by total reward, then by more on-time Critical calls, then by fewer unhandled calls. An exact tie keeps the earlier checkpoint, with zero weights as the initial preserve checkpoint. `--rewards` can read an alternative JSON table with four `on_time` and four `late` values in Critical, High, Medium and Low order.
+
+Training saves the feature layout and scales, rewards, weights, solver settings, and history. `model.json` holds the checkpoint selected with the Critical floor. `reward_best_model.json` holds the best trained checkpoint by reward, with no Critical floor. The history includes each training round's weights, forced and exploratory choices, and terminal and nonterminal TD errors.
+
+Use `--training-days` to fit on a reproducible prefix of the training split, and `--alpha`, `--epsilon-start`, and `--epsilon-end` to compare training settings. `--random-ties` and `--optional-initial-q` allow separate experiments with exact training ties and the initial action values. Frozen evaluation reloads the saved settings, uses deterministic greedy ties, runs the same days with the learned policy and all three fixed controls, and independently validates the exported plans. Use `--split evaluation` with a separate held-out generated split for a final evaluation.
+
+The six-day development study used the following settings. This configuration reduced TD errors relative to the original pilot and still selected preserve on validation.
+
+```powershell
+python "Part 2/Generator/incident_generator.py" --seed 137 --training 6 --validation 2 --output "Part 2/Generated/QStudy"
+python train_dispatch.py train --days "Part 2/Generated/QStudy" --output "Part 2/results/QStudy" --rounds 2 --seed 31 --generator-seed 137 --alpha .003 --epsilon-start .35 --epsilon-end .35 --optional-work .03
+```
+
+The [paired sixteen-day initialization study](<results/init-study/README.md>) records the reproduction commands, models and matched validation plans for zero and optimistic initialization.
+
 ## Output locations
 
 - Generated scenarios in `Part 2/Generated/` and ordinary outputs under `Part 2/results/` are ignored by Git.

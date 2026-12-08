@@ -7,6 +7,7 @@ zero-duration events are drained before deadline expiry at that same time.
 """
 from collections import defaultdict
 from dataclasses import dataclass, field, replace
+from functools import lru_cache, partial
 from heapq import heappop, heappush
 from itertools import count
 from math import fsum, isfinite
@@ -74,11 +75,14 @@ def _check_route(graph, route, start, goal):
 class _CandidateRoutes:
     """Reuse fixed-graph routes within one decision, never across policy states."""
 
-    def __init__(self, graph, now, strict, route_planner):
+    def __init__(self, graph, now, strict, route_planner, *, prefer_on_time_routes=False,
+                 uncapped_routes=None):
         self.graph = graph
         self.now = now
         self.strict = strict
         self.route_planner = route_planner
+        self.prefer_on_time_routes = prefer_on_time_routes
+        self.uncapped_routes = uncapped_routes
         self.shortest = {}
         self.traffic_routes = {}
 
@@ -92,25 +96,41 @@ class _CandidateRoutes:
         if self.route_planner is None:
             return self._ucs(start, goal)
 
-        budget = max(0.0, deadline - self.now) if self.strict else None
+        if self.strict or (self.prefer_on_time_routes and self.now <= deadline):
+            route = self._traffic_route(start, goal, max(0.0, deadline - self.now))
+            if route is not None and _add_time(self.now, route.seconds) <= deadline:
+                return route
+            # Budget subtraction can round down. The absolute arrival check wins.
+            shortest = self._ucs(start, goal)
+            if self.strict or shortest is None or _add_time(self.now, shortest.seconds) <= deadline:
+                return shortest
+        return self._traffic_route(start, goal, None)
+
+    def _traffic_route(self, start, goal, budget):
+        if budget is None and self.uncapped_routes is not None:
+            return self.uncapped_routes(start, goal)
         key = (start, goal, budget)
         # An injected callback may be stateful. Cache only the known built-in policy.
         cacheable = type(self.route_planner) is TrafficRouter
         if cacheable and key in self.traffic_routes:
             route = self.traffic_routes[key]
         else:
-            route = self.route_planner(self.graph, start, goal, max_seconds=budget)
-            if route is not None:
-                _check_route(self.graph, route, start, goal)
+            route = _checked_traffic_route(self.graph, self.route_planner, start, goal, budget)
             if cacheable:
                 self.traffic_routes[key] = route
-        # Budget subtraction can round down. The absolute arrival check wins.
-        if self.strict and (route is None or _add_time(self.now, route.seconds) > deadline):
-            return self._ucs(start, goal)
         return route
 
 
-def build_team_candidates(snapshot, graph, *, route_planner=None, observer=None) -> tuple[TeamCandidate, ...]:
+def _checked_traffic_route(graph, planner, start, goal, budget):
+    route = planner(graph, start, goal, max_seconds=budget)
+    if route is not None:
+        _check_route(graph, route, start, goal)
+    return route
+
+
+def build_team_candidates(snapshot, graph, *, route_planner=None, observer=None,
+                          prefer_on_time_routes=False, on_time_candidates_only=False,
+                          uncapped_routes=None) -> tuple[TeamCandidate, ...]:
     """Preview feasible teams from an immutable decision view and a fixed graph.
 
     Routes are reused within this preview. A custom route planner must treat the
@@ -118,13 +138,19 @@ def build_team_candidates(snapshot, graph, *, route_planner=None, observer=None)
     This preview neither updates the snapshot nor dispatches.
     """
     now = snapshot.time
-    routes = _CandidateRoutes(graph, now, snapshot.strict_deadlines, route_planner)
+    timely_only = snapshot.strict_deadlines or on_time_candidates_only
+    routes = _CandidateRoutes(graph, now, timely_only, route_planner,
+                              prefer_on_time_routes=prefer_on_time_routes, uncapped_routes=uncapped_routes)
     responders = sorted((r for r in snapshot.responders if r.can_dispatch), key=lambda r: r.id)
     duty_skills = None
     candidates = []
     for view in sorted(snapshot.incidents, key=lambda view: view.incident.id):
         incident = view.incident
         if view.status != "pending" or incident.timestamp > now:
+            continue
+        if on_time_candidates_only and incident.deadline < now:
+            if observer is not None:
+                observer.record_barrier(incident.id, "no_on_time_team")
             continue
         required = incident.required_capabilities
         relevant = [(r, r.capabilities & required) for r in responders]
@@ -148,7 +174,7 @@ def build_team_candidates(snapshot, graph, *, route_planner=None, observer=None)
                 reachable.update(skills)
                 if arrival <= incident.deadline:
                     timely.update(skills)
-            if snapshot.strict_deadlines and arrival > incident.deadline:
+            if timely_only and arrival > incident.deadline:
                 continue
             members.append(TeamMember(responder.id, skills, route, arrival))
         if observer is not None:
@@ -197,7 +223,8 @@ class _Simulator:
     """
 
     def __init__(self, scenario, graph, dispatcher, strict_deadlines, decision_times,
-                 route_planner=None, record_diagnostics=True, *, team_mode=False, reporting="report"):
+                 route_planner=None, record_diagnostics=True, *, team_mode=False, reporting="report",
+                 prefer_on_time_routes=False, on_time_candidates_only=False, episode_observer=None):
         """Create isolated engine state and a private copy of the routing graph.
 
         Parameters:
@@ -226,6 +253,9 @@ class _Simulator:
         self.decision_index = 0
         self.dispatcher = dispatcher
         self.team_mode = team_mode
+        self.prefer_on_time_routes = prefer_on_time_routes
+        self.on_time_candidates_only = on_time_candidates_only
+        self.episode_observer = episode_observer
         if team_mode and reporting not in ("summary", "report"):
             raise ValueError("Team reporting must be 'summary' or 'report'")
         self.team_reports = TeamReportCollector(scenario, reporting) if team_mode else None
@@ -262,6 +292,12 @@ class _Simulator:
                 if edge.target not in nodes:
                     raise ValueError("Routing edge endpoint outside scenario")
                 self.graph.add_edge(node, edge.target, edge.seconds, edge.road_id)
+        # Uncapped routes have no clock input on this fixed graph with the built-in HMM router.
+        # Capped routes and injected callbacks retain their existing per-decision behavior.
+        self.uncapped_team_routes = None
+        if prefer_on_time_routes and not on_time_candidates_only and type(route_planner) is TrafficRouter:
+            self.uncapped_team_routes = lru_cache(maxsize=8192)(
+                partial(_checked_traffic_route, self.graph, route_planner, budget=None))
         self._schedule(0, "start", None)
         for responder in scenario.responders:
             if responder.id in self.responders or responder.start_location not in nodes:
@@ -389,6 +425,8 @@ class _Simulator:
             state.view = replace(state.view, status="available", incident_id=None,
                                  available_at=self.now)
         self._event("completion", view.responder_id, incident_id)
+        if self.episode_observer is not None:
+            self.episode_observer.completed(view.incident.priority, view.deadline_result == "met")
 
     def _snapshot(self, checks=None):
         """Build an immutable current-time decision view and immediate UCS candidates.
@@ -476,7 +514,10 @@ class _Simulator:
             return
         started = perf_counter()
         candidates = build_team_candidates(snapshot, self.graph, route_planner=self.route_planner,
-                                           observer=observer if observer.detailed else None)
+                                           observer=observer if observer.detailed else None,
+                                           prefer_on_time_routes=self.prefer_on_time_routes,
+                                           on_time_candidates_only=self.on_time_candidates_only,
+                                           uncapped_routes=self.uncapped_team_routes)
         observer.record_candidates(perf_counter() - started)
         if not candidates:
             return
@@ -498,7 +539,8 @@ class _Simulator:
             # Nothing prepared in this decision can be solved after state changes.
             scope.close()
         self._commit_teams(staged)
-        observer.record_allocation(candidates, chosen, result.diagnostic)
+        observer.record_allocation(candidates, chosen, result.diagnostic,
+                                   portfolio_diagnostic=result.portfolio_diagnostic)
 
     @staticmethod
     def _team_key(team):
@@ -649,6 +691,8 @@ class _Simulator:
         for incident_id, view in tuple(self.revealed.items()):
             if view.status == "pending":
                 self._close(incident_id, "no_more_events_unassigned")
+        if self.episode_observer is not None:
+            self.episode_observer.finish()
         final = self._snapshot()
         return SimulationResult(self.now, self.strict, tuple(self.assignments),
             final.responders, final.incidents, tuple(self.log),
@@ -701,14 +745,21 @@ def simulate(scenario: Scenario, graph: Graph, dispatcher, *, strict_deadlines=T
 
 
 def simulate_teams(scenario: Scenario, graph: Graph, allocator=None, *, strict_deadlines=True,
-                   decision_times=(), route_planner=None, reporting="report") -> SimulationResult:
+                   decision_times=(), route_planner=None, reporting="report",
+                   prefer_on_time_routes=False, on_time_candidates_only=False,
+                   episode_observer=None) -> SimulationResult:
     """Run team execution directly, without CLI activation or team-plan replay.
 
     The default allocator uses a fixed CP-SAT deterministic work allowance per
     decision. Summary mode keeps counters and discards team evidence and solver
     phase histories. Both modes use the same policy-facing snapshots.
+    The optional deadline-aware preference avoids a late HMM detour when a
+    timely route exists. Ordinary allow-late runs keep their original routing.
     """
     if allocator is None:
         allocator = CspTeamAllocator(deterministic_work_limit=1.0)
     return _Simulator(scenario, graph, allocator, strict_deadlines, decision_times,
-                      route_planner, False, team_mode=True, reporting=reporting).run()
+                      route_planner, False, team_mode=True, reporting=reporting,
+                      prefer_on_time_routes=prefer_on_time_routes,
+                      on_time_candidates_only=on_time_candidates_only,
+                      episode_observer=episode_observer).run()

@@ -1,0 +1,34 @@
+Full Part 1 suite: 176 passed
+Full Part 2 suite: 119 passed
+Fit episodes validated independently in memory: 128
+Scenario20 fresh trained rollout matched the recorded validation outcome
+candidate-plans\optimistic-31\round-2\Scenario17 independent CLI replay passed
+candidate-plans\optimistic-31\round-2\Scenario18 independent CLI replay passed
+candidate-plans\optimistic-31\round-2\Scenario19 independent CLI replay passed
+candidate-plans\optimistic-31\round-2\Scenario20 independent CLI replay passed
+candidate-plans\optimistic-57\round-2\Scenario17 independent CLI replay passed
+candidate-plans\optimistic-57\round-2\Scenario18 independent CLI replay passed
+candidate-plans\optimistic-57\round-2\Scenario19 independent CLI replay passed
+candidate-plans\optimistic-57\round-2\Scenario20 independent CLI replay passed
+candidate-plans\zero-31\round-2\Scenario17 independent CLI replay passed
+candidate-plans\zero-31\round-2\Scenario18 independent CLI replay passed
+candidate-plans\zero-31\round-2\Scenario19 independent CLI replay passed
+candidate-plans\zero-31\round-2\Scenario20 independent CLI replay passed
+candidate-plans\zero-57\round-2\Scenario17 independent CLI replay passed
+candidate-plans\zero-57\round-2\Scenario18 independent CLI replay passed
+candidate-plans\zero-57\round-2\Scenario19 independent CLI replay passed
+candidate-plans\zero-57\round-2\Scenario20 independent CLI replay passed
+recommended-validation\Scenario20 independent CLI replay passed
+reference\Scenario17\accept independent CLI replay passed
+reference\Scenario17\accept_one independent CLI replay passed
+reference\Scenario17\preserve independent CLI replay passed
+reference\Scenario18\accept independent CLI replay passed
+reference\Scenario18\accept_one independent CLI replay passed
+reference\Scenario18\preserve independent CLI replay passed
+reference\Scenario19\accept independent CLI replay passed
+reference\Scenario19\accept_one independent CLI replay passed
+reference\Scenario19\preserve independent CLI replay passed
+reference\Scenario20\accept independent CLI replay passed
+reference\Scenario20\accept_one independent CLI replay passed
+reference\Scenario20\preserve independent CLI replay passed
+29 saved plans replayed

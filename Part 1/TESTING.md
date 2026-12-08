@@ -1,30 +1,30 @@
 # Testing
 
-The counts and results below record the original Part 1 submission. The current repository's test suite also includes Part 2 tests.
+The [Part 1 suite](tests/) runs the original submission's tests and a regression test for the current Part 1 output layout. Part 2 has its own [test suite](<../Part 2/tests/>).
 
 ## Running the tests
 
-The suite contains **175 tests** and uses Python's built-in `unittest` framework. pytest is not required.
+The suite contains **176 tests** and uses Python's built-in `unittest` framework.
 
 Run from the repository folder with the project environment:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s "Part 1/tests" -v
 ```
 
 On macOS or Linux:
 
 ```sh
-./.venv/bin/python -m unittest discover -s tests -v
+./.venv/bin/python -m unittest discover -s "Part 1/tests" -v
 ```
 
 With the environment already active:
 
 ```console
-python -m unittest discover -s tests -v
+python -m unittest discover -s "Part 1/tests" -v
 ```
 
-A successful run ends with `Ran 175 tests` and `OK`. Replace `-v` with `-q` for a shorter summary. Test outputs are written to temporary folders and removed afterwards.
+A successful run ends with `Ran 176 tests` and `OK`. Replace `-v` with `-q` for a shorter summary. Test outputs are written to temporary folders and removed afterwards.
 
 ## Test coverage
 
@@ -42,13 +42,13 @@ A successful run ends with `Ran 175 tests` and `OK`. Replace `-v` with `-q` for 
 | `test_allocation.py` | 21 | Priority order, responder conflicts, assignment constraints, response-time goals, real scenarios, solver statuses and time limits. |
 | `test_statistics.py` | 9 | Response time including waiting, late and unhandled incidents, empty results and command-line execution. |
 | `test_plan_validation.py` | 14 | Plan format, capabilities, releases, availability, repeated assignments, one-way roads, treatment, deadlines and invalid JSON. |
-| `test_outputs.py` | 12 | Complete runs, exported files, departure times, printed results, menu choices, comparison folders and validator exit codes. |
+| `test_outputs.py` | 13 | Complete runs, exported files, departure times, menu choices, output locations, comparison folders and validator exit codes. |
 | `test_diagnostics.py` | 12 | Changing reasons for unhandled calls, competing assignments, missing routes or skills, solver timeouts and unchanged planning results. |
 
 To run one file:
 
 ```console
-python -m unittest discover -s tests -p test_hmm.py -v
+python -m unittest discover -s "Part 1/tests" -p test_hmm.py -v
 ```
 
 ## Complete-system tests

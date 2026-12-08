@@ -1,0 +1,3046 @@
+{
+  "configuration": {
+    "feature_version": 1,
+    "features": [
+      "preserve/bias",
+      "preserve/day_progress",
+      "preserve/after_releases",
+      "preserve/open_Critical",
+      "preserve/open_High",
+      "preserve/open_Medium",
+      "preserve/open_Low",
+      "preserve/overdue_Critical",
+      "preserve/overdue_High",
+      "preserve/overdue_Medium",
+      "preserve/overdue_Low",
+      "preserve/critical_or_high_due_soon",
+      "preserve/on_duty_fraction",
+      "preserve/dispatchable_fraction",
+      "preserve/anchor_zero_providers",
+      "preserve/anchor_one_provider",
+      "preserve/anchor_urgent_skill_delay",
+      "accept_one/bias",
+      "accept_one/day_progress",
+      "accept_one/after_releases",
+      "accept_one/open_Critical",
+      "accept_one/open_High",
+      "accept_one/open_Medium",
+      "accept_one/open_Low",
+      "accept_one/overdue_Critical",
+      "accept_one/overdue_High",
+      "accept_one/overdue_Medium",
+      "accept_one/overdue_Low",
+      "accept_one/critical_or_high_due_soon",
+      "accept_one/on_duty_fraction",
+      "accept_one/dispatchable_fraction",
+      "accept_one/anchor_zero_providers",
+      "accept_one/anchor_one_provider",
+      "accept_one/anchor_urgent_skill_delay",
+      "accept/bias",
+      "accept/day_progress",
+      "accept/after_releases",
+      "accept/open_Critical",
+      "accept/open_High",
+      "accept/open_Medium",
+      "accept/open_Low",
+      "accept/overdue_Critical",
+      "accept/overdue_High",
+      "accept/overdue_Medium",
+      "accept/overdue_Low",
+      "accept/critical_or_high_due_soon",
+      "accept/on_duty_fraction",
+      "accept/dispatchable_fraction",
+      "accept/anchor_zero_providers",
+      "accept/anchor_one_provider",
+      "accept/anchor_urgent_skill_delay",
+      "extra_Critical",
+      "extra_High",
+      "extra_Medium",
+      "extra_Low",
+      "extra_already_overdue",
+      "extra_responder_fraction",
+      "extra_responder_seconds",
+      "after_free_fraction",
+      "lost_last_provider",
+      "after_urgent_skill_delay"
+    ],
+    "feature_scales": {
+      "day_seconds": 43200,
+      "urgent_seconds": 600,
+      "recovery_seconds": 1800,
+      "queue_count": 20,
+      "occupation_seconds_per_responder": 900
+    },
+    "routing": {
+      "routing_policy": "bayesian",
+      "blocked_threshold": 0.2,
+      "traffic_policy": "hmm-bounded",
+      "max_extra_fraction": 0.05,
+      "min_exposure_reduction": 0.1
+    },
+    "solver": {
+      "deterministic_work_limit": 1.0,
+      "ortools_version": "9.15.6755"
+    },
+    "rewards": {
+      "on_time": [
+        12,
+        4,
+        2,
+        1
+      ],
+      "late": [
+        2,
+        1,
+        0.5,
+        0.25
+      ]
+    },
+    "optional_work_limit": 0.03,
+    "alpha": 0.003,
+    "learner_seed": 57,
+    "generator_seed": 137,
+    "initialization": "optimistic",
+    "optional_initial_q": 1.0,
+    "epsilon": 0.35,
+    "training_inputs": {
+      "Scenario1": "219f45b27b3bf3db9ccf99830bc3a0500ab6a641969fc0f0b94866857e09753f",
+      "Scenario2": "6bd67371df34ea9f5051e6ffa0f439f9267223ce5a4aa99d91997388ce9b727c",
+      "Scenario3": "9ab65fcf37ba759065690589fb52e4710c314b79562fc584791ecc0415e8927e",
+      "Scenario4": "b121d0715fb63b59f18044e651bf9aa03e78936d18db1959f0ec2aa14c2df0b8",
+      "Scenario5": "53b41d2522a70bc4660e8fa2ec44c324b69189237be5eb55ee283df1ddad01c3",
+      "Scenario6": "48b55c565d5f5ae609f35f6eabfdb695f149937c84c5b46f1c3406307e2771ee",
+      "Scenario7": "21b2df659e2e76ba62e4de3fc9b19cc46fb01ac7a9d207c3725ff984c71af13f",
+      "Scenario8": "630aff4eac0cdf40d579880799bdfad76dc954700a5b281dd88bbe25cdffd88c",
+      "Scenario9": "d7f20fb3cb9f537efce44ef1dbafddc46d8257a2f0adea45a31e382a3df3cd7b",
+      "Scenario10": "28981c7edc26df42f1a05d78943ec83c0a6409353dd0ca3d3f3bd2b6e2a4c241",
+      "Scenario11": "93e3a39a0f6b611acc42d139e2c4e991a5741c21f75c0141554520dfe3106467",
+      "Scenario12": "06b71151aea9c11e426367c64323a4abb11e7e7996e9fffa5f1ffa3855c66956",
+      "Scenario13": "e8a285f566548be972c3bc9a494fc2af5cc7a09220d347b2ab3c9818a2aabbbc",
+      "Scenario14": "9f9185be4e0325cfffff959960bb2ab14e105adbd8e39ad43482a5eac87cc15a",
+      "Scenario15": "298294e836dc97f168a48ac00e1ded4a6f1e881d446800d43adafb4dde2bac05",
+      "Scenario16": "e4684dfcadb3fd00017bdbc1c9b3298ad91e6010b0e320c1ea41c645a1ddc2db"
+    }
+  },
+  "model": {
+    "feature_version": 1,
+    "features": [
+      "preserve/bias",
+      "preserve/day_progress",
+      "preserve/after_releases",
+      "preserve/open_Critical",
+      "preserve/open_High",
+      "preserve/open_Medium",
+      "preserve/open_Low",
+      "preserve/overdue_Critical",
+      "preserve/overdue_High",
+      "preserve/overdue_Medium",
+      "preserve/overdue_Low",
+      "preserve/critical_or_high_due_soon",
+      "preserve/on_duty_fraction",
+      "preserve/dispatchable_fraction",
+      "preserve/anchor_zero_providers",
+      "preserve/anchor_one_provider",
+      "preserve/anchor_urgent_skill_delay",
+      "accept_one/bias",
+      "accept_one/day_progress",
+      "accept_one/after_releases",
+      "accept_one/open_Critical",
+      "accept_one/open_High",
+      "accept_one/open_Medium",
+      "accept_one/open_Low",
+      "accept_one/overdue_Critical",
+      "accept_one/overdue_High",
+      "accept_one/overdue_Medium",
+      "accept_one/overdue_Low",
+      "accept_one/critical_or_high_due_soon",
+      "accept_one/on_duty_fraction",
+      "accept_one/dispatchable_fraction",
+      "accept_one/anchor_zero_providers",
+      "accept_one/anchor_one_provider",
+      "accept_one/anchor_urgent_skill_delay",
+      "accept/bias",
+      "accept/day_progress",
+      "accept/after_releases",
+      "accept/open_Critical",
+      "accept/open_High",
+      "accept/open_Medium",
+      "accept/open_Low",
+      "accept/overdue_Critical",
+      "accept/overdue_High",
+      "accept/overdue_Medium",
+      "accept/overdue_Low",
+      "accept/critical_or_high_due_soon",
+      "accept/on_duty_fraction",
+      "accept/dispatchable_fraction",
+      "accept/anchor_zero_providers",
+      "accept/anchor_one_provider",
+      "accept/anchor_urgent_skill_delay",
+      "extra_Critical",
+      "extra_High",
+      "extra_Medium",
+      "extra_Low",
+      "extra_already_overdue",
+      "extra_responder_fraction",
+      "extra_responder_seconds",
+      "after_free_fraction",
+      "lost_last_provider",
+      "after_urgent_skill_delay"
+    ],
+    "feature_scales": {
+      "day_seconds": 43200,
+      "urgent_seconds": 600,
+      "recovery_seconds": 1800,
+      "queue_count": 20,
+      "occupation_seconds_per_responder": 900
+    },
+    "routing": {
+      "routing_policy": "bayesian",
+      "blocked_threshold": 0.2,
+      "traffic_policy": "hmm-bounded",
+      "max_extra_fraction": 0.05,
+      "min_exposure_reduction": 0.1
+    },
+    "solver": {
+      "deterministic_work_limit": 1.0,
+      "ortools_version": "9.15.6755"
+    },
+    "rewards": {
+      "on_time": [
+        12,
+        4,
+        2,
+        1
+      ],
+      "late": [
+        2,
+        1,
+        0.5,
+        0.25
+      ]
+    },
+    "optional_work_limit": 0.03,
+    "alpha": 0.003,
+    "learner_seed": 57,
+    "generator_seed": 137,
+    "initialization": "optimistic",
+    "optional_initial_q": 1.0,
+    "epsilon": 0.35,
+    "training_inputs": {
+      "Scenario1": "219f45b27b3bf3db9ccf99830bc3a0500ab6a641969fc0f0b94866857e09753f",
+      "Scenario2": "6bd67371df34ea9f5051e6ffa0f439f9267223ce5a4aa99d91997388ce9b727c",
+      "Scenario3": "9ab65fcf37ba759065690589fb52e4710c314b79562fc584791ecc0415e8927e",
+      "Scenario4": "b121d0715fb63b59f18044e651bf9aa03e78936d18db1959f0ec2aa14c2df0b8",
+      "Scenario5": "53b41d2522a70bc4660e8fa2ec44c324b69189237be5eb55ee283df1ddad01c3",
+      "Scenario6": "48b55c565d5f5ae609f35f6eabfdb695f149937c84c5b46f1c3406307e2771ee",
+      "Scenario7": "21b2df659e2e76ba62e4de3fc9b19cc46fb01ac7a9d207c3725ff984c71af13f",
+      "Scenario8": "630aff4eac0cdf40d579880799bdfad76dc954700a5b281dd88bbe25cdffd88c",
+      "Scenario9": "d7f20fb3cb9f537efce44ef1dbafddc46d8257a2f0adea45a31e382a3df3cd7b",
+      "Scenario10": "28981c7edc26df42f1a05d78943ec83c0a6409353dd0ca3d3f3bd2b6e2a4c241",
+      "Scenario11": "93e3a39a0f6b611acc42d139e2c4e991a5741c21f75c0141554520dfe3106467",
+      "Scenario12": "06b71151aea9c11e426367c64323a4abb11e7e7996e9fffa5f1ffa3855c66956",
+      "Scenario13": "e8a285f566548be972c3bc9a494fc2af5cc7a09220d347b2ab3c9818a2aabbbc",
+      "Scenario14": "9f9185be4e0325cfffff959960bb2ab14e105adbd8e39ad43482a5eac87cc15a",
+      "Scenario15": "298294e836dc97f168a48ac00e1ded4a6f1e881d446800d43adafb4dde2bac05",
+      "Scenario16": "e4684dfcadb3fd00017bdbc1c9b3298ad91e6010b0e320c1ea41c645a1ddc2db"
+    },
+    "weights": [
+      5.777849077978034,
+      2.7379524505205155,
+      0.0,
+      0.1207931072016426,
+      0.29438365259262866,
+      0.6312104782580774,
+      0.4507451896857356,
+      0.5716022543493202,
+      0.8583455199279634,
+      1.241671757094687,
+      0.6487530070900398,
+      0.26797416929076034,
+      3.976434316664207,
+      1.2975934157170792,
+      2.4912260144530114,
+      1.0999163304992157,
+      0.3666729360509461,
+      5.763997582397745,
+      2.683275124080205,
+      0.0,
+      0.09608614033936326,
+      0.1650202026625468,
+      0.3641225270149237,
+      0.2556776422533578,
+      0.42930949309005345,
+      0.7867164925628385,
+      1.3425153703650192,
+      0.7816146187808483,
+      0.20035286093820998,
+      3.276544702846844,
+      1.0364931017253725,
+      1.6630204552779777,
+      1.2600545019604028,
+      0.31611956632301247,
+      5.0539635537203464,
+      2.3502327222469277,
+      0.0,
+      0.07685526828664471,
+      0.11286349303667496,
+      0.24623190202258374,
+      0.17627117759233032,
+      0.37343413159384753,
+      0.7668906526200656,
+      1.2763211973503443,
+      0.7435761327504035,
+      0.1469211424080633,
+      2.7815102861616854,
+      0.976849650652264,
+      1.1708920650722396,
+      1.030024740230358,
+      0.27416235414396267,
+      0.20980601391117662,
+      0.1791723799970925,
+      0.18379578894251763,
+      0.06326816526405867,
+      0.5553968474436494,
+      0.4820971566432643,
+      0.8721988674493846,
+      2.6227114154849516,
+      1.8674429364197294,
+      1.2656256065088227
+    ],
+    "best_round": 2
+  },
+  "day_order_seed": 59,
+  "exploration_seed": 60,
+  "round": 2,
+  "training": [
+    {
+      "scenario": "Scenario13",
+      "policy": "learned",
+      "reward": 982.5,
+      "on_time": 290,
+      "late": 72,
+      "unhandled": 2,
+      "priority": {
+        "Critical": {
+          "released": 50,
+          "on_time": 19,
+          "late": 31,
+          "unhandled": 0,
+          "mean_response_seconds": 1146.8173754903064
+        },
+        "High": {
+          "released": 108,
+          "on_time": 89,
+          "late": 19,
+          "unhandled": 0,
+          "mean_response_seconds": 868.2370258815929
+        },
+        "Low": {
+          "released": 63,
+          "on_time": 56,
+          "late": 6,
+          "unhandled": 1,
+          "mean_response_seconds": 1370.3448230912502
+        },
+        "Medium": {
+          "released": 143,
+          "on_time": 126,
+          "late": 16,
+          "unhandled": 1,
+          "mean_response_seconds": 963.1748104181469
+        }
+      },
+      "workload": {
+        "occupied_seconds": 563786.7097168263,
+        "late_incident_seconds": 133889.38583866676,
+        "overdue_departure_seconds": 98060.75288733577,
+        "overtime_seconds": 28516.253711053294,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 535270.456005773,
+        "utilization_percent": 61.952599074742245
+      },
+      "actions": {
+        "preserve": 489,
+        "accept": 9,
+        "accept_one": 55
+      },
+      "availability": {
+        "1": 228,
+        "3": 86,
+        "2": 239
+      },
+      "runtime": {
+        "candidate_batches": 1135,
+        "skipped_no_dispatchable": 32,
+        "allocation_calls": 553,
+        "proven_allocations": 553,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 2.1699562999983755,
+        "model_build_seconds": 0.3539263000129722,
+        "solver_seconds": 0.7338539999999999,
+        "simulation_seconds": 3.9193252000004577
+      },
+      "updates": 553,
+      "mean_absolute_td": 0.27402647040896544,
+      "max_absolute_td": 4.565511914906477,
+      "selection_modes": {
+        "forced": {
+          "preserve": 228
+        },
+        "explore": {
+          "accept": 9,
+          "preserve": 57,
+          "accept_one": 55
+        },
+        "greedy": {
+          "preserve": 204
+        }
+      },
+      "terminal_td": -4.565511914906477,
+      "max_nonterminal_td": 2.97386333805264,
+      "peak_td": {
+        "time": 42948.0,
+        "action": "accept_one",
+        "q": 7.065511914906477,
+        "target": 2.5,
+        "reward": 2.5,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 325,
+            "min": 5.382943563549543,
+            "median": 6.5309560683509185,
+            "max": 7.95116624605158
+          },
+          "accept_one": {
+            "n": 325,
+            "min": 4.989306363846789,
+            "median": 5.8730288942655235,
+            "max": 7.123970206141593
+          },
+          "accept": {
+            "n": 86,
+            "min": 4.368429570138813,
+            "median": 5.201848937152205,
+            "max": 5.768112671053886
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 325,
+            "min": 0.1618229946579266,
+            "median": 0.6777919451197834,
+            "max": 1.0618494397044023
+          },
+          "accept": {
+            "n": 86,
+            "min": 0.9271623448721771,
+            "median": 1.542248378318527,
+            "max": 2.1853351035000497
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 325,
+            "zero": 237,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 325,
+            "zero": 206,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 325,
+            "zero": 135,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 325,
+            "zero": 56,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 325,
+            "zero": 66,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 411,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 411,
+            "zero": 28,
+            "at_one": 0
+          }
+        }
+      },
+      "weight_norm": 7.414984410539093
+    },
+    {
+      "scenario": "Scenario15",
+      "policy": "learned",
+      "reward": 974.75,
+      "on_time": 299,
+      "late": 108,
+      "unhandled": 2,
+      "priority": {
+        "Critical": {
+          "released": 52,
+          "on_time": 19,
+          "late": 33,
+          "unhandled": 0,
+          "mean_response_seconds": 2465.798495747669
+        },
+        "High": {
+          "released": 100,
+          "on_time": 73,
+          "late": 27,
+          "unhandled": 0,
+          "mean_response_seconds": 1808.208103772477
+        },
+        "Low": {
+          "released": 92,
+          "on_time": 71,
+          "late": 21,
+          "unhandled": 0,
+          "mean_response_seconds": 2780.601100788216
+        },
+        "Medium": {
+          "released": 165,
+          "on_time": 136,
+          "late": 27,
+          "unhandled": 2,
+          "mean_response_seconds": 1894.2376115719376
+        }
+      },
+      "workload": {
+        "occupied_seconds": 655589.6693400411,
+        "late_incident_seconds": 194636.3052507417,
+        "overdue_departure_seconds": 185747.2748661756,
+        "overtime_seconds": 39673.611469982774,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 615916.0578700583,
+        "utilization_percent": 71.28658077199749
+      },
+      "actions": {
+        "preserve": 506,
+        "accept_one": 54,
+        "accept": 31
+      },
+      "availability": {
+        "1": 221,
+        "3": 189,
+        "2": 181
+      },
+      "runtime": {
+        "candidate_batches": 1312,
+        "skipped_no_dispatchable": 76,
+        "allocation_calls": 591,
+        "proven_allocations": 591,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 3.070770700027424,
+        "model_build_seconds": 0.41228600001159066,
+        "solver_seconds": 0.9871698000000011,
+        "simulation_seconds": 5.365623700001379
+      },
+      "updates": 591,
+      "mean_absolute_td": 0.3561140706381626,
+      "max_absolute_td": 6.117360226600657,
+      "selection_modes": {
+        "forced": {
+          "preserve": 221
+        },
+        "greedy": {
+          "preserve": 250
+        },
+        "explore": {
+          "accept_one": 54,
+          "preserve": 35,
+          "accept": 31
+        }
+      },
+      "terminal_td": -6.117360226600657,
+      "max_nonterminal_td": 3.0046229999433374,
+      "peak_td": {
+        "time": 43199.0,
+        "action": "preserve",
+        "q": 7.929860226600657,
+        "target": 1.8125,
+        "reward": 1.8125,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 370,
+            "min": 6.743274532935353,
+            "median": 7.6006155148843995,
+            "max": 8.449782022192037
+          },
+          "accept_one": {
+            "n": 370,
+            "min": 6.078329000923542,
+            "median": 6.7581632632288855,
+            "max": 7.847102398954257
+          },
+          "accept": {
+            "n": 189,
+            "min": 4.959793039323545,
+            "median": 5.5950375219492905,
+            "max": 6.206455878160184
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 370,
+            "min": 0.1785516428959868,
+            "median": 0.8390040960095417,
+            "max": 1.1184850590649251
+          },
+          "accept": {
+            "n": 189,
+            "min": 1.2794607919445795,
+            "median": 1.9164785457976912,
+            "max": 2.240317031607309
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 370,
+            "zero": 269,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 370,
+            "zero": 99,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 370,
+            "zero": 90,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 370,
+            "zero": 8,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 370,
+            "zero": 39,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 559,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 559,
+            "zero": 12,
+            "at_one": 0
+          }
+        }
+      },
+      "weight_norm": 7.8716286927756345
+    },
+    {
+      "scenario": "Scenario14",
+      "policy": "learned",
+      "reward": 1114.0,
+      "on_time": 319,
+      "late": 122,
+      "unhandled": 13,
+      "priority": {
+        "Critical": {
+          "released": 55,
+          "on_time": 23,
+          "late": 31,
+          "unhandled": 1,
+          "mean_response_seconds": 1500.3353902879956
+        },
+        "High": {
+          "released": 136,
+          "on_time": 94,
+          "late": 40,
+          "unhandled": 2,
+          "mean_response_seconds": 1772.5499593350426
+        },
+        "Low": {
+          "released": 83,
+          "on_time": 66,
+          "late": 14,
+          "unhandled": 3,
+          "mean_response_seconds": 2047.8719936522084
+        },
+        "Medium": {
+          "released": 180,
+          "on_time": 136,
+          "late": 37,
+          "unhandled": 7,
+          "mean_response_seconds": 1823.9939479335367
+        }
+      },
+      "workload": {
+        "occupied_seconds": 678910.0634938881,
+        "late_incident_seconds": 220495.59428544695,
+        "overdue_departure_seconds": 189147.9401941575,
+        "overtime_seconds": 43530.56126711698,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 635379.5022267712,
+        "utilization_percent": 73.53929423920962
+      },
+      "actions": {
+        "preserve": 638,
+        "accept_one": 60,
+        "accept": 28
+      },
+      "availability": {
+        "1": 232,
+        "3": 236,
+        "2": 258
+      },
+      "runtime": {
+        "candidate_batches": 1391,
+        "skipped_no_dispatchable": 123,
+        "allocation_calls": 726,
+        "proven_allocations": 726,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 3.049489499997435,
+        "model_build_seconds": 0.5284527999992861,
+        "solver_seconds": 1.2179417000000008,
+        "simulation_seconds": 5.833216999999422
+      },
+      "updates": 726,
+      "mean_absolute_td": 0.31622938546341195,
+      "max_absolute_td": 7.443424884396833,
+      "selection_modes": {
+        "forced": {
+          "preserve": 232
+        },
+        "greedy": {
+          "preserve": 334
+        },
+        "explore": {
+          "preserve": 72,
+          "accept_one": 60,
+          "accept": 28
+        }
+      },
+      "terminal_td": -7.443424884396833,
+      "max_nonterminal_td": 3.1574960499411677,
+      "peak_td": {
+        "time": 43185.11630422268,
+        "action": "preserve",
+        "q": 8.443424884396833,
+        "target": 1.0,
+        "reward": 1.0,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 494,
+            "min": 5.915699324405361,
+            "median": 7.8403671190013995,
+            "max": 9.523078817594525
+          },
+          "accept_one": {
+            "n": 494,
+            "min": 5.597145789919606,
+            "median": 7.029071585852588,
+            "max": 8.520157599477242
+          },
+          "accept": {
+            "n": 236,
+            "min": 5.068899645559772,
+            "median": 5.964197784553068,
+            "max": 7.593207393979636
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 494,
+            "min": 0.04656876559149126,
+            "median": 0.7940844638690936,
+            "max": 1.3636249751087446
+          },
+          "accept": {
+            "n": 236,
+            "min": 0.8467996788455894,
+            "median": 1.7862702398948214,
+            "max": 2.5100429127802206
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 494,
+            "zero": 355,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 494,
+            "zero": 238,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 494,
+            "zero": 12,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 494,
+            "zero": 6,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 494,
+            "zero": 29,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 730,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 730,
+            "zero": 13,
+            "at_one": 0
+          }
+        }
+      },
+      "weight_norm": 8.363702244347015
+    },
+    {
+      "scenario": "Scenario10",
+      "policy": "learned",
+      "reward": 955.0,
+      "on_time": 297,
+      "late": 85,
+      "unhandled": 10,
+      "priority": {
+        "Critical": {
+          "released": 45,
+          "on_time": 18,
+          "late": 25,
+          "unhandled": 2,
+          "mean_response_seconds": 2308.874349693704
+        },
+        "High": {
+          "released": 107,
+          "on_time": 83,
+          "late": 23,
+          "unhandled": 1,
+          "mean_response_seconds": 1298.6006431719888
+        },
+        "Low": {
+          "released": 89,
+          "on_time": 73,
+          "late": 14,
+          "unhandled": 2,
+          "mean_response_seconds": 1618.918966789653
+        },
+        "Medium": {
+          "released": 151,
+          "on_time": 123,
+          "late": 23,
+          "unhandled": 5,
+          "mean_response_seconds": 1361.2462881244762
+        }
+      },
+      "workload": {
+        "occupied_seconds": 583931.4966632725,
+        "late_incident_seconds": 141202.12356675987,
+        "overdue_departure_seconds": 113083.26925321897,
+        "overtime_seconds": 27001.091682788938,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 556930.4049804835,
+        "utilization_percent": 64.45953761348188
+      },
+      "actions": {
+        "preserve": 536,
+        "accept_one": 50,
+        "accept": 18
+      },
+      "availability": {
+        "1": 208,
+        "2": 229,
+        "3": 167
+      },
+      "runtime": {
+        "candidate_batches": 1232,
+        "skipped_no_dispatchable": 53,
+        "allocation_calls": 604,
+        "proven_allocations": 604,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 2.7371478999866667,
+        "model_build_seconds": 0.4158753999890905,
+        "solver_seconds": 1.163877999999999,
+        "simulation_seconds": 5.1402896999989025
+      },
+      "updates": 604,
+      "mean_absolute_td": 0.29057717263928806,
+      "max_absolute_td": 6.280692658215887,
+      "selection_modes": {
+        "forced": {
+          "preserve": 208
+        },
+        "explore": {
+          "accept_one": 50,
+          "preserve": 56,
+          "accept": 18
+        },
+        "greedy": {
+          "preserve": 272
+        }
+      },
+      "terminal_td": -6.280692658215887,
+      "max_nonterminal_td": 2.596140492442295,
+      "peak_td": {
+        "time": 42938.88906327269,
+        "action": "accept_one",
+        "q": 8.322359324882553,
+        "target": 2.041666666666666,
+        "reward": 2.0416666666666665,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 396,
+            "min": 6.344404084663707,
+            "median": 8.158777786773394,
+            "max": 9.794108828092448
+          },
+          "accept_one": {
+            "n": 396,
+            "min": 5.982801117505304,
+            "median": 7.356646654076243,
+            "max": 8.757164004397858
+          },
+          "accept": {
+            "n": 167,
+            "min": 5.614412573930178,
+            "median": 6.408292852939602,
+            "max": 7.556338051132874
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 396,
+            "min": 0.11146277638456326,
+            "median": 0.7818112351317499,
+            "max": 1.1886004967321373
+          },
+          "accept": {
+            "n": 167,
+            "min": 1.1879868225399415,
+            "median": 1.7966648979819553,
+            "max": 2.2694702148444508
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 396,
+            "zero": 280,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 396,
+            "zero": 94,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 396,
+            "zero": 72,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 396,
+            "zero": 51,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 396,
+            "zero": 80,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 563,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 563,
+            "zero": 56,
+            "at_one": 0
+          }
+        }
+      },
+      "weight_norm": 8.726360831564088
+    },
+    {
+      "scenario": "Scenario6",
+      "policy": "learned",
+      "reward": 1070.75,
+      "on_time": 293,
+      "late": 98,
+      "unhandled": 9,
+      "priority": {
+        "Critical": {
+          "released": 67,
+          "on_time": 25,
+          "late": 41,
+          "unhandled": 1,
+          "mean_response_seconds": 1525.6213588518049
+        },
+        "High": {
+          "released": 120,
+          "on_time": 86,
+          "late": 32,
+          "unhandled": 2,
+          "mean_response_seconds": 1644.5793528634647
+        },
+        "Low": {
+          "released": 68,
+          "on_time": 63,
+          "late": 3,
+          "unhandled": 2,
+          "mean_response_seconds": 984.6206304059978
+        },
+        "Medium": {
+          "released": 145,
+          "on_time": 119,
+          "late": 22,
+          "unhandled": 4,
+          "mean_response_seconds": 1597.0426277981048
+        }
+      },
+      "workload": {
+        "occupied_seconds": 614051.0914323002,
+        "late_incident_seconds": 177281.88672205922,
+        "overdue_departure_seconds": 153025.78659970095,
+        "overtime_seconds": 29889.927837112802,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 584161.1635951874,
+        "utilization_percent": 67.61124578648003
+      },
+      "actions": {
+        "preserve": 546,
+        "accept_one": 56,
+        "accept": 20
+      },
+      "availability": {
+        "1": 217,
+        "3": 169,
+        "2": 236
+      },
+      "runtime": {
+        "candidate_batches": 1257,
+        "skipped_no_dispatchable": 54,
+        "allocation_calls": 622,
+        "proven_allocations": 622,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 2.720422099944699,
+        "model_build_seconds": 0.40361709999706363,
+        "solver_seconds": 0.8919788000000005,
+        "simulation_seconds": 4.8079766999999265
+      },
+      "updates": 622,
+      "mean_absolute_td": 0.325135803518531,
+      "max_absolute_td": 6.783699755449151,
+      "selection_modes": {
+        "forced": {
+          "preserve": 217
+        },
+        "explore": {
+          "accept_one": 56,
+          "preserve": 60,
+          "accept": 20
+        },
+        "greedy": {
+          "preserve": 269
+        }
+      },
+      "terminal_td": -6.783699755449151,
+      "max_nonterminal_td": 3.3371881993799555,
+      "peak_td": {
+        "time": 43175.2608768577,
+        "action": "accept_one",
+        "q": 8.78369975544915,
+        "target": 2.0,
+        "reward": 2.0,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 405,
+            "min": 6.496632365299583,
+            "median": 8.584503794217222,
+            "max": 10.193670714612644
+          },
+          "accept_one": {
+            "n": 405,
+            "min": 6.002341634831188,
+            "median": 7.697888224431503,
+            "max": 8.957846362648585
+          },
+          "accept": {
+            "n": 169,
+            "min": 5.157839674945551,
+            "median": 6.844970205922066,
+            "max": 7.726505353386977
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 405,
+            "min": 0.020392382053743496,
+            "median": 0.8335577811241333,
+            "max": 1.5041624694047364
+          },
+          "accept": {
+            "n": 169,
+            "min": 0.9131951388762474,
+            "median": 1.8680594504234023,
+            "max": 2.41923510623176
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 405,
+            "zero": 251,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 405,
+            "zero": 116,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 405,
+            "zero": 30,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 405,
+            "zero": 37,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 405,
+            "zero": 65,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 574,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 574,
+            "zero": 20,
+            "at_one": 0
+          }
+        }
+      },
+      "weight_norm": 9.157612819972073
+    },
+    {
+      "scenario": "Scenario4",
+      "policy": "learned",
+      "reward": 1079.75,
+      "on_time": 308,
+      "late": 112,
+      "unhandled": 31,
+      "priority": {
+        "Critical": {
+          "released": 66,
+          "on_time": 21,
+          "late": 45,
+          "unhandled": 0,
+          "mean_response_seconds": 2138.7235321322387
+        },
+        "High": {
+          "released": 130,
+          "on_time": 87,
+          "late": 34,
+          "unhandled": 9,
+          "mean_response_seconds": 1913.0966813137513
+        },
+        "Low": {
+          "released": 74,
+          "on_time": 58,
+          "late": 11,
+          "unhandled": 5,
+          "mean_response_seconds": 2409.8209085908134
+        },
+        "Medium": {
+          "released": 181,
+          "on_time": 142,
+          "late": 22,
+          "unhandled": 17,
+          "mean_response_seconds": 1533.7991938846326
+        }
+      },
+      "workload": {
+        "occupied_seconds": 634310.0675475865,
+        "late_incident_seconds": 206555.82077748925,
+        "overdue_departure_seconds": 185605.72347678998,
+        "overtime_seconds": 19952.24146460391,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 614357.8260829826,
+        "utilization_percent": 71.10622987071558
+      },
+      "actions": {
+        "preserve": 582,
+        "accept_one": 53,
+        "accept": 28
+      },
+      "availability": {
+        "1": 233,
+        "2": 195,
+        "3": 235
+      },
+      "runtime": {
+        "candidate_batches": 1401,
+        "skipped_no_dispatchable": 66,
+        "allocation_calls": 663,
+        "proven_allocations": 663,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 4.188237499984098,
+        "model_build_seconds": 0.512519500018243,
+        "solver_seconds": 1.4320953000000003,
+        "simulation_seconds": 7.249571500000457
+      },
+      "updates": 663,
+      "mean_absolute_td": 0.34446664334189814,
+      "max_absolute_td": 9.716109204617428,
+      "selection_modes": {
+        "forced": {
+          "preserve": 233
+        },
+        "explore": {
+          "accept_one": 53,
+          "preserve": 69,
+          "accept": 28
+        },
+        "greedy": {
+          "preserve": 280
+        }
+      },
+      "terminal_td": -9.716109204617428,
+      "max_nonterminal_td": 3.206982342121586,
+      "peak_td": {
+        "time": 43179.723739016816,
+        "action": "preserve",
+        "q": 10.299442537950762,
+        "target": 0.5833333333333339,
+        "reward": 0.5833333333333334,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 430,
+            "min": 7.591560571129545,
+            "median": 9.461051790281108,
+            "max": 11.40652009646189
+          },
+          "accept_one": {
+            "n": 430,
+            "min": 7.167207577567214,
+            "median": 8.653870068148755,
+            "max": 10.373191590154192
+          },
+          "accept": {
+            "n": 235,
+            "min": 6.300990687723742,
+            "median": 7.6974325041525935,
+            "max": 8.949922913830285
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 430,
+            "min": 0.35703522039388513,
+            "median": 0.9119442274346685,
+            "max": 1.60154249420634
+          },
+          "accept": {
+            "n": 235,
+            "min": 0.7529273321617307,
+            "median": 2.0160328239525764,
+            "max": 2.5908935350268845
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 430,
+            "zero": 297,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 430,
+            "zero": 70,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 430,
+            "zero": 17,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 430,
+            "zero": 1,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 430,
+            "zero": 44,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 665,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 665,
+            "zero": 26,
+            "at_one": 0
+          }
+        }
+      },
+      "weight_norm": 9.661662860745583
+    },
+    {
+      "scenario": "Scenario7",
+      "policy": "learned",
+      "reward": 890.25,
+      "on_time": 260,
+      "late": 107,
+      "unhandled": 5,
+      "priority": {
+        "Critical": {
+          "released": 54,
+          "on_time": 18,
+          "late": 36,
+          "unhandled": 0,
+          "mean_response_seconds": 1443.35321796433
+        },
+        "High": {
+          "released": 96,
+          "on_time": 63,
+          "late": 31,
+          "unhandled": 2,
+          "mean_response_seconds": 1502.7896005674456
+        },
+        "Low": {
+          "released": 65,
+          "on_time": 57,
+          "late": 7,
+          "unhandled": 1,
+          "mean_response_seconds": 1823.0583729011173
+        },
+        "Medium": {
+          "released": 157,
+          "on_time": 122,
+          "late": 33,
+          "unhandled": 2,
+          "mean_response_seconds": 1888.4829041926487
+        }
+      },
+      "workload": {
+        "occupied_seconds": 614070.4058433004,
+        "late_incident_seconds": 201540.4399110951,
+        "overdue_departure_seconds": 145408.04400463836,
+        "overtime_seconds": 42810.06585965139,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 571260.339983649,
+        "utilization_percent": 66.11809490551492
+      },
+      "actions": {
+        "preserve": 488,
+        "accept_one": 58,
+        "accept": 21
+      },
+      "availability": {
+        "1": 197,
+        "2": 169,
+        "3": 201
+      },
+      "runtime": {
+        "candidate_batches": 1215,
+        "skipped_no_dispatchable": 47,
+        "allocation_calls": 567,
+        "proven_allocations": 567,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 3.36730430001262,
+        "model_build_seconds": 0.43292689999543654,
+        "solver_seconds": 1.069581600000001,
+        "simulation_seconds": 5.830769700000019
+      },
+      "updates": 567,
+      "mean_absolute_td": 0.32851470226222096,
+      "max_absolute_td": 8.020973505512634,
+      "selection_modes": {
+        "forced": {
+          "preserve": 197
+        },
+        "explore": {
+          "preserve": 63,
+          "accept_one": 56,
+          "accept": 21
+        },
+        "greedy": {
+          "preserve": 228,
+          "accept_one": 2
+        }
+      },
+      "terminal_td": -8.020973505512634,
+      "max_nonterminal_td": 2.6061330651130845,
+      "peak_td": {
+        "time": 43185.85213718512,
+        "action": "accept_one",
+        "q": 10.458473505512634,
+        "target": 2.4375,
+        "reward": 2.4375,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 370,
+            "min": 7.156581334053907,
+            "median": 9.41716995508143,
+            "max": 11.091101029381752
+          },
+          "accept_one": {
+            "n": 370,
+            "min": 6.931184280377856,
+            "median": 8.693016012863938,
+            "max": 10.458473505512634
+          },
+          "accept": {
+            "n": 201,
+            "min": 6.588831088819051,
+            "median": 7.701218943406683,
+            "max": 9.073691328026142
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 370,
+            "min": -0.14839377715004254,
+            "median": 0.7377731684994151,
+            "max": 1.3036761596686972
+          },
+          "accept": {
+            "n": 201,
+            "min": 0.5463717254589966,
+            "median": 1.7684323512597873,
+            "max": 2.5107597453833126
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 370,
+            "zero": 233,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 370,
+            "zero": 177,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 370,
+            "zero": 70,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 370,
+            "zero": 21,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 370,
+            "zero": 109,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 571,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 571,
+            "zero": 44,
+            "at_one": 1
+          }
+        }
+      },
+      "weight_norm": 10.038760386934108
+    },
+    {
+      "scenario": "Scenario9",
+      "policy": "learned",
+      "reward": 1027.0,
+      "on_time": 299,
+      "late": 110,
+      "unhandled": 5,
+      "priority": {
+        "Critical": {
+          "released": 49,
+          "on_time": 23,
+          "late": 25,
+          "unhandled": 1,
+          "mean_response_seconds": 1540.5915149599457
+        },
+        "High": {
+          "released": 119,
+          "on_time": 78,
+          "late": 40,
+          "unhandled": 1,
+          "mean_response_seconds": 2153.2763628453504
+        },
+        "Low": {
+          "released": 82,
+          "on_time": 66,
+          "late": 14,
+          "unhandled": 2,
+          "mean_response_seconds": 2857.6953199176564
+        },
+        "Medium": {
+          "released": 164,
+          "on_time": 132,
+          "late": 31,
+          "unhandled": 1,
+          "mean_response_seconds": 1895.9603299399637
+        }
+      },
+      "workload": {
+        "occupied_seconds": 623305.3320353308,
+        "late_incident_seconds": 185026.2642167012,
+        "overdue_departure_seconds": 170098.14448931318,
+        "overtime_seconds": 29955.10080246123,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 593350.2312328696,
+        "utilization_percent": 68.67479528158212
+      },
+      "actions": {
+        "preserve": 559,
+        "accept_one": 64,
+        "accept": 23
+      },
+      "availability": {
+        "1": 223,
+        "2": 155,
+        "3": 268
+      },
+      "runtime": {
+        "candidate_batches": 1341,
+        "skipped_no_dispatchable": 49,
+        "allocation_calls": 646,
+        "proven_allocations": 646,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 3.2877178999915486,
+        "model_build_seconds": 0.5439292999944882,
+        "solver_seconds": 1.3091751000000011,
+        "simulation_seconds": 6.212982300001386
+      },
+      "updates": 646,
+      "mean_absolute_td": 0.3405246538142157,
+      "max_absolute_td": 10.06773058955426,
+      "selection_modes": {
+        "forced": {
+          "preserve": 223
+        },
+        "greedy": {
+          "preserve": 260
+        },
+        "explore": {
+          "accept_one": 64,
+          "preserve": 76,
+          "accept": 23
+        }
+      },
+      "terminal_td": -10.06773058955426,
+      "max_nonterminal_td": 3.112966854409052,
+      "peak_td": {
+        "time": 43137.32644862056,
+        "action": "preserve",
+        "q": 11.38023058955426,
+        "target": 1.3125,
+        "reward": 1.3125,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 423,
+            "min": 7.727057381982454,
+            "median": 10.17935025585024,
+            "max": 11.850371579107216
+          },
+          "accept_one": {
+            "n": 423,
+            "min": 7.273774322418581,
+            "median": 9.36947600683777,
+            "max": 10.983966762049581
+          },
+          "accept": {
+            "n": 268,
+            "min": 6.704937006589891,
+            "median": 8.256879536039676,
+            "max": 9.73534724537488
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 423,
+            "min": -0.017249805856627276,
+            "median": 0.8299292758463217,
+            "max": 1.339461713390266
+          },
+          "accept": {
+            "n": 268,
+            "min": 0.9329944767413494,
+            "median": 2.0219488325150516,
+            "max": 2.703244328815341
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 423,
+            "zero": 319,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 423,
+            "zero": 150,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 423,
+            "zero": 47,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 423,
+            "zero": 3,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 423,
+            "zero": 42,
+            "at_one": 3
+          },
+          "extra_responder_seconds": {
+            "n": 691,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 691,
+            "zero": 22,
+            "at_one": 3
+          }
+        }
+      },
+      "weight_norm": 10.49263058636673
+    },
+    {
+      "scenario": "Scenario12",
+      "policy": "learned",
+      "reward": 995.75,
+      "on_time": 277,
+      "late": 119,
+      "unhandled": 1,
+      "priority": {
+        "Critical": {
+          "released": 64,
+          "on_time": 16,
+          "late": 48,
+          "unhandled": 0,
+          "mean_response_seconds": 1749.8745334793039
+        },
+        "High": {
+          "released": 129,
+          "on_time": 91,
+          "late": 38,
+          "unhandled": 0,
+          "mean_response_seconds": 1479.4522953634296
+        },
+        "Low": {
+          "released": 56,
+          "on_time": 49,
+          "late": 7,
+          "unhandled": 0,
+          "mean_response_seconds": 1815.76595931771
+        },
+        "Medium": {
+          "released": 148,
+          "on_time": 121,
+          "late": 26,
+          "unhandled": 1,
+          "mean_response_seconds": 1565.4035169878848
+        }
+      },
+      "workload": {
+        "occupied_seconds": 617839.2343679337,
+        "late_incident_seconds": 201475.17552317225,
+        "overdue_departure_seconds": 174735.05863466713,
+        "overtime_seconds": 40952.60685930503,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 576886.6275086288,
+        "utilization_percent": 66.76928559127647
+      },
+      "actions": {
+        "preserve": 597,
+        "accept": 23,
+        "accept_one": 68
+      },
+      "availability": {
+        "1": 192,
+        "3": 263,
+        "2": 233
+      },
+      "runtime": {
+        "candidate_batches": 1330,
+        "skipped_no_dispatchable": 21,
+        "allocation_calls": 688,
+        "proven_allocations": 688,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 3.0697598999831825,
+        "model_build_seconds": 0.5321989999902144,
+        "solver_seconds": 1.2936157999999987,
+        "simulation_seconds": 6.015699999999924
+      },
+      "updates": 688,
+      "mean_absolute_td": 0.2947910216161248,
+      "max_absolute_td": 8.264778714181874,
+      "selection_modes": {
+        "forced": {
+          "preserve": 192
+        },
+        "explore": {
+          "accept": 23,
+          "preserve": 83,
+          "accept_one": 67
+        },
+        "greedy": {
+          "preserve": 322,
+          "accept_one": 1
+        }
+      },
+      "terminal_td": -8.264778714181874,
+      "max_nonterminal_td": 3.203857414110715,
+      "peak_td": {
+        "time": 43129.458747013894,
+        "action": "accept",
+        "q": 9.348112047515208,
+        "target": 1.083333333333334,
+        "reward": 1.0833333333333333,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 496,
+            "min": 8.045804809426084,
+            "median": 9.91022408978299,
+            "max": 11.579739915867611
+          },
+          "accept_one": {
+            "n": 496,
+            "min": 7.498978855909722,
+            "median": 9.29635540628018,
+            "max": 11.029421533554435
+          },
+          "accept": {
+            "n": 263,
+            "min": 6.456571840617768,
+            "median": 8.249031117464781,
+            "max": 9.564054122658229
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 496,
+            "min": -0.28415398315862817,
+            "median": 0.6040427779275159,
+            "max": 1.0716097528840258
+          },
+          "accept": {
+            "n": 263,
+            "min": 0.985819736099927,
+            "median": 1.7483917946964889,
+            "max": 2.6941064881649925
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 496,
+            "zero": 333,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 496,
+            "zero": 114,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 496,
+            "zero": 118,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 496,
+            "zero": 1,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 496,
+            "zero": 83,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 759,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 759,
+            "zero": 43,
+            "at_one": 1
+          }
+        }
+      },
+      "weight_norm": 10.894110147004206
+    },
+    {
+      "scenario": "Scenario5",
+      "policy": "learned",
+      "reward": 927.25,
+      "on_time": 288,
+      "late": 87,
+      "unhandled": 18,
+      "priority": {
+        "Critical": {
+          "released": 48,
+          "on_time": 18,
+          "late": 29,
+          "unhandled": 1,
+          "mean_response_seconds": 1650.0582513229301
+        },
+        "High": {
+          "released": 97,
+          "on_time": 70,
+          "late": 26,
+          "unhandled": 1,
+          "mean_response_seconds": 1161.790845216287
+        },
+        "Low": {
+          "released": 75,
+          "on_time": 68,
+          "late": 3,
+          "unhandled": 4,
+          "mean_response_seconds": 922.4480911169587
+        },
+        "Medium": {
+          "released": 173,
+          "on_time": 132,
+          "late": 29,
+          "unhandled": 12,
+          "mean_response_seconds": 1455.6780204059912
+        }
+      },
+      "workload": {
+        "occupied_seconds": 604694.8806293313,
+        "late_incident_seconds": 179761.52920674172,
+        "overdue_departure_seconds": 123141.56022646913,
+        "overtime_seconds": 33644.589218797046,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 571050.2914105343,
+        "utilization_percent": 66.0937837280711
+      },
+      "actions": {
+        "preserve": 450,
+        "accept_one": 54,
+        "accept": 17
+      },
+      "availability": {
+        "1": 224,
+        "2": 135,
+        "3": 162
+      },
+      "runtime": {
+        "candidate_batches": 1230,
+        "skipped_no_dispatchable": 25,
+        "allocation_calls": 521,
+        "proven_allocations": 521,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 3.1672023999617522,
+        "model_build_seconds": 0.3996757000204525,
+        "solver_seconds": 0.9490692999999998,
+        "simulation_seconds": 5.326328000001013
+      },
+      "updates": 521,
+      "mean_absolute_td": 0.3457753669009748,
+      "max_absolute_td": 10.945138926825686,
+      "selection_modes": {
+        "forced": {
+          "preserve": 224
+        },
+        "greedy": {
+          "preserve": 178,
+          "accept_one": 2
+        },
+        "explore": {
+          "accept_one": 52,
+          "accept": 17,
+          "preserve": 48
+        }
+      },
+      "terminal_td": -10.945138926825686,
+      "max_nonterminal_td": 3.075656523040088,
+      "peak_td": {
+        "time": 43185.06872253136,
+        "action": "accept_one",
+        "q": 12.15347226015902,
+        "target": 1.208333333333334,
+        "reward": 1.2083333333333333,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 297,
+            "min": 8.390232399137934,
+            "median": 10.351870611765328,
+            "max": 12.603525557714086
+          },
+          "accept_one": {
+            "n": 297,
+            "min": 7.887563718251556,
+            "median": 9.803321102305336,
+            "max": 12.15347226015902
+          },
+          "accept": {
+            "n": 162,
+            "min": 7.014347272350066,
+            "median": 9.14684668706023,
+            "max": 10.367945805679389
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 297,
+            "min": -0.7128191743626999,
+            "median": 0.5087519861871179,
+            "max": 1.070536673130185
+          },
+          "accept": {
+            "n": 162,
+            "min": 0.8377343977898519,
+            "median": 1.8536860840124976,
+            "max": 2.621162985437987
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 297,
+            "zero": 217,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 297,
+            "zero": 125,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 297,
+            "zero": 108,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 297,
+            "zero": 2,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 297,
+            "zero": 73,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 459,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 459,
+            "zero": 27,
+            "at_one": 3
+          }
+        }
+      },
+      "weight_norm": 11.227668170025208
+    },
+    {
+      "scenario": "Scenario3",
+      "policy": "learned",
+      "reward": 1129.25,
+      "on_time": 296,
+      "late": 136,
+      "unhandled": 9,
+      "priority": {
+        "Critical": {
+          "released": 73,
+          "on_time": 27,
+          "late": 46,
+          "unhandled": 0,
+          "mean_response_seconds": 1462.2387228156356
+        },
+        "High": {
+          "released": 127,
+          "on_time": 87,
+          "late": 39,
+          "unhandled": 1,
+          "mean_response_seconds": 1650.2554195495632
+        },
+        "Low": {
+          "released": 79,
+          "on_time": 60,
+          "late": 13,
+          "unhandled": 6,
+          "mean_response_seconds": 3180.1349459395124
+        },
+        "Medium": {
+          "released": 162,
+          "on_time": 122,
+          "late": 38,
+          "unhandled": 2,
+          "mean_response_seconds": 2248.36071020272
+        }
+      },
+      "workload": {
+        "occupied_seconds": 666408.2433958396,
+        "late_incident_seconds": 234433.1167845742,
+        "overdue_departure_seconds": 202570.48837160954,
+        "overtime_seconds": 38048.40435969257,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 628359.839036147,
+        "utilization_percent": 72.72683322177627
+      },
+      "actions": {
+        "preserve": 534,
+        "accept_one": 67,
+        "accept": 38
+      },
+      "availability": {
+        "1": 201,
+        "2": 208,
+        "3": 230
+      },
+      "runtime": {
+        "candidate_batches": 1421,
+        "skipped_no_dispatchable": 66,
+        "allocation_calls": 639,
+        "proven_allocations": 639,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 3.6421127000248816,
+        "model_build_seconds": 0.5159089000208041,
+        "solver_seconds": 1.3651051000000014,
+        "simulation_seconds": 6.636046699999497
+      },
+      "updates": 639,
+      "mean_absolute_td": 0.4066396149072747,
+      "max_absolute_td": 10.457895665386712,
+      "selection_modes": {
+        "forced": {
+          "preserve": 201
+        },
+        "explore": {
+          "accept_one": 65,
+          "accept": 38,
+          "preserve": 60
+        },
+        "greedy": {
+          "preserve": 273,
+          "accept_one": 2
+        }
+      },
+      "terminal_td": -10.457895665386712,
+      "max_nonterminal_td": 2.975855126668314,
+      "peak_td": {
+        "time": 43194.8129712912,
+        "action": "preserve",
+        "q": 11.916228998720046,
+        "target": 1.458333333333334,
+        "reward": 1.4583333333333333,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 438,
+            "min": 8.555435053104446,
+            "median": 11.206548883687176,
+            "max": 12.6230546304318
+          },
+          "accept_one": {
+            "n": 438,
+            "min": 8.150228113618738,
+            "median": 10.488398127374811,
+            "max": 11.916839172779822
+          },
+          "accept": {
+            "n": 230,
+            "min": 7.646785558975329,
+            "median": 8.986037718977508,
+            "max": 10.399118696293513
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 438,
+            "min": -0.1652810446386166,
+            "median": 0.7233706817387171,
+            "max": 1.1989228295173113
+          },
+          "accept": {
+            "n": 230,
+            "min": 0.35023330454576396,
+            "median": 1.9413344769636476,
+            "max": 2.548824162281381
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 438,
+            "zero": 290,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 438,
+            "zero": 136,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 438,
+            "zero": 25,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 438,
+            "zero": 0,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 438,
+            "zero": 74,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 668,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 668,
+            "zero": 19,
+            "at_one": 0
+          }
+        }
+      },
+      "weight_norm": 11.757841201268123
+    },
+    {
+      "scenario": "Scenario1",
+      "policy": "learned",
+      "reward": 1074.0,
+      "on_time": 288,
+      "late": 103,
+      "unhandled": 11,
+      "priority": {
+        "Critical": {
+          "released": 65,
+          "on_time": 26,
+          "late": 38,
+          "unhandled": 1,
+          "mean_response_seconds": 1746.5968403673767
+        },
+        "High": {
+          "released": 110,
+          "on_time": 90,
+          "late": 19,
+          "unhandled": 1,
+          "mean_response_seconds": 1111.2798923682944
+        },
+        "Low": {
+          "released": 71,
+          "on_time": 57,
+          "late": 12,
+          "unhandled": 2,
+          "mean_response_seconds": 1995.218464213274
+        },
+        "Medium": {
+          "released": 156,
+          "on_time": 115,
+          "late": 34,
+          "unhandled": 7,
+          "mean_response_seconds": 1907.0375381454594
+        }
+      },
+      "workload": {
+        "occupied_seconds": 625073.6752338854,
+        "late_incident_seconds": 187815.0479674885,
+        "overdue_departure_seconds": 160238.9897006925,
+        "overtime_seconds": 32117.880783681234,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 592955.7944502041,
+        "utilization_percent": 68.62914287618104
+      },
+      "actions": {
+        "preserve": 503,
+        "accept_one": 62,
+        "accept": 21
+      },
+      "availability": {
+        "1": 213,
+        "2": 181,
+        "3": 192
+      },
+      "runtime": {
+        "candidate_batches": 1288,
+        "skipped_no_dispatchable": 49,
+        "allocation_calls": 586,
+        "proven_allocations": 586,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 2.734038300006432,
+        "model_build_seconds": 0.4302168999965943,
+        "solver_seconds": 1.0488007999999998,
+        "simulation_seconds": 5.0596414000010554
+      },
+      "updates": 586,
+      "mean_absolute_td": 0.3423052125833158,
+      "max_absolute_td": 10.991891464878707,
+      "selection_modes": {
+        "forced": {
+          "preserve": 213
+        },
+        "greedy": {
+          "preserve": 239,
+          "accept_one": 3
+        },
+        "explore": {
+          "preserve": 51,
+          "accept_one": 59,
+          "accept": 21
+        }
+      },
+      "terminal_td": -10.991891464878707,
+      "max_nonterminal_td": 3.836614715469871,
+      "peak_td": {
+        "time": 43132.98100703783,
+        "action": "preserve",
+        "q": 13.471058131545373,
+        "target": 2.479166666666666,
+        "reward": 2.4791666666666665,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 373,
+            "min": 8.761710766555169,
+            "median": 10.965159063542934,
+            "max": 12.682147654665936
+          },
+          "accept_one": {
+            "n": 373,
+            "min": 8.230154831863368,
+            "median": 10.400276644903656,
+            "max": 12.368081578253
+          },
+          "accept": {
+            "n": 192,
+            "min": 8.168259519568183,
+            "median": 9.089835605737463,
+            "max": 11.089818295965719
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 373,
+            "min": -0.12751537434297866,
+            "median": 0.562174608604959,
+            "max": 1.062683196175458
+          },
+          "accept": {
+            "n": 192,
+            "min": 0.8971154012904137,
+            "median": 1.8234858642109781,
+            "max": 2.67906912746073
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 373,
+            "zero": 238,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 373,
+            "zero": 147,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 373,
+            "zero": 99,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 373,
+            "zero": 21,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 373,
+            "zero": 52,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 565,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 565,
+            "zero": 23,
+            "at_one": 0
+          }
+        }
+      },
+      "weight_norm": 12.141840199485415
+    },
+    {
+      "scenario": "Scenario16",
+      "policy": "learned",
+      "reward": 1044.75,
+      "on_time": 283,
+      "late": 94,
+      "unhandled": 3,
+      "priority": {
+        "Critical": {
+          "released": 62,
+          "on_time": 24,
+          "late": 38,
+          "unhandled": 0,
+          "mean_response_seconds": 1763.872106865273
+        },
+        "High": {
+          "released": 123,
+          "on_time": 86,
+          "late": 37,
+          "unhandled": 0,
+          "mean_response_seconds": 1578.072001863532
+        },
+        "Low": {
+          "released": 63,
+          "on_time": 54,
+          "late": 7,
+          "unhandled": 2,
+          "mean_response_seconds": 1463.9107265187229
+        },
+        "Medium": {
+          "released": 132,
+          "on_time": 119,
+          "late": 12,
+          "unhandled": 1,
+          "mean_response_seconds": 1000.1046398314581
+        }
+      },
+      "workload": {
+        "occupied_seconds": 595547.9524941884,
+        "late_incident_seconds": 172631.35935045342,
+        "overdue_departure_seconds": 139058.4849920469,
+        "overtime_seconds": 34869.5165775462,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 560678.4359166423,
+        "utilization_percent": 64.89333749035212
+      },
+      "actions": {
+        "preserve": 455,
+        "accept_one": 48,
+        "accept": 20
+      },
+      "availability": {
+        "1": 236,
+        "3": 161,
+        "2": 126
+      },
+      "runtime": {
+        "candidate_batches": 1246,
+        "skipped_no_dispatchable": 17,
+        "allocation_calls": 523,
+        "proven_allocations": 523,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 2.8542336000446085,
+        "model_build_seconds": 0.3867273999785539,
+        "solver_seconds": 1.0793343,
+        "simulation_seconds": 5.102869300000748
+      },
+      "updates": 523,
+      "mean_absolute_td": 0.35123659805764107,
+      "max_absolute_td": 10.5083346929502,
+      "selection_modes": {
+        "forced": {
+          "preserve": 236
+        },
+        "explore": {
+          "preserve": 47,
+          "accept_one": 45,
+          "accept": 20
+        },
+        "greedy": {
+          "preserve": 172,
+          "accept_one": 3
+        }
+      },
+      "terminal_td": -10.5083346929502,
+      "max_nonterminal_td": 2.851350435099876,
+      "peak_td": {
+        "time": 43006.0,
+        "action": "accept_one",
+        "q": 11.904168026283534,
+        "target": 1.395833333333334,
+        "reward": 1.3958333333333333,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 287,
+            "min": 8.937753920833957,
+            "median": 11.245305255167535,
+            "max": 13.639441824045601
+          },
+          "accept_one": {
+            "n": 287,
+            "min": 8.450496561911395,
+            "median": 10.53583438570017,
+            "max": 12.623202421063322
+          },
+          "accept": {
+            "n": 161,
+            "min": 7.3994317567976555,
+            "median": 9.768400533852903,
+            "max": 11.097681110162716
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 287,
+            "min": -0.03908057679806376,
+            "median": 0.6001962919059789,
+            "max": 1.1723107596199718
+          },
+          "accept": {
+            "n": 161,
+            "min": 0.8600776938088686,
+            "median": 1.8330183562152644,
+            "max": 2.470666328494527
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 287,
+            "zero": 182,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 287,
+            "zero": 112,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 287,
+            "zero": 49,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 287,
+            "zero": 99,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 287,
+            "zero": 55,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 448,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 448,
+            "zero": 18,
+            "at_one": 0
+          }
+        }
+      },
+      "weight_norm": 12.503101173795852
+    },
+    {
+      "scenario": "Scenario11",
+      "policy": "learned",
+      "reward": 1077.25,
+      "on_time": 314,
+      "late": 106,
+      "unhandled": 6,
+      "priority": {
+        "Critical": {
+          "released": 57,
+          "on_time": 22,
+          "late": 35,
+          "unhandled": 0,
+          "mean_response_seconds": 1807.3399482292634
+        },
+        "High": {
+          "released": 109,
+          "on_time": 87,
+          "late": 22,
+          "unhandled": 0,
+          "mean_response_seconds": 1275.2402822142728
+        },
+        "Low": {
+          "released": 72,
+          "on_time": 58,
+          "late": 13,
+          "unhandled": 1,
+          "mean_response_seconds": 2005.8420652386087
+        },
+        "Medium": {
+          "released": 188,
+          "on_time": 147,
+          "late": 36,
+          "unhandled": 5,
+          "mean_response_seconds": 1551.594579271964
+        }
+      },
+      "workload": {
+        "occupied_seconds": 639134.1462280549,
+        "late_incident_seconds": 190352.82968407567,
+        "overdue_departure_seconds": 160685.59959042777,
+        "overtime_seconds": 35508.43371415211,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 603625.7125139028,
+        "utilization_percent": 69.86408709651653
+      },
+      "actions": {
+        "preserve": 555,
+        "accept_one": 58,
+        "accept": 23
+      },
+      "availability": {
+        "1": 247,
+        "2": 215,
+        "3": 174
+      },
+      "runtime": {
+        "candidate_batches": 1359,
+        "skipped_no_dispatchable": 47,
+        "allocation_calls": 636,
+        "proven_allocations": 636,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 3.1561248000925843,
+        "model_build_seconds": 0.461112500017407,
+        "solver_seconds": 1.0055635999999992,
+        "simulation_seconds": 5.569406299999173
+      },
+      "updates": 636,
+      "mean_absolute_td": 0.36045968156110525,
+      "max_absolute_td": 11.412951745788043,
+      "selection_modes": {
+        "forced": {
+          "preserve": 247
+        },
+        "greedy": {
+          "preserve": 249
+        },
+        "explore": {
+          "accept_one": 58,
+          "preserve": 59,
+          "accept": 23
+        }
+      },
+      "terminal_td": -11.412951745788043,
+      "max_nonterminal_td": 2.9883212824794647,
+      "peak_td": {
+        "time": 43197.24476843597,
+        "action": "preserve",
+        "q": 12.267118412454709,
+        "target": 0.8541666666666661,
+        "reward": 0.8541666666666666,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 389,
+            "min": 9.203843908653047,
+            "median": 12.134535649983595,
+            "max": 14.340750902350395
+          },
+          "accept_one": {
+            "n": 389,
+            "min": 9.050822123791166,
+            "median": 11.24969585131247,
+            "max": 13.374626184329808
+          },
+          "accept": {
+            "n": 174,
+            "min": 8.573934753230379,
+            "median": 10.57396952844292,
+            "max": 11.777841226880032
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 389,
+            "min": -0.06677313969263032,
+            "median": 0.7920571001541319,
+            "max": 1.3580063188579263
+          },
+          "accept": {
+            "n": 174,
+            "min": 0.922112911402472,
+            "median": 2.172665275846538,
+            "max": 2.89460345213746
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 389,
+            "zero": 268,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 389,
+            "zero": 132,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 389,
+            "zero": 117,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 389,
+            "zero": 10,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 389,
+            "zero": 39,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 563,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 563,
+            "zero": 16,
+            "at_one": 0
+          }
+        }
+      },
+      "weight_norm": 12.952867335611357
+    },
+    {
+      "scenario": "Scenario2",
+      "policy": "learned",
+      "reward": 1023.25,
+      "on_time": 306,
+      "late": 110,
+      "unhandled": 14,
+      "priority": {
+        "Critical": {
+          "released": 60,
+          "on_time": 17,
+          "late": 43,
+          "unhandled": 0,
+          "mean_response_seconds": 2389.244614445198
+        },
+        "High": {
+          "released": 114,
+          "on_time": 90,
+          "late": 23,
+          "unhandled": 1,
+          "mean_response_seconds": 1582.606255227546
+        },
+        "Low": {
+          "released": 85,
+          "on_time": 67,
+          "late": 11,
+          "unhandled": 7,
+          "mean_response_seconds": 2142.5573506972596
+        },
+        "Medium": {
+          "released": 171,
+          "on_time": 132,
+          "late": 33,
+          "unhandled": 6,
+          "mean_response_seconds": 1722.0334155284552
+        }
+      },
+      "workload": {
+        "occupied_seconds": 639372.3962657603,
+        "late_incident_seconds": 186336.61453194843,
+        "overdue_departure_seconds": 168726.1210411381,
+        "overtime_seconds": 37558.76326724244,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 601813.632998518,
+        "utilization_percent": 69.65435567112476
+      },
+      "actions": {
+        "preserve": 570,
+        "accept_one": 60,
+        "accept": 26
+      },
+      "availability": {
+        "1": 238,
+        "2": 198,
+        "3": 220
+      },
+      "runtime": {
+        "candidate_batches": 1362,
+        "skipped_no_dispatchable": 64,
+        "allocation_calls": 656,
+        "proven_allocations": 656,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 4.005157499992492,
+        "model_build_seconds": 0.5286159999996016,
+        "solver_seconds": 1.312739599999999,
+        "simulation_seconds": 6.966500000000451
+      },
+      "updates": 656,
+      "mean_absolute_td": 0.34219186648123223,
+      "max_absolute_td": 11.99452212698398,
+      "selection_modes": {
+        "forced": {
+          "preserve": 238
+        },
+        "greedy": {
+          "preserve": 271,
+          "accept_one": 3
+        },
+        "explore": {
+          "accept_one": 57,
+          "accept": 26,
+          "preserve": 61
+        }
+      },
+      "terminal_td": -11.99452212698398,
+      "max_nonterminal_td": 3.625671746822894,
+      "peak_td": {
+        "time": 43192.0,
+        "action": "preserve",
+        "q": 13.536188793650647,
+        "target": 1.541666666666666,
+        "reward": 1.5416666666666667,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 418,
+            "min": 10.36287570075272,
+            "median": 12.226627582101735,
+            "max": 14.758749408248427
+          },
+          "accept_one": {
+            "n": 418,
+            "min": 9.662946213685032,
+            "median": 11.509645229632154,
+            "max": 13.802378061605099
+          },
+          "accept": {
+            "n": 220,
+            "min": 9.400597714408933,
+            "median": 10.57885125661365,
+            "max": 12.527972065036503
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 418,
+            "min": -0.16144358579821372,
+            "median": 0.6873546546458256,
+            "max": 1.351025948310422
+          },
+          "accept": {
+            "n": 220,
+            "min": 0.07037726370665354,
+            "median": 1.9083401505387414,
+            "max": 2.856384285010158
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 418,
+            "zero": 287,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 418,
+            "zero": 99,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 418,
+            "zero": 27,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 418,
+            "zero": 12,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 418,
+            "zero": 32,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 638,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 638,
+            "zero": 7,
+            "at_one": 0
+          }
+        }
+      },
+      "weight_norm": 13.383970786409385
+    },
+    {
+      "scenario": "Scenario8",
+      "policy": "learned",
+      "reward": 1002.25,
+      "on_time": 295,
+      "late": 104,
+      "unhandled": 7,
+      "priority": {
+        "Critical": {
+          "released": 57,
+          "on_time": 18,
+          "late": 39,
+          "unhandled": 0,
+          "mean_response_seconds": 1658.0136980851378
+        },
+        "High": {
+          "released": 122,
+          "on_time": 88,
+          "late": 33,
+          "unhandled": 1,
+          "mean_response_seconds": 1443.5696470686876
+        },
+        "Low": {
+          "released": 80,
+          "on_time": 69,
+          "late": 7,
+          "unhandled": 4,
+          "mean_response_seconds": 1871.4577269223844
+        },
+        "Medium": {
+          "released": 147,
+          "on_time": 120,
+          "late": 25,
+          "unhandled": 2,
+          "mean_response_seconds": 1877.7333634924867
+        }
+      },
+      "workload": {
+        "occupied_seconds": 661546.0301458002,
+        "late_incident_seconds": 207284.77610625647,
+        "overdue_departure_seconds": 159131.73233917812,
+        "overtime_seconds": 38704.36873635775,
+        "scheduled_seconds": 864000.0,
+        "initial_busy_on_duty_seconds": 0.0,
+        "occupied_on_duty_seconds": 622841.6614094424,
+        "utilization_percent": 72.0881552557225
+      },
+      "actions": {
+        "preserve": 519,
+        "accept_one": 68,
+        "accept": 17
+      },
+      "availability": {
+        "1": 215,
+        "2": 247,
+        "3": 142
+      },
+      "runtime": {
+        "candidate_batches": 1290,
+        "skipped_no_dispatchable": 41,
+        "allocation_calls": 604,
+        "proven_allocations": 604,
+        "interrupted_with_incumbent": 0,
+        "interrupted_without_incumbent": 0,
+        "candidate_seconds": 3.4403124999935244,
+        "model_build_seconds": 0.4725910000233853,
+        "solver_seconds": 1.1879332000000005,
+        "simulation_seconds": 6.108434899999338
+      },
+      "updates": 604,
+      "mean_absolute_td": 0.33186468140758346,
+      "max_absolute_td": 11.709105490807566,
+      "selection_modes": {
+        "forced": {
+          "preserve": 215
+        },
+        "explore": {
+          "accept_one": 66,
+          "preserve": 56,
+          "accept": 17
+        },
+        "greedy": {
+          "preserve": 248,
+          "accept_one": 2
+        }
+      },
+      "terminal_td": -11.709105490807566,
+      "max_nonterminal_td": 3.0586075576164315,
+      "peak_td": {
+        "time": 43147.87901654832,
+        "action": "preserve",
+        "q": 12.959105490807566,
+        "target": 1.25,
+        "reward": 1.25,
+        "terminal": true
+      },
+      "probe": {
+        "q": {
+          "preserve": {
+            "n": 389,
+            "min": 9.906607571778242,
+            "median": 12.523174820902332,
+            "max": 14.952399398864637
+          },
+          "accept_one": {
+            "n": 389,
+            "min": 9.653085093895442,
+            "median": 11.965668584011109,
+            "max": 14.30018226405359
+          },
+          "accept": {
+            "n": 142,
+            "min": 9.15882921770896,
+            "median": 10.853546563764226,
+            "max": 12.695492579742
+          }
+        },
+        "preserve_margin": {
+          "accept_one": {
+            "n": 389,
+            "min": -0.5962341579559958,
+            "median": 0.5347790109333772,
+            "max": 1.1372672817938572
+          },
+          "accept": {
+            "n": 142,
+            "min": 0.4684341663349265,
+            "median": 1.694863806779133,
+            "max": 2.8164078642184673
+          }
+        },
+        "saturation": {
+          "open_Critical": {
+            "n": 389,
+            "zero": 284,
+            "at_one": 0
+          },
+          "overdue_Critical": {
+            "n": 389,
+            "zero": 120,
+            "at_one": 0
+          },
+          "overdue_High": {
+            "n": 389,
+            "zero": 49,
+            "at_one": 0
+          },
+          "overdue_Medium": {
+            "n": 389,
+            "zero": 28,
+            "at_one": 0
+          },
+          "anchor_urgent_skill_delay": {
+            "n": 389,
+            "zero": 54,
+            "at_one": 0
+          },
+          "extra_responder_seconds": {
+            "n": 531,
+            "zero": 0,
+            "at_one": 0
+          },
+          "after_urgent_skill_delay": {
+            "n": 531,
+            "zero": 17,
+            "at_one": 0
+          }
+        }
+      },
+      "weight_norm": 13.732952601592284
+    }
+  ],
+  "wall_seconds": 93.21126480000021
+}

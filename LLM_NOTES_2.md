@@ -601,3 +601,506 @@ The supplied generator and fixed city files were moved under `Part 2/Generator/`
 - Input hashes confirmed that the supplied generator and city files, and the generated scenario files used in the test, stayed unchanged.
 
 This finishes the baseline CLI increment. No RL was implemented.
+
+## Plan reinforcement learning for preserving responder capacity
+
+```text
+Now that the Assignment 2 baseline is complete, let's move on to Reinforcement Learning.
+
+Based on our strict versus allow-late experiments, I think learning when to dispatch responders and when to preserve capacity for future incidents could be a meaningful improvement.
+
+I want to retain CSP for feasible team allocation and introduce RL to improve the long-term dispatch decisions.
+
+Investigate how we can implement this using the MDP and RL concepts from the course slides. Consider both tabular and approximate Q-learning and justify which is more appropriate for our system.
+
+Explain the state, actions, reward function, learning updates and integration with our event-driven simulator.
+
+Give me a complete design and incremental coding plan, including training, evaluation and testing. Be critical of the approach and suggest improvements where necessary.
+
+Keep the implementation understandable and consistent.
+Do not modify any code yet.
+```
+
+### Discussion
+
+I proposed learning when to dispatch and when to preserve capacity, based on the paired strict and allow-late runs. We had observed some cases where an allow-late responder was committed to an already-overdue call when strict used that responder on a different call that it reached on time. That supports the mechanism but does not prove that removing one dispatch restores the strict outcome. Early decisions also change future locations and other allocations. Codex proposed restricting the first learner to optional late work, while protecting a CP-SAT batch of current on-time assignments. Freezing the existing allow-late coverage vector would remove the very ability to defer optional work that I want to study.
+
+The proposed actions are to commit the on-time batch only, or use remaining responders for feasible late-predicted work. If the pilot shows enough meaningful choices, compare a mode that admits only calls whose deadline has not yet passed with one that also admits overdue calls. There is no waiting loop. Unselected calls are reconsidered at subsequent real events. The original strict and allow-late policies remain comparison baselines, with a fixed reserve or late-admission rule using the same action interface as a control for the new guardrail. A routing issue to test is that an unrestricted HMM detour in allow-late mode can make a call look late even when a faster route would reach it on time. A protected action must use deadline-aware routes without silently changing the published baselines.
+
+Codex proposed a compact observation from the already-released queue and public time, roster, locations and skills. Initial action features describe the extra late work, projected occupation and the skill reserve left after a batch. Generated seeds, future incidents and hidden demand regimes remain outside the observation and action builder. The underlying simulator includes hidden demand, so the compressed observation is an approximation to the full state. The simulator advances from a decision through releases, arrivals, completions, shifts and deadlines; intervals may have different durations or share the same timestamp. A day terminates after committed work drains and remaining calls close, rather than automatically at the final release.
+
+We discussed a small tabular Q-learning reference and a linear action-value function for the full system. A coarse table is feasible for a few modes and bins, but richer reserve, timing and spatial features make exact state repetition sparse. Linear features share learning across similar decisions and keep the weights inspectable. The proposed reward gives more credit to on-time than late service and weights incident priorities, using observed coverage or completion events instead of candidate estimates. The initial episodic version can use undiscounted return, while a later time-discounted version must discount by elapsed simulation time and account for reward timestamps. Standard off-policy approximate Q-learning can be unstable, so we proposed bounded feature scales, small learning rates, checks for unstable weights, and a simpler fallback if needed.
+
+The implementation order is a non-learning scoped action builder and profiling first, event and reward integration second, a tabular sanity check and linear agent third, then reproducible training and paired held-out evaluation. Codex found the assignment brief and supplied generator but could not locate the relevant course slides in the checked files. The formulas and event-time design were checked against Sutton and Barto's Q-learning and semi-gradient chapters and Sutton, Precup and Singh's semi-MDP paper. These are external references rather than a claim about the course slides. No source code was changed, no RL model was trained, and the design is awaiting approval.
+
+## Prototype two fixed late-admission policies
+
+```text
+I agree with the general design, especially retaining CP-SAT for feasible allocations and using approximate Q-learning for long-term dispatch decisions.
+
+
+
+I checked the course slides, and linear approximate Q-learning is explicitly covered. We can use this as our main learning method later.
+
+
+
+Before proceeding, I have a few additions:
+
+- Keep the original strict and allow-late baselines unchanged. Deadline-aware routing and protecting the on-time batch must not be confused with improvements caused by learning.
+- Implement fixed always-preserve and always-accept policies using the same new action interface. Also consider the accept-before-expiry heuristic for later comparison.
+- Start with two actions, but investigate how restrictive accepting or rejecting the entire optional late batch is.
+- Verify that the shared deterministic solver budget does not systematically prevent the optional late allocation from being available.
+- Measure how often the actions actually differ, their computational cost and their effect on outcomes by priority.
+- Ensure that deferred incidents are reconsidered correctly, including empty allocations, same-time events and episode termination.
+
+I approve implementing the two-action, non-learning prototype first.
+
+
+
+Keep the implementation simple and preserve all existing operational constraints and independent plan validation. Run paired experiments on the same generated development days and verify that the original baseline still behaves identically.
+
+
+
+Comment the new tests, rerun the full suite, report the actual results and update `LLM_NOTES_2.md`.
+
+
+
+At the end, give me a full explanation of the implementation, design decisions, code changes and test results, as we did before.
+
+
+
+Do not implement the Q-learning agent or start training yet.
+```
+
+### Discussion
+
+I confirmed that the course slides explicitly cover linear approximate Q-learning and proposed using it later. Before implementing it, I asked to isolate the effect of preserving capacity from the effects of deadline-aware routing and protecting the current on-time batch. I asked for two fixed controls using the eventual action interface, a check of the effect of sharing the solver budget, and measurements by priority on the same development days.
+
+Codex implemented the policy in `emergency_response/late_admission.py`. It validates and orders the candidates once using the existing team allocator. The first CP-SAT subproblem selects an on-time batch using the strict objective. This batch is frozen for the current decision. The second subproblem considers predicted-late teams only for incidents and responders left over after the first batch. Each team covers one incident, and any responder can be used at most once. Preserve returns the on-time batch and accept appends the late extension. If there is no extension, there is one distinct feasible action in this interface. The lexicographic proof applies to the two subproblems and to the extension conditional on the frozen batch. An equally good alternative on-time batch could leave different responders free, and the prototype does not search for it.
+
+The second solve consumes the remainder of the same deterministic limit. The diagnostics retain the stage and phase status, deterministic work, and whether a late option was unavailable after an interrupted solve. The simulator still checks the exact decision scope and commits teams atomically. The prototype requests deadline-aware HMM routing with the existing UCS fallback, so an incident can enter the on-time batch even when its usual HMM detour would be late. It uses unrestricted HMM routing when timely travel is impossible. The fixed policies share both the routing and the protected allocation mechanism.
+
+The existing event engine reconsiders pending calls when it processes releases, completions, shift boundaries and other scheduled events. An empty decision schedules no work and advances to the next existing event. Zero-duration jobs can free a responder and create a second valid decision at the same timestamp. Unhandled calls close after the event queue drains. The tests cover these cases, an optional two-person team with staggered arrivals and overtime, and independent replay of the resulting plans.
+
+I also proposed comparing an accept-before-expiry policy later. In always-accept, 84 of 106 late completions on day 1 and 100 of 112 on day 2 were dispatched after their deadlines. The other 22 and 12 departed before expiry. This suggests that filtering the residual candidate list to calls whose deadline is still ahead would materially change the actions offered. Such a filter should run before CP-SAT chooses the extension so the model can reconsider conflicts among the eligible calls. The counts come from always-accept's own rollout, so they do not predict the filtered policy's outcomes.
+
+### Measurements
+
+- Used the supplied generator's seed 101, training days 1 and 2, as paired development days. All variants used the Bayesian blocked-road threshold of 0.20, bounded HMM routing with up to 5% extra travel for at least 10% lower exposure, and the same configured deterministic allowance of 1.0 per decision. The prototype alone applied the deadline-aware fallback in an allow-late run.
+- Reran the full `unittest` suite. All 270 tests passed, including seven new tests with comments on the cases being checked. Report and summary modes also produced identical always-accept plan rows and core statistics on both generated days. Summary mode retained no per-decision prototype records.
+- Compared all four original baseline plans against saved exports, including responder, incident, route and departure for every row in order. All four matched exactly. Always-preserve also matched the original strict plan on both days. All eight plans passed independent replay and reproduced the complete simulated statistics.
+
+| Day | Policy | On time / late / unhandled | Candidate seconds | Model build seconds | Solver seconds | Simulation seconds |
+|---|---|---:|---:|---:|---:|---:|
+| 1 (369 calls) | Original strict | 291 / 0 / 78 | 1.673 | 0.151 | 0.248 | 2.289 |
+| 1 | Original allow-late | 226 / 142 / 1 | 2.751 | 0.277 | 0.628 | 4.054 |
+| 1 | Always-preserve | 291 / 0 / 78 | 134.449 | 2.544 | 160.053 | 301.824 |
+| 1 | Always-accept | 263 / 106 / 0 | 3.278 | 0.196 | 0.368 | 4.171 |
+| 2 (406 calls) | Original strict | 311 / 0 / 95 | 1.735 | 0.203 | 0.292 | 2.506 |
+| 2 | Original allow-late | 230 / 170 / 6 | 4.166 | 0.371 | 0.822 | 5.906 |
+| 2 | Always-preserve | 311 / 0 / 95 | 164.649 | 3.255 | 234.714 | 408.682 |
+| 2 | Always-accept | 287 / 112 / 7 | 3.922 | 0.226 | 0.450 | 4.987 |
+
+| Priority across both days | Strict / preserve | Original allow-late | Always-accept |
+|---|---:|---:|---:|
+| Critical | 53 / 0 / 58 | 37 / 74 / 0 | 38 / 73 / 0 |
+| High | 157 / 0 / 46 | 120 / 82 / 1 | 139 / 62 / 2 |
+| Medium | 267 / 0 / 55 | 220 / 102 / 0 | 254 / 65 / 3 |
+| Low | 125 / 0 / 14 | 79 / 54 / 6 | 119 / 18 / 2 |
+
+Always-accept reached 94 more incidents on time than original allow-late over the two days, with seven incidents unhandled under each policy. Both completed all 111 Critical incidents. Always-preserve reached 52 more incidents on time than always-accept and left 166 more unhandled. The policies visit different states once they make different dispatches. The comparison with original allow-late reflects the routing and on-time allocation safeguards together with the fixed acceptance rule.
+
+| Day and rollout | Distinct choices / allocation decisions | Choices with 2+ optional teams | Largest extension | Late extension status |
+|---|---:|---:|---:|---|
+| 1 preserve | 956 / 990 | 863 | 16 | 869 OPTIMAL, 82 FEASIBLE, 5 UNKNOWN |
+| 1 accept | 104 / 353 | 2 | 2 | 104 OPTIMAL |
+| 2 preserve | 1,003 / 1,045 | 919 | 13 | 830 OPTIMAL, 173 FEASIBLE |
+| 2 accept | 107 / 382 | 3 | 4 | 107 OPTIMAL |
+
+Every decision with compatible residual late candidates produced a distinct extension on these two days. The unproven optional solves still returned an incumbent with extra teams. The solver reported up to 1.0568 units of deterministic work in a decision under the configured 1.0 allowance, so its reported work can exceed the requested cap. The mocked exhaustion test verifies that prior work is deducted and that the on-time incumbent survives if no allowance remains for an extension.
+
+The preserve runs evaluated 126,729 and 158,039 candidate teams over the respective days, compared with 2,177 and 2,820 for accept. Deferred calls accumulate and are evaluated repeatedly. Model construction was a small portion of the measured cost compared with candidate generation and solving. The all-or-none interface also precludes selecting just part of the computed extension. This affected 1,782 of 1,959 distinct choices on the preserve trajectories and five of 211 on the accept trajectories. Before using these large backlogs for training, a further design discussion should consider limiting optional work or adding a selective control.
+
+This increment provides a Python entry point for the two fixed policies. The existing CLI continues to expose the original modes. No Q-learning agent or training was added.
+
+## Separate the Part 1 and Part 2 test suites
+
+```text
+before we move on, can we split part 1 and part 2 testing, bcas the testing is becoming a bit much and excessive, so i want it in different folders, there can be duplicate tests, if they were just changed from part 1, but i wanna have the tests from part 1 and 2 sepparate
+```
+
+I asked to make it easier to work on one assignment at a time by running its tests separately. Codex used the Assignment 1 branch to identify the original coverage. The legacy and current Part 1 CLI regression tests moved to `Part 1/tests/`. The Part 2 tests moved to `Part 2/tests/`, including the skill, shift, and roster replay tests extracted from three mixed files. Part 2 has local copies of the helper fixtures it needs, so its discovery does not import the Part 1 tests. Both suites still use the shared application code.
+
+The split retained all 270 test cases. The separate `unittest discover` commands passed with 176 tests for Part 1 and 94 for Part 2. Codex updated the README commands and Part 1's testing guide.
+
+## Fix prepared dispatch and test selective admission
+
+```text
+The prototype looks promising, but I agree with the issues identified in your review.
+
+
+
+Before implementing Q-learning:
+
+- Fix the `solve_prepared()` policy bypass and add regression tests.
+- Investigate protecting on-time coverage by priority instead of freezing the exact on-time teams. Consider whether this is worth the additional complexity.
+- Given that 91% of distinct-choice decisions in the preserve rollouts offered multiple extra teams, investigate adding one intermediate selective-admission action.
+- Profile and optimize the runtime, especially the repeated processing of the deferred backlog. The preserve runtime is currently too expensive for practical RL training. Avoid silently changing operational rules for performance.
+- Separate selected-action optimality from portfolio and extension diagnostics, and investigate the deterministic budget overrun.
+
+Fix the confirmed API bug and diagnostics. Investigate the other improvements, make justified changes where appropriate, and keep the design simple. Preserve the original baselines.
+
+
+
+Repeat the paired development experiments and report action availability, batch sizes, runtime and outcomes by priority. Independently validate the plans.
+
+
+
+Comment the new tests, rerun the full suite, update `LLM_NOTES_2.md` and explain the implementation and results.
+
+
+
+Do not implement Q-learning or start training yet.
+```
+
+### Discussion
+
+I asked to fix the prepared-allocation bypass and to evaluate whether the original all-or-none interface was too restrictive. I pointed out that most preserve snapshots with a choice offered several late teams and that the observed runtime would make repeated training days expensive.
+
+The direct and prepared entry points now share the same policy-specific method, which checks that the decision scope is still active. The selected-action diagnostic describes the action executed. The portfolio diagnostic describes the CP-SAT work used to build the choices, including the full extension even when it is declined. The simulator's proof counters use the selected diagnostic and its timings include all evaluated stages. A phase now records both its requested and reported deterministic work. If the reported work exhausts the shared allowance, there is no further CP-SAT call.
+
+Codex added an accept-one control, which ranks compatible late teams by incident priority, projected responder-seconds, and response time, with stable candidate order for ties. It solves the one-team choice by scanning the residual candidates. Accept-one can differ from the full extension even when the latter has one team, because the two actions use different objectives. Availability counts deduplicate identical dispatched batches.
+
+The opt-in prototype now caches uncapped routes for the built-in HMM router during one simulation. The graph and beliefs are fixed for the run, and the cache stores the path without arrival or treatment times. Deadline-capped routing and arbitrary callbacks keep their existing behavior. Fixed policies also have an explicit option to skip the alternatives they will never take. Fast preserve generates only on-time teams and keeps the original pending-incident and shift rules. Fast accept-one still generates late candidates and skips just the full extension solve. Full-portfolio reporting still evaluates all actions and shows the cost of the large preserve backlog.
+
+### Protecting counts by priority
+
+Codex sampled every eighth allocation on the two fast-preserve replays, regenerated both timely and late candidates at those snapshots, and tried a joint CP-SAT model offline. The joint model keeps the on-time incident count fixed at each priority and can replace the actual incidents or responder teams. Within those constraints it maximizes late coverage by priority, then minimizes total response time. It spends the remainder of the same deterministic allowance after the anchor.
+
+Of 73 sampled snapshots, 69 contained both timely and late candidates. Both methods proved their objectives on 60. The joint model improved the late priority vector on 9 of those 60, adding 6 late Critical assignments in aggregate across these snapshots. It also increased the summed on-time response time on 15 snapshots and changed which incident was on time on one. The joint model proved its result on all 69 relevant samples, while the fixed portfolio's extension was unproven on nine. This experiment evaluates isolated snapshots, not dispatch trajectories. I wanted to keep the policy comparison simple, so the exact anchor remains in the simulator. The joint model warrants a separately named closed-loop comparison before changing what on-time protection guarantees.
+
+### Paired results and runtime
+
+We replayed seed 101 training days 1 and 2, using Bayesian threshold 0.20, bounded HMM with a 5% detour and 10% minimum exposure reduction, and the 1.0 deterministic allowance. All 14 plans passed independent replay and reproduced the simulation statistics. The four original baseline exports matched their saved rows exactly. On both days, fast preserve matched full preserve and original strict row for row. Fast accept-one matched full-preview accept-one row for row.
+
+| Day | Policy | On time / late / unhandled | Candidates (s) | Model (s) | Solver (s) | Run (s) |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | Original strict | 291 / 0 / 78 | 1.662 | 0.151 | 0.244 | 2.277 |
+| 1 | Original allow-late | 226 / 142 / 1 | 2.733 | 0.257 | 0.601 | 3.974 |
+| 1 | Preserve | 291 / 0 / 78 | 7.560 | 2.625 | 160.049 | 175.023 |
+| 1 | Accept-one | 259 / 108 / 2 | 2.379 | 0.198 | 0.364 | 3.265 |
+| 1 | Accept | 263 / 106 / 0 | 2.201 | 0.198 | 0.343 | 3.048 |
+| 1 | Fast preserve | 291 / 0 / 78 | 1.925 | 0.180 | 0.281 | 2.642 |
+| 1 | Fast accept-one | 259 / 108 / 2 | 2.370 | 0.151 | 0.224 | 3.022 |
+| 2 | Original strict | 311 / 0 / 95 | 1.644 | 0.183 | 0.294 | 2.373 |
+| 2 | Original allow-late | 230 / 170 / 6 | 3.877 | 0.332 | 0.818 | 5.524 |
+| 2 | Preserve | 311 / 0 / 95 | 9.207 | 3.193 | 225.680 | 243.720 |
+| 2 | Accept-one | 282 / 117 / 7 | 2.994 | 0.253 | 0.500 | 4.241 |
+| 2 | Accept | 287 / 112 / 7 | 2.699 | 0.213 | 0.455 | 3.756 |
+| 2 | Fast preserve | 311 / 0 / 95 | 1.687 | 0.160 | 0.282 | 2.381 |
+| 2 | Fast accept-one | 282 / 117 / 7 | 2.884 | 0.144 | 0.267 | 3.621 |
+
+| Priority across both days | Strict / preserve | Original allow-late | Accept-one | Accept |
+|---|---:|---:|---:|---:|
+| Critical | 53 / 0 / 58 | 37 / 74 / 0 | 36 / 75 / 0 | 38 / 73 / 0 |
+| High | 157 / 0 / 46 | 120 / 82 / 1 | 134 / 64 / 5 | 139 / 62 / 2 |
+| Medium | 267 / 0 / 55 | 220 / 102 / 0 | 258 / 64 / 0 | 254 / 65 / 3 |
+| Low | 125 / 0 / 14 | 79 / 54 / 6 | 113 / 22 / 4 | 119 / 18 / 2 |
+
+| Full-preview rollout | 1 / 2 / 3 distinct actions | Full extensions with 2+ teams | Maximum full extension |
+|---|---:|---:|---:|
+| Day 1 preserve | 34 / 80 / 876 | 863 | 16 |
+| Day 1 accept-one | 248 / 66 / 42 | 4 | 2 |
+| Day 1 accept | 249 / 78 / 26 | 2 | 2 |
+| Day 2 preserve | 42 / 65 / 938 | 919 | 13 |
+| Day 2 accept-one | 267 / 64 / 53 | 6 | 3 |
+| Day 2 accept | 275 / 64 / 43 | 3 | 4 |
+
+The full-preview preserve runs still offered the same full extension sizes as before. Route generation fell from 134.449 and 164.649 seconds to 7.560 and 9.207 seconds. The remaining full-preview cost is dominated by the optional CP-SAT solve. The fast preserve and accept-one modes isolate controls without paying for the full extension at every decision. The accept-one policy reached 9 fewer incidents on time and left 2 more unhandled than accept across these two days, even though it reached 4 more Medium incidents on time. This supports keeping it as a different choice rather than treating it as a better fixed policy.
+
+Every full-preview decision with compatible residual late candidates produced a full extension. On the preserve rollouts, 87 phases on day 1 and 173 on day 2 reported work beyond their own requests by more than 1e-9. The largest single-phase excess was 0.056784 and the largest decision total was 1.056784. This shows the excess inside an individual OR-Tools solve, rather than a second call starting with an exhausted budget. The [OR-Tools 9.15 time-limit implementation](https://github.com/google/or-tools/blob/v9.15/ortools/util/time_limit.h) advances deterministic work in explicit increments and checks the limit separately. We retained the reported work and did not add an arbitrary safety margin that would alter solver fallbacks. All preserve selections were proven because the chosen anchors were proven, including decisions with an interrupted extension preview.
+
+The split suites passed all 275 tests, 176 in Part 1 and 99 in Part 2. The five added tests cover direct and prepared policy parity with scope expiry, phase overrun, the selective ranking, fast preserve equivalence, and per-run caching. The existing budget test now also checks the distinction between the selected action and the full preview. This increment consists of fixed policies and offline experiments.
+
+## Plan linear approximate Q-learning for three dispatch actions
+
+```text
+I agree with the implementation and the decision to keep the exact on-time batch. Keep the three current actions: preserve, accept-one and accept.
+
+Let's now move on to the actual Reinforcement Learning component using linear approximate Q-learning from the course slides.
+
+Give me a detailed design and coding plan for the observations, state-action features, reward function, transitions, Q-learning updates, epsilon-greedy exploration and integration with the existing simulator.
+
+Be particularly critical of the reward weights and how they balance on-time Critical incidents against additional late completions. Also consider the remaining full-portfolio runtime bottleneck and how we can make training practical.
+
+Ensure that the agent only receives decision-time information, handles unavailable actions correctly and preserves all operational constraints.
+
+Explain the proposed features and mathematical formulas, how we will test the learner, and how training and frozen evaluation will work against our existing fixed policies.
+
+Keep the implementation simple and consistent with the course material.
+
+Do not modify any code or start training yet.
+```
+
+### Discussion
+
+I chose to retain the exact on-time batch and the three existing dispatch choices. I asked to move from fixed controls to linear approximate Q-learning, which I had confirmed the course covers. Codex proposed placing a small chooser behind the existing late-admission allocator. The chooser receives only current snapshot summaries and the options already built through the team allocator. At each decision, preserve is always available, unavailable extensions are masked, and identical batches use one stable action identity. This same mask applies to both epsilon-greedy sampling and the next-state maximum. The simulator still validates the current scope and team before dispatch.
+
+We discussed a compact state vector using public time, already-released pending workload by priority and deadline status, responder eligibility, and current skill reserve. Features for each action describe the additional late assignments, responder-seconds, and the remaining skill capacity after that specific dispatch. One-hot action interactions with a few state values let a linear model choose differently in busy and quiet states. Adding the same state-only features to every action would leave those terms cancelling in the action ranking. The observation can only approximate the underlying state because demand regimes and future incidents are hidden. The proposed first version also leaves out geographic reachability in the reserve summary.
+
+We compared concrete reward weights against the previous outcomes. The proposal awards one reward per completed incident using its priority and whether full skill coverage reached the incident by its deadline. The on-time weights are 12, 4, 2 and 1 for Critical through Low, and the late weights are 2, 1, 0.5 and 0.25. Downgrading one Critical from on time to late loses 10 points. Five additional late Critical completions tie that loss, and six outweigh it. On the two existing development days, accept scores 39 points below preserve with the proposed weights, but 21 higher if the on-time Critical weight is 8. This is a calculation from measured outcomes, not a training result. The weights express a preference and cannot guarantee the timely Critical count. The planned report keeps that count and other outcomes visible beside return, and checkpoint comparisons use validation days only.
+
+A day is one finite episode. A transition runs between successive allocator decisions in causal event order, even when they share a timestamp. The episode runner accumulates completion rewards, including those after the final dispatch opportunity, and flushes once the simulator drains. The proposed initial update uses undiscounted return, a linear dot product, the maximum across the next distinct available actions, and one semi-gradient update of the selected feature vector. Exploration samples uniformly among the available distinct actions with a separate seeded RNG. Frozen evaluation disables exploration and updates. Codex checked the semi-gradient formula and its possible off-policy instability against [Sutton and Barto's Chapter 11](https://web.stanford.edu/class/psych209/Readings/SuttonBartoRL.pdf#page=262). The relevant slides were not available in the checked project files, so the course coverage is based on my earlier confirmation.
+
+Full accept cannot be scored or masked exactly without knowing the late batch it actually offers. The runtime plan is to profile all three actions with summary reporting and retain the existing cache. If needed, a separate portfolio setting can limit only the optional CP-SAT stage and retain the current incumbent and feasibility rules. Candidate generation, the on-time batch, and the earlier fixed baselines stay subject to their existing rules. A cap can change which full extensions are offered, so training, validation and the matched fixed controls would share the chosen setting, with the original portfolios reported separately. We discussed starting with whole-day, disjoint generator splits and comparing frozen plans against all three fixed policies on the same held-out inputs. The first implementation increment would connect a deterministic chooser and test rewards, masks, and event ordering before adding learning. This entry records a design proposal. No source was changed and no training was run.
+
+## Implement and pilot linear approximate Q-learning
+
+```text
+I agree with the proposed RL design and linear approximate Q-learning implementation.
+
+
+
+Before proceeding, I have a few additions:
+
+- Keep the reward weights configurable. Start with the proposed reward table, but define a clear checkpoint selection criterion before training and report outcomes by priority alongside total reward.
+- Include a feature representing how soon useful responder capacity becomes available again, based on current commitments and public shifts.
+- Ensure forced decisions, unavailable actions, duplicate actions and skipped allocation events do not break reward accumulation or learning transitions.
+- Benchmark the optional solver budget before selecting the training configuration. All matched comparison policies must use the same configuration.
+- Treat the proposed 16 training days as a starting point, not necessarily sufficient training.
+
+I approve implementing the complete RL component incrementally, including the decision interface, features, rewards, approximate Q-learning, model persistence and training infrastructure. Test each increment before continuing.
+
+
+
+Run a small training pilot to check learning behaviour, stability, runtime and reproducibility. Do not start the full training workload or final held-out evaluation yet.
+
+
+
+Preserve the existing baselines and operational constraints. Comment the new tests, rerun the full suite, independently validate the generated plans, report the actual results and update `LLM_NOTES_2.md`.
+
+
+
+At the end, give me a full explanation of the implementation, mathematical formulas, code changes and test results, as we did before.
+```
+
+### Discussion and implementation
+
+I approved the complete linear Q-learning increment and asked to account for when skill capacity becomes free again, protect on-time Critical performance during checkpoint selection, and measure the optional budget before fitting a policy. I kept the original on-time batch and the three actions.
+
+Codex added a chooser to the existing late-admission allocator. It sees the current immutable snapshot and a read-only mapping of distinct, compatible batches. Preserve is always available, accept-one is added when feasible, and accept is included if the full extension differs from accept-one. The chosen label is checked and the simulator still stages the actual batch under the active decision scope. The same canonical mask is used for exploration and Q-learning targets. The original fixed-policy and CLI paths retain their defaults.
+
+The feature encoder uses released queues split by priority and deadline status, time, staffing and skill reserve. Features for the extra work include priority counts, occupation, remaining free responders and lost skill coverage. For each relevant skill it also estimates the wait until its earliest known provider can dispatch again. It intersects each responder's current readiness and any proposed completion with the public half-open shift intervals. The feature averages elapsed delays for skills needed by released, still-timely Critical or High calls outside the on-time batch, or the roster's skills when there is no such call. Waits are clipped at 1,800 seconds. This is a readiness measure. It does not estimate travel feasibility, guarantee joint skill availability, or reveal future calls.
+
+The model has 61 ordered features. It combines an action-specific block of state features with shared batch features and computes a dot product with its weights. A completion adds the configured priority/deadline reward once, and the next decision consumes the buffered reward. Forced decisions use one legal action without drawing exploration randomness. Events with no chooser call leave the buffer intact. The simulator flushes the last transition after it drains, using a zero next-state value. The update is the undiscounted one-step semi-gradient update, w += alpha times (reward plus the next available maximum minus current value) times the current feature vector. Exploration is uniform across available distinct actions with a separate seeded RNG. Frozen evaluation disables exploration and updates.
+
+The default reward table remains 12, 4, 2, 1 for on-time and 2, 1, 0.5, 0.25 for late, in Critical through Low order. The runner scales the updates by the largest configured weight. Before training, we fixed the checkpoint rule. Its validation on-time Critical count must match or exceed the matched preserve policy's aggregate count. Then maximize reward, break ties by Critical count, then fewer unhandled calls, then the earliest checkpoint. The initial zero-weight preserve policy is an eligible fallback. The validation floor is a checkpoint selection rule, not a future guarantee for separate days.
+
+### Budget pilot before training
+
+On 98 sampled preserve snapshots from the two earlier development days, every candidate cap still offered a full extension in all 86 snapshots that had compatible residual work. These are matched snapshot timings including allocation preparation, with route generation outside the stopwatch.
+
+| Optional cap | Offered | Total offered teams | Choices identical to the original budget | Allocation time |
+|---|---:|---:|---:|---:|
+| Original shared budget | 86 | 518 | 98 / 98 | 17.775 s |
+| 0.01 | 86 | 505 | 73 / 98 | 2.938 s |
+| 0.03 | 86 | 515 | 85 / 98 | 4.065 s |
+| 0.10 | 86 | 517 | 91 / 98 | 5.998 s |
+
+We selected 0.03 for the small pilot. The prototype still charges the on-time stage against the shared total budget. The optional stage receives the smaller of its configured cap and the remaining budget. The cap can change its incumbent and proof status. Training and validation comparisons use exactly the same setting as one another. The samples above came from decisions with an on-time team option, so they do not establish availability across every rollout.
+
+A supplemental sample included 95 snapshots, 73 with an empty on-time batch. The original and 0.03 configurations both offered a full extension on all 87 snapshots with compatible late work. The cap offered 499 rather than 506 teams in aggregate and returned the same full extension on 79 of 95 snapshots. Allocation time fell from 19.133 to 3.317 seconds on this sample.
+
+The full test suites passed, with 176 tests for Part 1 and 114 for Part 2. The 15 added tests cover the decision interface, reward and feature calculation, learning updates, reproducibility of exploration, frozen behavior, and the runner's checkpoint and model checks. The four saved original baseline plans on the earlier development days still matched exactly and independently replayed.
+
+The pilot used the supplied generator with master seed 137, four training days and two validation days at normal demand, and no evaluation days. Each run used two training rounds, agent seed 31, exploration seed 32, alpha 0.01 and exploration decreasing from 0.20 to 0.05. The generated inputs and all pilot artifacts were kept out of the committed source tree.
+
+### Training and reproducibility
+
+| Training round | Training on time / late / unhandled | Training reward | Training Critical on time | Updates | Validation reward | Validation Critical on time |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 1,227 / 430 / 67 | 4,447.25 | 101 | 3,358 | 1,942 | 44 |
+| 2 | 1,227 / 348 / 149 | 4,396.25 | 103 | 4,055 | 1,942 | 44 |
+
+The training counts include exploration. Across both training rounds, the agent chose preserve 6,953 times, accept-one 296 times and accept 164 times. Its weight norm rose from zero to 6.3934 at the first checkpoint and 13.2864 at the second, and 58 of 61 weights changed. The largest absolute TD error increased from 4.274 in training round 1 to 18.052 in training round 2, using normalized rewards. All updates stayed finite on this pilot. The increase in norm and TD errors warrants monitoring and does not establish convergence.
+
+Both trained checkpoints executed preserve at every decision on the two validation days. They met the validation floor of 44 on-time Critical incidents and tied the initial policy at 1,942 reward points and 164 unhandled. The earlier-checkpoint rule selected round 0. The model stores the selected weights and the last trained weights separately. This pilot exercised learning and persistence and did not produce a better selected policy.
+
+Two concurrent runs with the same seeds took 414.65 and 415.35 seconds. Their model JSON files were byte-identical, and every non-timing metric matched, including day order, action counts, validation outcomes and checkpoint selection. The eight training episodes in the first run took 7.6 to 27.8 seconds each in the simulator. The preserve-like validation runs took roughly 46 to 54 seconds per day. Full-portfolio evaluation on a deferred backlog still costs considerably more than evaluating the faster fixed-preserve shortcut, which skips the optional solve.
+
+### Frozen pilot validation
+
+The eight exported plans were independently replayed a second time in separate validator CLI processes. Each comparison used the 0.03 optional cap, the same Graph/Bayes/HMM configuration, and the same two validation days. The two selected-checkpoint plans were identical to the matched preserve plans row for row. In addition, the training runner independently replayed all 14 in-memory plans from each training run.
+
+| Policy | On time / late / unhandled | Reward | Critical on time | Run time across both days |
+|---|---:|---:|---:|---:|
+| Preserve | 636 / 0 / 164 | 1,942.00 | 44 | 96.65 s |
+| Accept-one | 590 / 192 / 18 | 1,968.25 | 40 | 7.03 s |
+| Accept | 582 / 197 / 21 | 1,887.75 | 35 | 6.54 s |
+| Selected checkpoint (round 0) | 636 / 0 / 164 | 1,942.00 | 44 | 97.85 s |
+
+| Priority | Preserve and selected checkpoint | Accept-one | Accept |
+|---|---:|---:|---:|
+| Critical | 44 / 0 / 50 | 40 / 54 / 0 | 35 / 57 / 2 |
+| High | 178 / 0 / 45 | 153 / 66 / 4 | 141 / 78 / 4 |
+| Medium | 288 / 0 / 45 | 274 / 53 / 6 | 279 / 45 / 9 |
+| Low | 126 / 0 / 24 | 123 / 19 / 8 | 127 / 17 / 6 |
+
+Accept-one earned 26.25 more points than preserve while reaching four fewer Critical calls on time. That is a concrete case where the scalar reward and the checkpoint eligibility rule rank policies differently. During frozen validation the selected policy faced 22 forced decisions, 111 with two distinct options, and 2,155 with three. It chose preserve at all 2,288 decisions. The pilot supports correctness of the implementation and repeatability under these settings. It provides no evidence of improved deployment performance. No full training workload or final held-out evaluation was run.
+
+## Diagnose preserve bias and compare training settings
+
+```text
+The RL implementation looks good, but the pilot has not yet demonstrated useful learning. Both trained models behave identically to preserve, and the initial untrained model was selected.
+
+Let's move on to diagnosing and improving the training.
+
+Investigate why the learned policy always chooses preserve. Examine Q-values, feature weights, feature saturation, forced versus genuine decisions, exploration frequencies and numerical stability. In particular, investigate the increasing TD error and whether zero initialization and tie-breaking introduce a strong preserve bias.
+
+Run controlled experiments with different learning rates, exploration schedules, numbers of training rounds and more distinct training days. Justify the configurations and keep the comparisons fair and reproducible. Start with small experiments before increasing the training workload.
+
+Keep the current reward and model selection criterion as the primary configuration, but also report the best trained model by reward so we can understand the trade-off between Critical timeliness and overall incident coverage.
+
+Do not unnecessarily redesign the architecture or add more complex learning algorithms. Preserve all existing constraints, baselines and tests.
+
+Save the trained models, configurations and experiment results, independently validate the plans, and update `LLM_NOTES_2.md`.
+
+Explain the actual results, what improved, what did not, and recommend the final training configuration.
+
+Use the term "training round" instead of "epoch" in explanations and documentation for clarity.
+
+Do not use the held-out evaluation split yet.
+```
+
+### Direct diagnosis of the original pilot
+
+I pointed out that changing the weights was not enough if both frozen policies still dispatched exactly like preserve. I asked to distinguish a lack of useful action choices from biased action values or unstable updates. Codex added compact counts for forced choices, exploration, greedy choices and exact greedy ties. The logs separate the terminal TD error, the highest nonterminal error and the actual estimate and target for the largest update.
+
+The instrumented reproduction returned the original final weights exactly. Across its eight training episodes, 1,117 of 7,413 decisions were forced. All 460 optional dispatches came from exploration, and greedy decisions never chose an optional action. Exploration occurred at 468 of 2,669 genuine choices in training round 1 and 295 of 3,627 in training round 2. There were no exploited exact greedy ties. Zero weights with ordered ties do favor preserve at an untouched observation, but the measured rollouts did not continue selecting preserve through ties.
+
+The original trained weights were scored on the two replay-validated preserve trajectories. Of 2,288 decisions, 2,266 had a genuine choice. Preserve won strictly at all of them. Its median Q-value was 14.92 in normalized reward units. Its median paired margin was 2.65 over accept-one and 3.43 over accept. The preserve action bias was 5.86 versus 4.59 for accept-one and 3.75 for accept, and the action-specific on-duty weights also widened the margins. These weights describe the fitted ranking and do not establish that the estimates give accurate counterfactual values.
+
+About 23% of the genuine validation decisions had the overdue Critical or High count at its feature cap, and 17% had the overdue Medium count at the cap. The extra responder-seconds feature hit its cap for only 7 of 4,421 optional batches. The post-dispatch skill-delay feature hit it for 4 of 4,421. Backlog counts therefore lose some resolution on preserve-heavy trajectories, although capacity and occupation features retain variation. We kept the feature layout for comparability.
+
+The largest TD error in each original training round came from a terminal transition. In round 2, the selected action still predicted 19.05 normalized points near day end. Only 1.00 point arrived before termination, so the TD error was -18.05. The largest nonterminal error also grew from 2.88 to 6.76. The terminal transition removes the bootstrap correctly. The evidence points to optimistic long-horizon estimates near day end and growing error within the day, with finite weights throughout.
+
+### Controlled comparisons
+
+We kept the reward table, exact on-time batch, feature layout, 0.03 optional cap, seed-137 demand streams and the original Critical eligibility rule. We regenerated six training days from that seed. The two validation days are the same incident streams as the previous pilot. The initial screen fit on the first two training days for one training round and changed one setting at a time. We tested learning rates 0.003 and 0.02 against 0.01, raised exploration, randomized training-only exact greedy ties, and added a small 0.05 initial bias to the two optional action values. The wider study compares six distinct training-day exposures to six exposures obtained by repeating two days, and then adds a second training round with all six days. The two wider runs use alpha 0.003 and constant epsilon 0.35 to avoid a different decay schedule confounding exposure count.
+
+The training command now writes both the original Critical-floor selection and the highest-reward trained checkpoint. We keep the original reward weights and secondary tie-breaks in both rankings. A reward-only selection excludes the zero-weight initial checkpoint and can report a trained policy that would be ineligible for primary selection.
+
+| Two-day, one-round setting | Optional training choices | Peak absolute TD | Validation reward | On-time Critical |
+|---|---:|---:|---:|---:|
+| Reference, alpha 0.01 and epsilon 0.20 to 0.05 | 103 | 3.848 | 1,942.00 | 44 |
+| Alpha 0.003 | 103 | 2.233 | 1,942.00 | 44 |
+| Alpha 0.02 | 103 | 6.729 | 1,942.00 | 44 |
+| Epsilon 0.35 to 0.20 | 147 | 2.544 | 1,942.00 | 44 |
+| Epsilon 0.80 to 0.45 | 188 | 2.764 | 1,942.00 | 44 |
+| Random exact training ties | 103 | 3.848 | 1,942.00 | 44 |
+| Initial optional bias 0.05 | 103 | 3.826 | 1,942.00 | 44 |
+| Initial optional bias 1.00, alpha 0.01 | 123 | 2.635 | 1,942.00 | 44 |
+| Initial optional bias 1.00, alpha 0.003 | 201 | 2.143 | 1,926.25 | 43 |
+
+The three step-size variants yielded the same action counts and outcomes on each training day. Reducing alpha lowered peak TD error by 42% and the weight norm from 2.768 to 0.767. Raising alpha increased both. More exploration broadened actual visits, although the resulting faster clearing of late work exposed fewer genuine choices. Random ties and the small initial bonus also yielded the same training action counts and outcomes. The one-point bonus produced 60 greedy optional dispatches with alpha 0.01 and 171 with alpha 0.003. Only the low-step version carried a changed dispatch policy into frozen validation.
+
+In the matched six-exposure comparison, repeating two days for three rounds reached a peak absolute TD error of 2.756. Using six different days for one round reached 2.550. A second round on the six days reached 3.188, with weight norm 5.089. Every checkpoint preserved at all validation decisions. The training-stage simulation time was 38.1 seconds for the three repetitions of two days and 38.1 seconds for one round of six different days. The two rounds on six days totaled 74.2 seconds. Those times exclude development trace collection.
+
+### Frozen validation and recommendation
+
+The regenerated validation inputs matched the two pilot days byte for byte, and the same cap, route settings and reward table were used. The frozen study reused an independently validated trajectory only when the model agreed with every greedy choice along that trajectory. Deterministic execution then gives the same subsequent observations and plan. Whenever a choice differed, the model ran the whole day in the simulator for its checkpoint score. Training episodes never used that replay shortcut. The repeated reference fit produced byte-identical selected and reward-best models and identical non-timing metrics. The re-instrumented original pilot reproduced the original final weights exactly.
+
+| Priority | Preserve and best trained by reward | Action-changing trained model | Matched accept-one | Matched accept |
+|---|---:|---:|---:|---:|
+| Critical | 44 / 0 / 50 | 43 / 15 / 36 | 40 / 54 / 0 | 35 / 57 / 2 |
+| High | 178 / 0 / 45 | 166 / 9 / 48 | 153 / 66 / 4 | 141 / 78 / 4 |
+| Medium | 288 / 0 / 45 | 288 / 2 / 43 | 274 / 53 / 6 | 279 / 45 / 9 |
+| Low | 126 / 0 / 24 | 130 / 1 / 19 | 123 / 19 / 8 | 127 / 17 / 6 |
+| Total | 636 / 0 / 164 | 627 / 27 / 146 | 590 / 192 / 18 | 582 / 197 / 21 |
+| Reward | 1,942.00 | 1,926.25 | 1,968.25 | 1,887.75 |
+
+All policy columns are on time, late, and unhandled. The matched fixed policies reuse the previous pilot measurements on the verified identical inputs and settings. The action-changing run made 15 optional choices, 10 accept-one and five accept. On the first validation day it gained two on-time Critical completions and 11.25 reward points. On the second it lost three on-time Critical completions and 27 points. At the aggregate level it served 18 additional calls and lost one timely Critical, so the primary rule rejected it.
+
+Across 13 executions with 17 trained checkpoints, 16 checkpoints tied preserve on validation and the one action-changing checkpoint scored lower. The reward-best model from training round 1 of the six-day run represents the tie at 1,942. It is a fitted model, even though its frozen dispatches mirror preserve. The primary selection remains preserve. The most defensible configuration for a larger development fit is alpha 0.003, constant epsilon 0.35, zero initialization, ordered ties, the 0.03 optional cap and one or two training rounds with validation after each. More distinct days are preferable to repeatedly drawing conclusions from the same two days. The six-day experiment made updates more numerically stable while leaving the deployment decision unchanged.
+
+The full suites passed all 292 tests, with 176 for Part 1 and 116 for Part 2. Two new commented regressions cover seeded training-only tie handling and separate checkpoint files under a conflicting Critical floor. The original strict and allow-late plans matched all four stored development exports and independently replayed. A separate validator process passed each exported plan for the preserve reference, trained reward-best representative and action-changing model on both validation days. The trained reward-best exports matched preserve row for row. The held-out split was neither generated nor used for this study.
+
+The study artifacts contain experiment configurations, both model selections per configuration, each training round's weights, and the per-day metrics. The aggregate record is `q-study-results/summary.json` and the fresh frozen exports are under `q-study-validated-plans` in the local results workspace. The standard runner can reproduce the trajectories directly using the settings above and seed 31, with no validation trace cache required.
+
+## Compare zero and optimistic initialization across sixteen training days
+
+```text
+The diagnostic study looks good. I agree with using a smaller learning rate, stronger exploration and more distinct training days.
+
+However, I do not want to completely discard optimistic initialization, since it was the only tested configuration that changed frozen dispatch decisions.
+
+Let's proceed with a larger controlled training experiment. Compare the recommended zero-initialization configuration against optimistic initialization, keeping the other parameters identical.
+
+Start with approximately 16 distinct training days and a suitable validation set. Evaluate after each training round and determine whether additional rounds are justified by the learning behaviour and runtime. Use multiple learner seeds where practical.
+
+Keep the reward function, action space and primary model selection criterion unchanged. Report the best trained model by reward separately, including actual outcomes by priority.
+
+Continue monitoring Q-values, TD errors, action frequencies, exploration, feature saturation and numerical stability. Investigate whether the imbalance between forced preserve updates and optional-action updates remains a significant limitation.
+
+Save the trained models, configurations, reproduction commands and experiment results in the repository. Independently validate the plans, rerun the tests if code changes are made, and update `LLM_NOTES_2.md`.
+
+Explain the results critically and recommend which trained model should be used for final frozen evaluation, even if it does not outperform preserve.
+
+Do not use the held-out evaluation split yet.
+```
+
+### Design
+
+I kept optimistic initialization in the experiment because it was the only previous setting that changed frozen dispatches. Codex set up a paired comparison on 16 normal-demand training days with learner seeds 31 and 57. Both arms shared the data, per-seed order and random seeds, alpha 0.003, constant epsilon 0.35, ordered ties, unchanged rewards, exact on-time batch, and optional budget 0.03. The optimistic arm started both optional action biases at 1.0 normalized value. Training and validation used distinct streams of generator seed 137. Validation contained four days, including the two earlier pilot validation streams and two additional days.
+
+The study script uses the existing learner and simulator. It records Q-value distributions and margins for genuine choice points, the fraction of features at their bounds, selection modes, TD errors, and per-day weight norm. Training runs independently replay each completed plan in memory. Validation can reuse a replay-validated trajectory only if every greedy action matches. A model that deviates runs a full day with the simulator. The comparison saves the Critical-floor primary selection and the best trained checkpoint by reward, plus the best trained checkpoint that meets the floor.
+
+All four first-round checkpoints selected preserve throughout frozen validation. Optimism did affect training in both seeds, with 150 and 129 greedy optional choices. The zero-start runs made none. Simulator time for one pass through 16 days was about 110 to 119 seconds per arm while the runs shared the machine. To test whether the effect survived another pass, we continued both arms of seed 31 for one additional training round and kept seed 57 as a first-round replication.
+
+The seed-31 optimistic continuation then produced a genuine coverage-versus-timeliness trade-off in frozen validation. We decided to repeat the second round with both seed-57 arms before recommending a model. This preserved the pairing and checked whether that trade-off depended on the first learner seed.
+
+### Training diagnostics
+
+| Initialization and seed | Training round | Forced preserve updates | Optional updates | Greedy optional choices | Largest absolute TD | Final weight norm | Simulator seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Zero, 31 | 1 | 3,516 | 1,293 | 0 | 6.279 | 6.677 | 116.8 |
+| Optimistic, 31 | 1 | 3,578 | 1,377 | 150 | 5.807 | 7.069 | 109.7 |
+| Zero, 57 | 1 | 3,397 | 1,289 | 0 | 5.958 | 6.845 | 118.9 |
+| Optimistic, 57 | 1 | 3,595 | 1,296 | 129 | 5.865 | 7.072 | 112.6 |
+| Zero, 31 | 2 | 3,516 | 1,286 | 15 | 12.242 | 13.635 | 88.2 |
+| Optimistic, 31 | 2 | 3,461 | 1,326 | 38 | 12.384 | 13.645 | 89.8 |
+| Zero, 57 | 2 | 3,519 | 1,316 | 41 | 12.122 | 13.476 | 90.2 |
+| Optimistic, 57 | 2 | 3,525 | 1,298 | 18 | 11.995 | 13.733 | 91.1 |
+
+Across 78,626 updates, 28,107 came from forced preserve decisions and 10,481 from optional decisions. The forced-to-optional ratio was 2.68. Exploration occurred at 34.66% of genuine choices. This leaves an imbalanced training distribution despite substantial optional experience. Optimism's first-round advantage of 279 to zero greedy optional choices disappeared when both arms tallied 56 across the two seeds in round 2. Optional visit counts alone do not measure the quality of those assignments.
+
+On the shared reference trajectory, 4,327 of 4,428 validation decisions had more than one distinct action. The overdue Critical, High and Medium inputs hit their maximum at 24.7%, 31.8% and 17.1% of the genuine decisions. Only 10 of 8,362 optional batches hit the projected occupation maximum and nine hit the post-dispatch skill-delay maximum. Backlog features lose resolution when the queue is large. The batch features still distinguish potential optional work.
+
+All learned weights and updates stayed finite. The largest error in every fit was terminal. In the optimistic seed-31 continuation the model predicted 13.176 normalized points near day end and only 0.792 remained, yielding -12.384. The highest nonterminal error across either seed was 4.182 in the first round and 4.406 in the second. The larger terminal errors and growing norms warrant caution about further repetition. Simulator times are sampled with concurrent runs and should not be used as evidence that one initialization is faster.
+
+### Frozen validation results and recommendation
+
+The four validation days contained 1,617 incidents. Each first-round checkpoint matched the preserve trajectory throughout all four days, yielding 1,259 on time, no late completions, 358 unhandled, 88 on-time Critical calls, and 3,899 reward points. For example, the zero-start seed-31 model had median per-day preserve Q gaps of 0.832 to 0.939 over accept-one and 1.700 to 1.928 over full accept. After the second training round those ranges narrowed to 0.666 to 0.786 and 1.601 to 1.797 on the days it executed. Most choices still favored preserve even though a small number changed the rollout substantially.
+
+| Second-round checkpoint | On time / late / unhandled | On-time Critical | Reward | Optional frozen choices |
+|---|---:|---:|---:|---:|
+| Zero, seed 31 | 1,217 / 199 / 201 | 86 | 4,041.50 | 49 |
+| Optimistic, seed 31 | 1,212 / 194 / 211 | 82 | 3,986.25 | 51 |
+| Zero, seed 57 | 1,185 / 316 / 116 | 79 | 3,946.25 | 104 |
+| Optimistic, seed 57 | 1,217 / 228 / 172 | 82 | 4,034.75 | 46 |
+
+| Priority | Preserve and recommended trained model | Best trained by reward | Fixed accept-one | Fixed accept |
+|---|---:|---:|---:|---:|
+| Critical | 88 / 0 / 97 | 86 / 93 / 6 | 77 / 108 / 0 | 68 / 115 / 2 |
+| High | 369 / 0 / 112 | 353 / 82 / 46 | 323 / 151 / 7 | 316 / 159 / 6 |
+| Medium | 565 / 0 / 90 | 541 / 18 / 96 | 521 / 120 / 14 | 521 / 114 / 20 |
+| Low | 237 / 0 / 59 | 237 / 6 / 53 | 229 / 46 / 21 | 239 / 42 / 15 |
+| Reward | 3,899.00 | 4,041.50 | 3,925.50 | 3,817.50 |
+
+Priority counts are on time, late, and unhandled. The optimistic continuation lost six on-time Critical calls for both seeds, but its relative raw reward depended on the seed. Zero initialization won the reward comparison for seed 31 and optimism won it for seed 57. All four continuations increased total reward and handled more calls while falling below the Critical floor of 88. The raw-reward winner, zero seed 31 in the second round, handled 157 additional incidents, earned 142.50 more points, and lost two on-time Critical calls. The primary selection therefore remains preserve. The trained checkpoint to carry into a future frozen evaluation is zero initialization, seed 31, round 1, which tied preserve under the existing criterion. Ties among trained configurations use the earliest round, then the simpler zero start, then the smaller learner seed. Keep the second-round zero seed-31 checkpoint as the separately labeled reward-only comparison.
+
+We stopped at two rounds. The second round gave useful evidence of policy change across both seeds. It did not improve the primary criterion, and terminal TD error roughly doubled even though nonterminal error changed much less. Additional passes through the same days would cost more simulator time with no validation evidence that they protect Critical timeliness. The held-out split was not generated or used.
+
+The reproduction script and artifact directory are in the repository. The full suites passed all 295 tests, 176 in Part 1 and 119 in Part 2. The three added commented tests cover trace matching, diagnostic counts, and reward-only checkpoint selection with the Critical floor intact. The implementation and baselines for dispatch were unchanged.
+
+The runner independently replayed all 128 training episodes. A separate validator process passed each of the 29 exported plans, covering the matched fixed policies, all distinct second-round validation runs, and a fresh execution of the recommended saved model on Scenario20. The fresh execution matched its recorded validation actions, rewards, priority outcomes, and workload. The study's verification log and reproduction commands are in [the artifact directory](<Part 2/results/init-study/README.md>).

@@ -5,3 +5,4 @@ __pycache__/
 /Part 2/Generated/
 /Part 2/results/*
 !/Part 2/results/evaluation/
+!/Part 2/results/init-study/

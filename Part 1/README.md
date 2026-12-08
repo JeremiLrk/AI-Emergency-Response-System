@@ -82,14 +82,14 @@ The average response time includes waiting and travel for calls that were handle
 The first command in each block runs the complete suite, including full-system tests on all three scenarios. The second command separately checks a saved Scenario 1 plan; choose Scenario 1 in the menu first if that plan has not been generated.
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s "Part 1/tests" -v
 .\.venv\Scripts\python.exe validate_plan.py "Part 1/Scenarios/Scenario1" "Part 1/results/menu/Scenario1/plan.json" --routing-policy bayesian --block-threshold .2
 ```
 
 On macOS or Linux, use:
 
 ```sh
-./.venv/bin/python -m unittest discover -s tests -v
+./.venv/bin/python -m unittest discover -s "Part 1/tests" -v
 ./.venv/bin/python validate_plan.py "Part 1/Scenarios/Scenario1" "Part 1/results/menu/Scenario1/plan.json" --routing-policy bayesian --block-threshold .2
 ```
 

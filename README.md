@@ -17,10 +17,20 @@ From the repository root, create a Python environment and install the pinned req
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m unittest discover -s tests -q
 ```
 
 In the examples below, `python` means the interpreter from that environment.
+
+## Testing
+
+Run either suite from the repository root with the environment active.
+
+```console
+python -m unittest discover -s "Part 1/tests" -q
+python -m unittest discover -s "Part 2/tests" -q
+```
+
+Part 1 covers the original scenarios and single-responder workflow. Part 2 covers skill and shift loading, team dispatch, independent team replay, reporting, the Part 2 CLI, and late admission.
 
 ## Part 1
 

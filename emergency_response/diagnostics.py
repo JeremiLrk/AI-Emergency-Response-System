@@ -286,11 +286,12 @@ class TeamReportCollector:
         self.runtime_counts["candidate_batches"] += 1
         self.runtime_counts["candidate_seconds"] += seconds
 
-    def record_allocation(self, candidates, selected, diagnostic):
+    def record_allocation(self, candidates, selected, diagnostic, *, portfolio_diagnostic=None):
         rc = self.runtime_counts
         rc["allocation_calls"] += 1
-        rc["model_build_seconds"] += diagnostic.model_build_seconds
-        rc["solver_seconds"] += diagnostic.solver_seconds
+        work = portfolio_diagnostic if portfolio_diagnostic is not None else diagnostic
+        rc["model_build_seconds"] += work.model_build_seconds
+        rc["solver_seconds"] += work.solver_seconds
         if diagnostic.lexicographic_optimal:
             rc["proven_allocations"] += 1
         elif diagnostic.status == "FEASIBLE" or diagnostic.fallback_reason == "previous_incumbent_retained":
