@@ -2,8 +2,8 @@
 
 import unittest
 
-from emergency_response.learning import FEATURE_NAMES, LinearQ
-from study_dispatch import Probe, select_checkpoints, trace_matches
+from emergency_response.learning.late_admission.learner import FEATURE_NAMES, LinearQ
+from experiments.late_admission.initialization import Probe, select_checkpoints, trace_matches
 
 
 def vector(index):

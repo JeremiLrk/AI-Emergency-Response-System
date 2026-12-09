@@ -4,9 +4,9 @@ from dataclasses import replace
 from random import Random
 import unittest
 
-from emergency_response.learning import (CompletionRewards, DispatchFeatures, FEATURE_NAMES,
+from emergency_response.learning.late_admission.learner import (CompletionRewards, DispatchFeatures, FEATURE_NAMES,
                                          LearningEpisode, LinearQ, RewardTable)
-from emergency_response.late_admission import LateAdmissionAllocator, simulate_late_admission
+from emergency_response.learning.late_admission.allocator import LateAdmissionAllocator, simulate_late_admission
 from emergency_response.models import Shift
 from fixtures import fixture, incident
 from test_team_execution import team_call, team_fixture

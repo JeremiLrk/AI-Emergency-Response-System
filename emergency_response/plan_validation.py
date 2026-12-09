@@ -12,7 +12,8 @@ from math import fsum, isfinite
 from pathlib import Path
 
 from .bayesian import infer_scenario
-from .statistics import Statistics, summarize_timeline
+from .relocation import RelocationSettings, duty_end
+from .statistics import RelocationWorkload, Statistics, summarize_relocation, summarize_timeline
 
 
 @dataclass(frozen=True)
@@ -281,8 +282,84 @@ def _replay_group(rows, incident, responders, ready, locations, shifts_by_respon
     return team, members
 
 
+@dataclass(frozen=True)
+class ReplayedRelocation:
+    row: int
+    responder_id: str
+    departure_time: float
+    path: tuple[str, ...]
+    arrival_time: float
+    travel_seconds: float
+
+
+@dataclass(frozen=True)
+class RelocationPlanValidation(PlanValidation):
+    relocations: tuple[ReplayedRelocation, ...] = ()
+    relocation_workload: RelocationWorkload | None = None
+
+
+def _relocation_rows(data, settings, nodes, responders, errors):
+    if (not isinstance(data, dict) or set(data) != {"version", "moves"} or type(data["version"]) is not int
+            or data["version"] != 1 or not isinstance(data["moves"], list)):
+        errors.append(PlanIssue(None, "relocation_schema", "Expected a version 1 relocation sidecar"))
+        return
+    times = set()
+    for index, row in enumerate(data["moves"]):
+        def reject(message):
+            errors.append(PlanIssue(index, "relocation_schema", message))
+
+        if not isinstance(row, dict) or set(row) != {
+            "responder_id", "origin", "destination", "departure_time", "path", "arrival_time"
+        }:
+            reject("Missing or unexpected relocation fields")
+            continue
+        rid, origin, destination = row["responder_id"], row["origin"], row["destination"]
+        time, arrival, path = row["departure_time"], row["arrival_time"], row["path"]
+        if (any(not isinstance(x, str) for x in (rid, origin, destination)) or rid not in responders
+                or destination not in settings.staging or origin == destination or not isinstance(path, list)
+                or len(path) < 2 or any(not isinstance(node, str) or node not in nodes for node in path)
+                or path[0] != origin or path[-1] != destination):
+            reject("Invalid responder, staging destination or route endpoints")
+            continue
+        if (any(type(x) not in (int, float) or not 0 <= x <= settings.horizon for x in (time, arrival))
+                or time >= settings.horizon or time % settings.interval or time in times or arrival <= time):
+            reject("Invalid departure, arrival or more than one relocation per tick")
+            continue
+        times.add(time)
+        yield _PlanRow(index, rid, "", tuple(path), time), arrival
+
+
+def _replay_relocation(row, stated_arrival, settings, ready, locations, last_arrival,
+                       roster, roads, beliefs, blocked_threshold, errors):
+    rid, time = row.responder_id, row.departure_time
+
+    def reject(message):
+        errors.append(PlanIssue(row.index, "relocation", message))
+
+    if time < ready[rid]:
+        return reject("Relocation overlaps another activity")
+    if row.path[0] != locations[rid]:
+        return reject("Relocation starts from an incorrect location")
+    if rid in last_arrival and time < last_arrival[rid] + settings.cooldown:
+        return reject("Relocation starts before cooldown ends")
+    travel = _path_duration(row, roads, beliefs, blocked_threshold, errors)
+    if travel is None:
+        return None
+    if not 0 < travel <= settings.max_seconds:
+        return reject("Relocation travel exceeds the configured duration")
+    arrival = _advance(time, travel)
+    if arrival != stated_arrival or arrival > settings.horizon:
+        return reject("Recorded arrival differs from the original road timeline")
+    end = settings.horizon if roster is None else duty_end(roster.get(rid, ()), time)
+    if end is None or arrival > end:
+        return reject("Relocation must fit inside a continuous duty interval")
+    ready[rid] = last_arrival[rid] = arrival
+    locations[rid] = row.path[-1]
+    return ReplayedRelocation(row.index, rid, time, row.path, arrival, travel)
+
+
 def validate_plan(scenario, plan, *, routing_policy="baseline", blocked_threshold=None,
-                  strict_deadlines=True, team_plan=False):
+                  strict_deadlines=True, team_plan=False, relocation_settings=None, relocations=None):
     """Replay a plan from original roads/responders/incidents, independently of execution.
 
     Parameters:
@@ -309,6 +386,11 @@ def validate_plan(scenario, plan, *, routing_policy="baseline", blocked_threshol
         cannot establish absence of future-aware reasoning from final output alone.
     Raises: ValueError for configuration or inconsistent original scenario input.
     """
+    if relocation_settings is not None and (not isinstance(relocation_settings, RelocationSettings)
+                                            or not team_plan or not strict_deadlines):
+        raise ValueError("Relocation replay requires strict team dispatch and relocation settings")
+    if relocation_settings is None and relocations is not None:
+        raise ValueError("Relocation sidecar requires explicit settings")
     if not isinstance(team_plan, bool):
         raise ValueError("Expected bool team_plan")
     if not isinstance(strict_deadlines, bool) or routing_policy not in {"baseline", "bayesian"}:
@@ -349,7 +431,22 @@ def validate_plan(scenario, plan, *, routing_policy="baseline", blocked_threshol
     # can release a responder for the next group without advancing the clock.
     ready = {r.id:r.time_until_available for r in scenario.responders}
     locations = {r.id:r.start_location for r in scenario.responders}
-    for rows in sorted(groups.values(), key=lambda group: (group[0].departure_time, group[0].index)):
+    timeline = [(group[0].departure_time, 0, group[0].index, group) for group in groups.values()]
+    relocation_replays, last_arrival = [], {}
+    if relocation_settings is not None:
+        if not set(relocation_settings.staging) <= nodes:
+            errors.append(PlanIssue(None, "relocation_schema", "Unknown staging node in the settings"))
+        for row, arrival in _relocation_rows(relocations, relocation_settings, nodes, responders, errors):
+            timeline.append((row.departure_time, 1, row.index, (row, arrival)))
+    for _, kind, _, activity in sorted(timeline):
+        if kind == 1:
+            row, arrival = activity
+            result = _replay_relocation(row, arrival, relocation_settings, ready, locations, last_arrival,
+                                        shifts_by_responder, roads, beliefs, blocked_threshold, errors)
+            if result is not None:
+                relocation_replays.append(result)
+            continue
+        rows = activity
         first = rows[0]
         if first.incident_id in rejected_incidents:
             continue
@@ -378,6 +475,11 @@ def validate_plan(scenario, plan, *, routing_policy="baseline", blocked_threshol
             initial_busy=tuple((r.id, r.initial_ready_at) for r in scenario.responders
                                if r.availability == "Busy"),
         )
-    return PlanValidation(valid, strict_deadlines, valid and all(team.on_time for team in teams),
-                          tuple(errors), tuple(warnings), tuple(replayed), unhandled, statistics,
-                          tuple(teams))
+    report = PlanValidation(valid, strict_deadlines, valid and all(team.on_time for team in teams),
+                            tuple(errors), tuple(warnings), tuple(replayed), unhandled, statistics,
+                            tuple(teams))
+    if relocation_settings is None:
+        return report
+    workload = summarize_relocation(statistics.workload, relocation_replays, scenario.roads) if valid else None
+    return RelocationPlanValidation(**vars(report), relocations=tuple(relocation_replays),
+                                    relocation_workload=workload)

@@ -1,0 +1,16 @@
+{
+  "routing_policy": "bayesian",
+  "blocked_threshold": 0.2,
+  "traffic_policy": "hmm-bounded",
+  "max_extra_fraction": 0.05,
+  "min_exposure_reduction": 0.1,
+  "deterministic_work_limit": 1.0,
+  "ortools_version": "9.15.6755",
+  "optional_work_limit": 0.03,
+  "allocator": "learned",
+  "scenario": "Scenario19",
+  "assignment_part": 2,
+  "scenario_directory": "../../../../../../../../Generated/InitStudy/Scenario19",
+  "team_plan": true,
+  "strict_deadlines": false
+}

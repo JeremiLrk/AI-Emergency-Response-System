@@ -97,8 +97,8 @@ HMM bounded routing changed suggested routes for seven pairs of locations in Sce
 The allocation comparison contains 12 runs. The traffic-policy comparison contains 36 runs, covering all scenarios, both allocators and both deadline modes. Reproduce them with:
 
 ```console
-python benchmark.py --block-threshold .2
-python benchmark_traffic.py --block-threshold .2 --max-extra-fraction .05 --min-exposure-reduction .10
+python -m experiments.benchmarks.allocation --block-threshold .2
+python -m experiments.benchmarks.traffic --block-threshold .2 --max-extra-fraction .05 --min-exposure-reduction .10
 ```
 
 Detailed results are saved in [allocation_comparison.json](results/allocation_comparison.json), [traffic_comparison.json](results/traffic_comparison.json) and [plan_export_validation.json](results/plan_export_validation.json). Generated plans and statistics are under `results/menu/` and `results/plans/`.

@@ -232,8 +232,15 @@ def _team_statistics_lines(statistics, report):
     return lines
 
 
+def make_relocations(result):
+    return {"version": 1, "moves": [{
+        "responder_id": move.responder_id, "origin": move.path[0], "destination": move.path[-1],
+        "departure_time": move.departure_time, "path": list(move.path), "arrival_time": move.arrival_time,
+    } for move in result.relocations]}
+
+
 def write_outputs(scenario, result, output_directory, *, routing_policy="baseline",
-                  blocked_threshold=None, configuration=None, team_plan=False):
+                  blocked_threshold=None, configuration=None, team_plan=False, relocation_settings=None):
     """Validate and export one existing final run without recomputing its decisions.
 
     Parameters:
@@ -256,9 +263,12 @@ def write_outputs(scenario, result, output_directory, *, routing_policy="baselin
         OSError for inaccessible output. No invalid plan is deliberately published.
     """
     plan = make_plan(result)
+    sidecar = make_relocations(result) if relocation_settings is not None else None
+    if sidecar is None and getattr(result, "relocations", ()):
+        raise ValueError("Relocation commitments require explicit export settings")
     validation = validate_plan(scenario,plan,routing_policy=routing_policy,
         blocked_threshold=blocked_threshold,strict_deadlines=result.strict_deadlines,
-        team_plan=team_plan)
+        team_plan=team_plan, relocation_settings=relocation_settings, relocations=sidecar)
     if not validation.valid:
         details = "; ".join(f"row {e.row}: {e.code}: {e.message}" for e in validation.errors)
         raise ValueError("Export rejected by independent validation: "+details)
@@ -292,12 +302,23 @@ def write_outputs(scenario, result, output_directory, *, routing_policy="baselin
                     team_plan=team_plan, routing_policy=routing_policy,
                     blocked_threshold=blocked_threshold, strict_deadlines=result.strict_deadlines)
     plan_text = json.dumps(plan,indent=2,allow_nan=False)+"\n"
+    if relocation_settings is not None:
+        from .statistics import summarize_relocation
+        workload = summarize_relocation(statistics.workload, result.relocations, scenario.roads)
+        if validation.relocation_workload != workload:
+            raise ValueError("Relocation workload disagrees with independent replay")
+        settings["relocation"] = asdict(relocation_settings)
     config_text = json.dumps(settings, indent=2, allow_nan=False) + "\n"
     statistics_text = render_statistics(
         statistics, validation, configuration=settings, incidents=scenario.incidents,
         explanations=result.unhandled_explanations, team_report=result.team_report,
     )
+    if relocation_settings is not None:
+        statistics_text += "\nRelocation workload\n" + json.dumps(asdict(workload), indent=2, allow_nan=False) + "\n"
     destination.mkdir(parents=True,exist_ok=True)
+    if sidecar is not None:
+        (destination / "relocations.json").write_text(json.dumps(sidecar, indent=2, allow_nan=False) + "\n",
+                                                      encoding="utf-8")
     plan_path, statistics_path, config_path = (destination / name for name in
                                                ("plan.json", "statistics.txt", "config.json"))
     plan_path.write_text(plan_text,encoding="utf-8")

@@ -1,0 +1,240 @@
+{
+  "source": {
+    "emergency_response/__init__.py": "1a9bd49cf5d712a224dd5b6d24e44aec79719f64445ce6bbfbce0c65a9868d13",
+    "emergency_response/allocation.py": "49ecb0c53caab8a24f1b879728e23b75d46a65db14eeb91c665a708b94d03f10",
+    "emergency_response/baseline.py": "8609f063ab6e7091f28ee648acaeb5ec049580f35112b97a32f94300a9d865cf",
+    "emergency_response/bayesian.py": "704ba2b18e7f5e09cd7c753c9c7106dd7d6b3b6f4b15a17e0aeb00d9d925876b",
+    "emergency_response/cli_menu.py": "fac0736eea27591a24ce14ddee76b22eeb83ece374a29ea5c15a78751ee7823c",
+    "emergency_response/diagnostics.py": "746fdee172933cc5236adfea99b06cbf63616c0b23920b5148dd315220d831e8",
+    "emergency_response/graph.py": "842531a000e24c1151264d1f7a74ab508b2278a5f57a5dd62ea230ac1d71fc3b",
+    "emergency_response/hmm.py": "89c2b7cb0ff7ca5c00ac11f4233581d22239f21983fb6e49f92b1717d9150c32",
+    "emergency_response/learning/late_admission/__init__.py": "b08a93e8e2b0e57710c34917524235b15c55831890fecad474618b3648dc8596",
+    "emergency_response/learning/late_admission/allocator.py": "8b585e02f59a500f7db5e53f28d83b4eb179343cbbcffbbda4983523577ec935",
+    "emergency_response/learning/late_admission/learner.py": "2eb7822c710ef4ec498e84a833f23520d4a4a5d62f7a8d08e9167b6d2a879744",
+    "emergency_response/learning/late_admission/training.py": "493396b4336f2cd3e0e33104dd4e5fedbdecc88ce009f5e749f3fe1834d7919b",
+    "emergency_response/learning/late_admission/validation_cache.py": "1760c412c7281b42ed822920837a40c52254fa3f330bd282b678c3bf949a24e7",
+    "emergency_response/loaders.py": "e531e05f9035638cfdffdd57ab095a08a0a30ac8711e2d0e4ba93b5546e0cb87",
+    "emergency_response/models.py": "ea9c215a128133189dd39062ba6f71d28d925cc47a8ddac4e166fc63f4833f36",
+    "emergency_response/outputs.py": "34c2341e30728ac4ef7fca40cc8726e4a181f8b639a882bdff19277327b940f0",
+    "emergency_response/plan_validation.py": "bb64b0a196fed5375dbd6eb3df10a99a56cdd28b01bd1918ac6d628af067a3d2",
+    "emergency_response/project_paths.py": "0279ce76eeb06e63e32a10ab99b9056fd8b6a22b69cee35a2416022bede2f2ba",
+    "emergency_response/risk_routing.py": "97a915aa8e876a9729050ac9226fce95f3bd4b18cdef878a8b586ee218ed71a6",
+    "emergency_response/routing.py": "59a7adffd61759205016faac43129c5d258000b5752662e992de12f2fef669c5",
+    "emergency_response/scripted.py": "e56140ed219b8ae7da4836756b03bf786978f1c87b77c939ed0e7231e3d366e9",
+    "emergency_response/search.py": "4413a8c45a7159f747d2cb5179f4230c755ad14935ef931ed31d25ed46dd2c6a",
+    "emergency_response/simulation.py": "5970f5235b663679394a1d4ff08339e15da4ee146ec9beacb015a3f7353c823f",
+    "emergency_response/simulation_models.py": "5191701b0af3d45e345c9005bf57de7c48757982ea65a291f84e84c39b64dad2",
+    "emergency_response/statistics.py": "f2211fa27c4d9d56e17edb6591a27ecb09c8a94744d381dfb78737610ef91598",
+    "emergency_response/team_generation.py": "51ec3082c800b059f8b3c58bfc0a8836528b6b9a031828214bd17312e358f0e7",
+    "emergency_response/traffic_routing.py": "4ade8cde39ee1743b03c4bb03b987a0a60f39bdcb7000aa423e2f0970bfb500c",
+    "experiments/late_admission/catalog.py": "aec7ce15cc6279974ab3dd34f838b0bf6e68dd819a928b26b8f42a57ee14f23e",
+    "experiments/late_admission/common.py": "d06ac43995e05072e7600b15fd223dfbaeb9a3fba1b595cb2820b4a4321c7a06",
+    "experiments/late_admission/evaluation.py": "486610187e4b6b50212502f1d714cb325e12f077c156d269fe8fe22c29e446ce",
+    "experiments/late_admission/fits.py": "57f9b95701e75c1c67812bdf7b234efadaf69e44789edfb1b7627a7eb3583359",
+    "Part 2/Generator/city/city_graph.json": "5dfa6c8ee89f4d44d369487f02c4239c9cd5a72a4ea1f036e1ed0e789e32b264",
+    "Part 2/Generator/city/observed_traffic.csv": "dc316df7fa68c3fc2199422665a79fccc295df72db20c7187bfe8b09b127cacd",
+    "Part 2/Generator/city/responders.csv": "cb6351f2060c7a9edb12f528467ffe1fd557a46779739ece6939c9f72bae4602",
+    "Part 2/Generator/city/road_probabilities.json": "638912c0b3dc5b4f3a10fd5ff41ab10fc5317e952505f5c5dd8f1b04e2903cb1",
+    "Part 2/Generator/city/road_reports.csv": "7d0566e9f96a90eea362f04a88db666afcc8c837bd78b481ecc5b962a09262df",
+    "Part 2/Generator/city/shifts.csv": "b82fc7dc848ac100e0a1f1d1a4e5103a35803714baeb0c912560e1158dea9973",
+    "Part 2/Generator/city/traffic_probabilities.json": "db99102164c7aadaa44ee32bff34e0ed2e79d6f8d416a13cc400648d87f1d5cc",
+    "Part 2/Generator/demand_process.py": "2cfca4f825bc0d7055f8c63ede23a11ef2d35be5807c8c971e41492930641a96",
+    "Part 2/Generator/incident_generator.py": "ef7de6ae42e401c31afaa07a660f6741d0857407fdac7c9c7f3106228ccfc931"
+  },
+  "models": {
+    "alpha.0005-d32-r2-s31": {
+      "files": {
+        "model.json": "de1598aa5e40e0b4538f7c5732c28bfcbce733216452556fea61e2f7df4b9536",
+        "reward_best_model.json": "17d91899aa3de56a36a0502f4ce1ee423a47d3c2695783a5a47d2f08dcb6587d",
+        "training.json": "a49bedfb5854c1a5cd80cd72536e9e6bdccb5a581ff7cba05e3716207e454af2"
+      },
+      "checkpoints": [
+        "bec08e8216c3b485eb80920e8ff23b17961a2c7391c5139e714eb8ae1bb086d8",
+        "5182aaf5b4a0145b4ab53a9f317f4235ca4b18b6cc3f6d6b0a3e04aa389085cb"
+      ]
+    },
+    "alpha.001-d32-r2-s31": {
+      "files": {
+        "model.json": "470f4c8922b7eb9c5bc32697b26917863a0796ba565b17f1c1ffff1a07a678af",
+        "reward_best_model.json": "4ce4f7e7b3d063f9dc1b7c0e63e43be1b40643d13f1385514c928453431eb7cd",
+        "training.json": "2181ce0aa8d56a3b3c63f946b748f8e199b4fa4a2a95e5dacb4a9f50aae2ff6f"
+      },
+      "checkpoints": [
+        "0a6d645f37bd53ab0e4574c743a1c522dcfff1254753830af9a6229a788dce2f",
+        "e94f76d7fcfb716deaf18e3502f853ab5a059c7fb954b7b3a0735f53ac8f4e09"
+      ]
+    },
+    "d16-r4-s31-e.35-.35": {
+      "files": {
+        "model.json": "681864ea60b8969dbceb1a14dfb33595acbb4b2e4a6500dfee997171091df45d",
+        "reward_best_model.json": "e49c344ccf40ed2c0a812023b5821449fff4b6f6b722da05b551571fe81d354c",
+        "training.json": "3ed0219fa8cdb3c2585ef527c56bac4bb8c5135d657a7164a441a35c8d6901da"
+      },
+      "checkpoints": [
+        "626ceb4c905cfde07ec527e8dcc061b50c65c51c2293808df0c258f34f581742",
+        "f4b44873c3fe3c11c6e654b83ded7afe9deb253e219dd613e6f2db0b9cb62376"
+      ]
+    },
+    "d32-r2-s31-e.35-.10": {
+      "files": {
+        "model.json": "90f7143e214ec313659f74249dd52649f7514140bddafd06ae6729b4aca77271",
+        "reward_best_model.json": "b6ad7580b23536ca39e3ab1a5d70b9a4f63826e42ae12ffafc958c1786db2183",
+        "training.json": "5b5175ad107a0fb9fba9f1c2918b78b00e006fbeea3ebe38bdb3944575ced175"
+      },
+      "checkpoints": [
+        "af2fff08ba1e326346d67fdb1629002edc8f5e1a0b2a86aef3b21735e90c048d",
+        "d230138aa48b79191b8d528c6bd69f428bfcec708dae9367efec415bf094aa12"
+      ]
+    },
+    "d32-r2-s31-e.35-.35": {
+      "files": {
+        "model.json": "2ec63a436b4785b71accf3d1562d6f09b1ef4208d238a4baabbfb029c9f7182c",
+        "reward_best_model.json": "c4172bec937e2a69b65825395406a81d64724b870310dcb77e6476b119fca46b",
+        "training.json": "0977c5b0ecddf98b886e9265972462eff6ac55e1888750ec64d528f8e0a01943"
+      },
+      "checkpoints": [
+        "bfb769591097b98270a75eeb1b657c39f4030234be8f5f19a6dfb6e1bd75b839",
+        "deea7c8e75b2ac89438b447054133c80c2e9eb568a1e0478c372e78e1108ebe4"
+      ]
+    },
+    "d32-r2-s31-e.50-.05": {
+      "files": {
+        "model.json": "54f39641ad1670a303a732f054440047ac06ac2c1473da47e8e93d6198c907d2",
+        "reward_best_model.json": "cda6c6b8f4f644774225c90d872dea579bdba35b2f7b9da08e798644692bbcb6",
+        "training.json": "a9d80bdeaa78a2cb93831ac66a76e9cb987a6621b42fe33b75a21d6629123cdd"
+      },
+      "checkpoints": [
+        "b58495ede360fa3f4f17443e61b7b88f8bfee3f18accf5b0985a1e52d8969a8a",
+        "19ea9ffaafe68b193c22fb51bb31694bf7ba07d40fa862e88710a8e4b041e728"
+      ]
+    },
+    "d32-r2-s31-e.55-.15": {
+      "files": {
+        "model.json": "8adb62a5d2ccd1009fc9032ff27eba80f9c6ad11901aa6a8ee86ebbf8a7cab2f",
+        "reward_best_model.json": "3a3d0562a52eadf7a33894f13d8a99c63f044c06041b3beab2e595b902260322",
+        "training.json": "911b39884f2d026daa0e1070d9ca3cf3388f0201c8693b17776aac5073d6b93e"
+      },
+      "checkpoints": [
+        "eb25abe04d5e85998261318c5643e83acee9bd139ca04e8d6bc648fe9935d121",
+        "5745c06e3ba734490e558c7cbe9469f17becabf164186044e1d9a0789e7aed69"
+      ]
+    },
+    "d64-r1-s31-e.35-.35": {
+      "files": {
+        "model.json": "97e055c96992331b593ed699855a2ef2477fe747914f6fe2c386e8d55425baa5",
+        "reward_best_model.json": "e9d449b2d4136091bd2c5b48446383f32c6c18991ea7666bc3a253db48e0a8b6",
+        "training.json": "4e559ab9cb591506bc52f985696e184a5653e0b4708a7b83d5ac7519df6312c3"
+      },
+      "checkpoints": [
+        "e286378be7cb52d452cde37154f5346b5d7e40b907f0df66a8e2449b42969c27",
+        "4315d7be9325aca0448465d62b006c3c5c8e15c01556f784b618885657ba8077"
+      ]
+    },
+    "d96-r1-s31-e.35-.35": {
+      "files": {
+        "model.json": "5201ba7f6bc59e89f9fa8ae910be8d0b27a173c3ec4cb17d16aa0b42e5b86c56",
+        "reward_best_model.json": "917172fa662035f153dc022b2e44db05ed0a7cb2dc3626792793e1da12f5d706",
+        "training.json": "6ff42f923a36e831aaabce787202f887e04012c8f1e94649bdec39b6383c6319"
+      },
+      "checkpoints": [
+        "bc62c49bbf32d52a7d66758ea5cb75831aa567a084684b5c6de3688fa5165c4d",
+        "0a07049f0e4645ce517e79b964a6e7851a3efe6182cf8070badd9ab40cabae50"
+      ]
+    },
+    "reward-critical24": {
+      "files": {
+        "model.json": "1b6397da810ab195e100f8c438debbbb783be2dc40a37832065ef05a3b321441",
+        "reward_best_model.json": "c004ae8d0c32ed1e336d712343f14457b82d04f55bf0da000910af5043eaca70",
+        "training.json": "34f2924f2a5ee6b460fc778b3cedf26ad8abd1b6ef1c197a91e0bb1247614b99"
+      },
+      "checkpoints": [
+        "d9cc508ed17e2ea204d85afe2eaa8d4e179c99697698e95e08dfa41bfccd7279",
+        "ab7a958fedcec4c732e6bcddb651c8fdf53950331c21f221cc0e037a9029a27f"
+      ]
+    },
+    "reward-critical36": {
+      "files": {
+        "model.json": "467a172124039e28d53181e338744a22310ba79661afcbf2f0420ec40fafad9d",
+        "reward_best_model.json": "f4f4e33fd5204af7947bbce01e9e84bb17b4ad061a33b42e12d9078941847e29",
+        "training.json": "306782a569d0ced037add3c8924f30a5c626b0abfa36df58594d9152e48af990"
+      },
+      "checkpoints": [
+        "cdaa2c5602067f461e0d0c57a05676df45431c7d162928c933472e8495dc0bab",
+        "cdaa2c5602067f461e0d0c57a05676df45431c7d162928c933472e8495dc0bab"
+      ]
+    },
+    "reward-critical36-s57": {
+      "files": {
+        "model.json": "1a50b45bfbb8acdfd347c7db318670a52664060d943865c25742edd455b1ecc9",
+        "reward_best_model.json": "f32124c98e97544d550b8843815526a6db430e639d3665a8885e9d25ebd84608",
+        "training.json": "20cc9bb6a2122e15e834e4e1dc4e31f50e54e5959ffc87307d3e946fa6dcdf43"
+      },
+      "checkpoints": [
+        "cf22fcc5ce587ff4cba64973b8380f4a596a64767078ea88492cf2002d29159e",
+        "cf22fcc5ce587ff4cba64973b8380f4a596a64767078ea88492cf2002d29159e"
+      ]
+    },
+    "reward-critical36-s83": {
+      "files": {
+        "model.json": "02e985a8c3539e43000e5ff0fbbc7c988bdd45d96c4529809e8b816eea38870c",
+        "reward_best_model.json": "c4e553b9bc63f241c3f03a9fdc959a36537eb036010776c43225f7985cef3516",
+        "training.json": "1fb701b5a64134c832306ad2362ac95c45225a84edec4f965c8dbacbcfce9f79"
+      },
+      "checkpoints": [
+        "fac89b4210061b79038819569dcc142dc0a724c5e26d5b8f534e9f6bf8d08113",
+        "53af30e00370e471c7f9199bbcf94d7e57d84d95a121df9c1a37c5d1d34abbed"
+      ]
+    }
+  },
+  "reports": {
+    "experiment1_training_data": {
+      "files": {
+        "summaries/experiment1_training_data.csv": "41febceb1e34f1794cf58fb1002ba374b576def728aa99f2cb3b9df022147814"
+      }
+    },
+    "experiment2_exploration": {
+      "files": {
+        "summaries/experiment2_exploration.csv": "025a0eb944993374dfa3e6976e63f10ae39cc54aea675ab8c36f314e9b42f9ac"
+      }
+    },
+    "experiment3_learning_rate": {
+      "files": {
+        "summaries/experiment3_learning_rate.csv": "49792100474057426d695068e5bf1ba8642979687868d5d501993a76d002359a"
+      }
+    },
+    "experiment4_rewards": {
+      "files": {
+        "summaries/experiment4_rewards.csv": "9894c87a450e1ed71d9c5c557bbd2226a7b92b059714942da4d45093d6fa8eb5"
+      }
+    },
+    "experiment5_learner_seeds": {
+      "files": {
+        "summaries/experiment5_learner_seeds.csv": "c1988aa6c5c77905d0e156654ab43d39d1672330974b84346a284bc2073caf6b"
+      }
+    },
+    "experiment6_policy_comparison": {
+      "files": {
+        "summaries/experiment6_policy_comparison.csv": "7671ea805e642f7fea91ef8c2bce0eda055e3fafdd0171cfcbb575ad88ac71e3",
+        "details/experiment6_policy_comparison/experiment6_optional_decisions.csv": "01bb9418221d1418446cc35a70d88d14847a55497d2075dddea7ef8e82de3fd4",
+        "details/experiment6_policy_comparison/experiment6_paired_differences.csv": "67f5f01078d61f2edbc0ddbe347a1bb82a272526f9d51220a45ea030610ac47a",
+        "details/experiment6_policy_comparison/experiment6_per_day.csv": "72b5ba76d26539a7ef94b32d77d5b47f5c2185c10d055fe689aad806de5e8cd3",
+        "details/experiment6_policy_comparison/experiment6_priority.csv": "3c8fc94d7e3791551e176145c89f7c2e90f9df111394ffaace192e291d813fec",
+        "details/experiment6_policy_comparison/experiment6_variability.csv": "3f7ec48b0333e696391eb90b75abd0735995a667411585a9c4fbcbdcfc3cc2a5",
+        "details/experiment6_policy_comparison/experiment6_workload.csv": "3a2f0a7ddc797863775581db0945d31ef50fc8f385ecb95b4e08043bac33e238"
+      }
+    },
+    "experiment7_generalization": {
+      "files": {
+        "summaries/experiment7_generalization.csv": "86572d01b1a1188fb223ff12e11d6759bfadbc2826ec2443849d709bce2da331",
+        "details/experiment7_generalization/experiment7_optional_decisions.csv": "f57cdd5073ee5b2d1d78a7f8069b8345c10782c624fba4f266c130cb840e57fb",
+        "details/experiment7_generalization/experiment7_paired_differences.csv": "0ad15cfbd2aae095404428814f53d422ea8703baed32d5f1078451e5029f184a",
+        "details/experiment7_generalization/experiment7_per_day.csv": "c8c4674356d9a20bb225c08e1fa8ee6447c9058609bb5ef50cd6618e012b46e5",
+        "details/experiment7_generalization/experiment7_per_seed.csv": "409840c4a462e37cc41bb44888d11e0891d1d018de06022deec0a63f592cd0dd",
+        "details/experiment7_generalization/experiment7_priority.csv": "cf4a4944fe20ad05258b5285e8320a54aa9a76623c128b8373b9fb2c526126bf",
+        "details/experiment7_generalization/experiment7_variability.csv": "faa14ae7e60b1481a8d1bf2bf054a6a3ac58ed03891866f14b9e0385a69c51d1",
+        "details/experiment7_generalization/experiment7_workload.csv": "19f4d6f3d7e780dbda90ffd275dcdf7f6bd24e7ce0eb5d60b1fa3e55ecd06214",
+        "details/experiment7_generalization/stream-audit.json": "e85a71ed7cf7509de29e35f92602110041e8cfaea436ac6ec016427ffb59cc04"
+      }
+    }
+  }
+}

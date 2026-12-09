@@ -1,12 +1,24 @@
 __pycache__/
 *.py[cod]
 .venv/
+.idea/
+.pytest_cache/
+*.prof
+
 /Part 1/results/runs/
 /Part 2/Generated/
-#/Part 2/results/*
-!/Part 2/results/evaluation/
-!/Part 2/results/init-study/
-/Part 2/results/experiments/.workflow.lock
-/Part 2/results/experiments/**/logs/
-/Part 2/results/experiments/**/raw/
-/Part 2/results/experiments/**/evaluation.json
+/Part 2/results/*
+!/Part 2/results/late_admission/
+/Part 2/results/late_admission/.workflow.lock
+/Part 2/results/late_admission/reproductions/
+/Part 2/results/late_admission/details/launcher-logs/
+/Part 2/results/late_admission/details/experiment*/logs/
+/Part 2/results/late_admission/details/experiment*/raw/
+/Part 2/results/late_admission/details/experiment*/evaluation.json
+
+.venv-relocation/
+!/Part 2/results/relocation/
+/Part 2/results/relocation/.workflow.lock
+/Part 2/results/relocation/reproductions/
+/Part 2/results/relocation/details/launcher-logs/
+/Part 2/results/relocation/details/**/plans/

@@ -152,3 +152,26 @@ def summarize(result: SimulationResult) -> Statistics:
         {view.incident.id: view.arrival_time for view in result.incidents if view.status == "completed"},
         result.assignments, shifts=result.shifts, initial_busy=result.initial_busy,
     )
+
+@dataclass(frozen=True)
+class RelocationWorkload:
+    moves: int
+    relocation_seconds: float
+    relocation_distance: float
+    incident_seconds: float
+    total_occupied_seconds: float
+    occupied_on_duty_seconds: float | None
+    utilization_percent: float | None
+
+
+def summarize_relocation(emergency, moves, roads):
+    """Combine valid on-duty trips with the unchanged emergency workload."""
+    durations = fsum(move.arrival_time - move.departure_time for move in moves)
+    distances = {road.key: road.distance for road in roads}
+    distance = fsum(distances[a, b] for move in moves for a, b in zip(move.path, move.path[1:]))
+    duty = emergency.occupied_on_duty_seconds
+    combined = None if duty is None else duty + durations
+    scheduled = emergency.scheduled_seconds
+    return RelocationWorkload(len(moves), durations, distance, emergency.occupied_seconds,
+                              emergency.occupied_seconds + durations, combined,
+                              100 * combined / scheduled if scheduled else None)

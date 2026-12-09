@@ -6,6 +6,7 @@ from pathlib import Path
 
 from emergency_response.loaders import load_scenario
 from emergency_response.plan_validation import load_plan, validate_plan
+from emergency_response.relocation import RelocationSettings
 
 
 def main():
@@ -30,6 +31,7 @@ def main():
     parser.add_argument("--allow-late",action="store_true")
     args=parser.parse_args()
     try:
+        settings = sidecar = None
         if args.config is None:
             if args.scenario is None or args.plan is None:
                 parser.error("Provide scenario and plan paths, or --config")
@@ -54,9 +56,12 @@ def main():
             cutoff = saved.get("blocked_threshold")
             directory = args.scenario or args.config.parent / reference
             plan_path = args.plan or args.config.with_name("plan.json")
+            if "relocation" in saved:
+                settings = RelocationSettings(**saved["relocation"])
+                sidecar = load_plan(args.config.with_name("relocations.json"))
         report = validate_plan(load_scenario(directory, part2=part2), load_plan(plan_path),
                                routing_policy=routing, blocked_threshold=cutoff,
-                               strict_deadlines=strict, team_plan=part2)
+                               strict_deadlines=strict, team_plan=part2, relocation_settings=settings, relocations=sidecar)
     except (OSError,ValueError,TypeError) as error:
         parser.error(str(error))
     print(json.dumps(asdict(report),indent=2,allow_nan=False))

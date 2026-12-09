@@ -10,9 +10,9 @@ from unittest.mock import patch
 
 from emergency_response.bayesian import infer_scenario
 from emergency_response.hmm import infer_traffic
-from emergency_response.learning import FEATURE_NAMES, FEATURE_SCALES, FEATURE_VERSION, LinearQ, RewardTable
+from emergency_response.learning.late_admission.learner import FEATURE_NAMES, FEATURE_SCALES, FEATURE_VERSION, LinearQ, RewardTable
 from emergency_response.risk_routing import build_bayesian_graph
-from train_dispatch import (Day, ROUTING, SOLVER, checkpoint_key, evaluate_days, frozen_evaluator,
+from emergency_response.learning.late_admission.training import (Day, ROUTING, SOLVER, checkpoint_key, evaluate_days, frozen_evaluator,
                             load_checkpoint, load_splits, reward_key, totals, train, validate_plan, write_json)
 from fixtures import fixture, incident
 
@@ -24,7 +24,7 @@ class RunnerTests(unittest.TestCase):
         revised_roads = (replace(second.roads[0], distance=12), *second.roads[1:])
         revised = replace(second, roads=revised_roads)
         cities = {}
-        with patch("train_dispatch.load_scenario", side_effect=[first, second, revised]):
+        with patch("emergency_response.learning.late_admission.training.load_scenario", side_effect=[first, second, revised]):
             a, b, changed = [Day.load(Path(name), cities=cities) for name in ("Day1", "Day2", "Day3")]
         self.assertIs(a.graph, b.graph)
         self.assertIs(a._router(), b._router())
@@ -42,8 +42,8 @@ class RunnerTests(unittest.TestCase):
         learner, rewards = LinearQ(), RewardTable()
         with frozen_evaluator(days, 1, checkpoints=True) as evaluate:
             baseline = evaluate(days, learner, rewards, .03, policies=("preserve",))
-            with (patch("train_dispatch.run_day", side_effect=AssertionError("same actions")),
-                  patch("train_dispatch.validate_plan", wraps=validate_plan) as replay):
+            with (patch("emergency_response.learning.late_admission.training.run_day", side_effect=AssertionError("same actions")),
+                  patch("emergency_response.learning.late_admission.training.validate_plan", wraps=validate_plan) as replay):
                 matched = evaluate(days, learner, rewards, .03, policies=("learned",))
                 replay.assert_called_once()
             self.assertEqual(matched[0]["reward"], baseline[0]["reward"])
@@ -70,8 +70,8 @@ class RunnerTests(unittest.TestCase):
             with frozen_evaluator(days, 1, checkpoints=True, validation_cache=directory) as evaluate:
                 original, = evaluate(days, learner, rewards, .03, policies=("preserve",))
             with (frozen_evaluator(days, 1, checkpoints=True, validation_cache=directory) as evaluate,
-                  patch("train_dispatch.run_day", side_effect=AssertionError("identical baseline")),
-                  patch("train_dispatch.validate_plan", wraps=validate_plan) as replay):
+                  patch("emergency_response.learning.late_admission.training.run_day", side_effect=AssertionError("identical baseline")),
+                  patch("emergency_response.learning.late_admission.training.validate_plan", wraps=validate_plan) as replay):
                 matched, = evaluate(days, learner, rewards, .03, policies=("preserve",))
                 replay.assert_called_once()
                 with self.assertRaisesRegex(AssertionError, "identical baseline"):
@@ -154,9 +154,9 @@ class RunnerTests(unittest.TestCase):
                                    epsilon_start=.20, epsilon_end=.05, random_ties=False, optional_initial_q=.05)
             splits = {"training": ["day"], "validation": ["validation"]}
             with (
-                patch("train_dispatch.load_splits", return_value=splits),
-                patch("train_dispatch.Day.load"),
-                patch("train_dispatch.run_day", side_effect=step),
+                patch("emergency_response.learning.late_admission.training.load_splits", return_value=splits),
+                patch("emergency_response.learning.late_admission.training.Day.load"),
+                patch("emergency_response.learning.late_admission.training.run_day", side_effect=step),
                 patch("builtins.print"),
             ):
                 train(args, evaluate_validation=evaluate)

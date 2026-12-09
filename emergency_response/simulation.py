@@ -18,6 +18,7 @@ from .diagnostics import (DecisionEvidence, TeamReportCollector, explain_unhandl
                           on_duty_skills, record_check)
 from .graph import Graph
 from .models import Scenario
+from .relocation import RelocationRecord
 from .search import ucs
 from .simulation_models import (AssignmentRequest, AssignmentRecord, Candidate,
     DecisionSnapshot, IncidentView, ResponderView, SimulationEvent, SimulationResult,
@@ -216,6 +217,13 @@ class _ActiveTeam:
     skills_on_scene: set[str] = field(default_factory=set)
 
 
+@dataclass(frozen=True)
+class RelocationResult(SimulationResult):
+    """The original emergency result with optional relocation commitments."""
+
+    relocations: tuple[RelocationRecord, ...] = ()
+
+
 class _Simulator:
     """Private single-run controller; use simulate() as the public entry point.
 
@@ -226,7 +234,8 @@ class _Simulator:
 
     def __init__(self, scenario, graph, dispatcher, strict_deadlines, decision_times,
                  route_planner=None, record_diagnostics=True, *, team_mode=False, reporting="report",
-                 prefer_on_time_routes=False, on_time_candidates_only=False, episode_observer=None):
+                 prefer_on_time_routes=False, on_time_candidates_only=False, episode_observer=None,
+                 relocation=None):
         """Create isolated engine state and a private copy of the routing graph.
 
         Parameters:
@@ -258,6 +267,11 @@ class _Simulator:
         self.prefer_on_time_routes = prefer_on_time_routes
         self.on_time_candidates_only = on_time_candidates_only
         self.episode_observer = episode_observer
+        if relocation is not None and (not team_mode or not strict_deadlines):
+            raise ValueError("Relocation requires strict team dispatch")
+        self.relocation = relocation
+        self.relocations = []
+        self.active_relocations = {}
         if team_mode and reporting not in ("summary", "report"):
             raise ValueError("Team reporting must be 'summary' or 'report'")
         self.team_reports = TeamReportCollector(scenario, reporting) if team_mode else None
@@ -307,6 +321,10 @@ class _Simulator:
             self.uncapped_team_routes = lru_cache(maxsize=8192)(
                 partial(_checked_traffic_route, self.graph, route_planner, budget=None))
         self._schedule(0, "start", None)
+        if relocation is not None:
+            relocation.bind(self.graph, scenario.nodes, scenario.shifts)
+            for tick in range(0, relocation.settings.horizon, relocation.settings.interval):
+                self._schedule(tick, "relocation_tick", None)
         for responder in scenario.responders:
             if responder.id in self.responders or responder.start_location not in nodes:
                 raise ValueError("Invalid responder ID/location")
@@ -394,6 +412,12 @@ class _Simulator:
             self._member_arrived(entity)
         elif kind == "completion":
             self._complete_team(entity)
+        elif kind == "relocation_arrival":
+            move = self.active_relocations.pop(entity)
+            state = self.responders[entity]
+            state.view = replace(state.view, status="available", location=move.route.nodes[-1])
+            self.relocation.last_arrival[entity] = self.now
+            self._event("relocation_arrival", entity, message=move.route.nodes[-1])
         else:
             raise ValueError(f"Unknown internal event: {kind}")
 
@@ -435,6 +459,27 @@ class _Simulator:
         self._event("completion", view.responder_id, incident_id)
         if self.episode_observer is not None:
             self.episode_observer.completed(view.incident.priority, view.deadline_result == "met")
+        if self.relocation is not None and self.relocation.observer is not None:
+            self.relocation.observer.completed(view.incident.priority, view.deadline_result == "met", team.records)
+
+    def _relocate(self):
+        routes = _CandidateRoutes(self.graph, self.now, True, self.route_planner)
+        move = self.relocation.decide(self._snapshot(), routes.route_to, self.active_relocations.values())
+        if move is None:
+            return False
+        state = self.responders[move.responder_id]
+        _check_route(self.graph, move.route, state.view.location, move.route.nodes[-1])
+        arrival = _add_time(self.now, move.route.seconds)
+        if arrival != move.arrival_time or not state.view.can_dispatch:
+            raise RuntimeError("Relocation option changed before commitment")
+        state.view = replace(state.view, status="relocating", location=None, available_at=arrival)
+        self.active_relocations[move.responder_id] = move
+        self.relocations.append(move)
+        self._event("relocation_departure", move.responder_id, message=move.route.nodes[-1])
+        self._schedule(arrival, "relocation_arrival", move.responder_id)
+        if self.relocation.observer is not None:
+            self.relocation.observer.departed(move)
+        return True
 
     def _snapshot(self, checks=None):
         """Build an immutable current-time decision view and immediate UCS candidates.
@@ -644,18 +689,31 @@ class _Simulator:
             if kind == "deadline" and self.revealed[entity].deadline_result != "not_due":
                 heappop(self.queue)
                 continue
+            previous_time = self.now
             self.now = time
             deadlines = set()
+            relocation_due = operational = False
             while True:
                 # This loop also drains arrival->completion chains of zero duration.
                 shift_only = True
+                had_operational_event = False
                 while self.queue and self.queue[0][0] == self.now:
                     _, _, kind, entity = heappop(self.queue)
+                    # A relocation tick alone must never retry emergency allocation.
+                    if kind == "relocation_tick":
+                        relocation_due = True
+                        continue
+                    if (not operational and kind == "deadline"
+                            and self.revealed[entity].deadline_result != "not_due"):
+                        continue  # Preserve the original leading obsolete-deadline skip.
+                    had_operational_event = operational = True
                     shift_only = shift_only and kind == "shift_boundary"
                     if kind == "deadline":
                         deadlines.add(entity)
                     else:
                         self._apply(kind, entity)
+                if not had_operational_event:
+                    break
                 # Boundaries still update duty and the event log when we skip a decision.
                 if shift_only and (
                     not any(view.status == "pending" for view in self.revealed.values())
@@ -696,18 +754,28 @@ class _Simulator:
             for incident_id in sorted(deadlines):
                 if self.revealed[incident_id].deadline_result == "not_due":
                     self._deadline(incident_id)
+            if relocation_due and not self._relocate() and not operational:
+                # A pure stay tick is not an operational event or a new finish time.
+                self.now = previous_time
         for incident_id, view in tuple(self.revealed.items()):
             if view.status == "pending":
                 self._close(incident_id, "no_more_events_unassigned")
         if self.episode_observer is not None:
             self.episode_observer.finish()
+        extra = {}
+        result_type = SimulationResult
+        if self.relocation is not None:
+            if self.relocation.observer is not None:
+                self.relocation.observer.finish()
+            result_type = RelocationResult
+            extra["relocations"] = tuple(self.relocations)
         final = self._snapshot()
-        return SimulationResult(self.now, self.strict, tuple(self.assignments),
+        return result_type(self.now, self.strict, tuple(self.assignments),
             final.responders, final.incidents, tuple(self.log),
             explain_unhandled(final.incidents, self.histories) if self.record_diagnostics else (),
             shifts=self.shifts, initial_busy=self.initial_busy,
             team_report=self.team_reports.finish(final.incidents, perf_counter() - started)
-            if self.team_reports is not None else None)
+            if self.team_reports is not None else None, **extra)
 
 
 def simulate(scenario: Scenario, graph: Graph, dispatcher, *, strict_deadlines=True,
@@ -755,7 +823,7 @@ def simulate(scenario: Scenario, graph: Graph, dispatcher, *, strict_deadlines=T
 def simulate_teams(scenario: Scenario, graph: Graph, allocator=None, *, strict_deadlines=True,
                    decision_times=(), route_planner=None, reporting="report",
                    prefer_on_time_routes=False, on_time_candidates_only=False,
-                   episode_observer=None) -> SimulationResult:
+                   episode_observer=None, relocation=None) -> SimulationResult:
     """Run team execution directly, without CLI activation or team-plan replay.
 
     The default allocator uses a fixed CP-SAT deterministic work allowance per
@@ -770,4 +838,4 @@ def simulate_teams(scenario: Scenario, graph: Graph, allocator=None, *, strict_d
                       route_planner, False, team_mode=True, reporting=reporting,
                       prefer_on_time_routes=prefer_on_time_routes,
                       on_time_candidates_only=on_time_candidates_only,
-                      episode_observer=episode_observer).run()
+                      episode_observer=episode_observer, relocation=relocation).run()

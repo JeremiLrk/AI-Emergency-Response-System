@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from emergency_response.allocation import AllocationMemo, TeamDecisionScope
-from emergency_response.late_admission import LateAdmissionAllocator, simulate_late_admission
+from emergency_response.learning.late_admission.allocator import LateAdmissionAllocator, simulate_late_admission
 from emergency_response.models import Shift
 from emergency_response.outputs import make_plan
 from emergency_response.plan_validation import validate_plan
