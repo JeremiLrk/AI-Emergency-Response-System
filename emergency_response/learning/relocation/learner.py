@@ -45,8 +45,12 @@ class LinearQ:
     def value(self, vector):
         return fsum(w * f for w, f in zip(self.weights, vector, strict=True))
 
-    def select(self, options, epsilon, rng):
+    def select(self, options, epsilon, rng, *, exploration="ordinary"):
         if epsilon and rng.random() < epsilon:
+            if exploration == "balanced" and len(options) > 1:
+                if rng.random() < 0.5:
+                    return STAY, "explore"
+                return rng.choice(tuple(action for action in options if action is not STAY)), "explore"
             return rng.choice(tuple(options)), "explore"
         # Options are ordered with stay first and then stable responder/staging order.
         return max(options, key=lambda a: self.value(options[a])), "greedy"
@@ -62,7 +66,11 @@ class LinearQ:
 
 
 class LearningDay:
-    def __init__(self, learner, coverage, rewards, shifts, *, training=False, epsilon=0.0, rng=None):
+    def __init__(self, learner, coverage, rewards, shifts, *, training=False, epsilon=0.0, rng=None,
+                 exploration="ordinary"):
+        if exploration not in ("ordinary", "balanced"):
+            raise ValueError("Choose ordinary or balanced exploration")
+        self.exploration = exploration
         if not 0 <= epsilon <= 1 or (epsilon and (not training or rng is None)):
             raise ValueError("Exploration is only available in seeded training")
         self.learner, self.coverage, self.rewards = learner, coverage, rewards
@@ -110,7 +118,7 @@ class LearningDay:
         vectors = features(snapshot, actions, self.coverage.options(snapshot, actions, ongoing),
                            self.coverage.settings)
         self._advance(vectors)
-        action, reason = self.learner.select(vectors, self.epsilon, self.rng)
+        action, reason = self.learner.select(vectors, self.epsilon, self.rng, exploration=self.exploration)
         self.selections[reason + ("_stay" if action is STAY else "_move")] += 1
         if self.training:
             self.previous = vectors[action]

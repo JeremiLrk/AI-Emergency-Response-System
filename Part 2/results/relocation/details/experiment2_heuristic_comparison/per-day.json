@@ -1,0 +1,972 @@
+[
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-617-validation/Scenario1",
+    "policy": "strict",
+    "reward": 1002.2546531241603,
+    "normalized_reward": 83.52122109368003,
+    "critical_on_time": 29,
+    "on_time": 299,
+    "late": 0,
+    "unhandled": 85,
+    "released": 384,
+    "handled": 299,
+    "mean_response_seconds": 422.06644380438723,
+    "p90_response_seconds": 819.9861336353497,
+    "on_time_mean_response_seconds": 422.06644380438723,
+    "overtime_seconds": 26966.497506046104,
+    "scheduled_seconds": 864000.0,
+    "moves": 0,
+    "relocation_seconds": 0.0,
+    "relocation_distance": 0.0,
+    "incident_seconds": 454910.0889772566,
+    "total_occupied_seconds": 454910.0889772566,
+    "occupied_on_duty_seconds": 427943.59147121053,
+    "utilization_percent": 49.530508272130845,
+    "unavailable_seconds": 0.0,
+    "decisions": {},
+    "rejected": {},
+    "decision_seconds": 0.0,
+    "learning": {},
+    "runtime": {
+      "candidate_batches": 935,
+      "skipped_no_dispatchable": 15,
+      "allocation_calls": 296,
+      "proven_allocations": 296,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.42116269899884173,
+      "model_build_seconds": 0.1287510999997039,
+      "solver_seconds": 0.17603759999999993,
+      "simulation_seconds": 0.9215465979999635
+    },
+    "wall_seconds": 1.1701292970000168,
+    "priorities": {
+      "Critical": {
+        "released": 54,
+        "on_time": 29,
+        "late": 0,
+        "unhandled": 25,
+        "mean_response_seconds": 230.30649865682122
+      },
+      "High": {
+        "released": 118,
+        "on_time": 89,
+        "late": 0,
+        "unhandled": 29,
+        "mean_response_seconds": 381.055498157827
+      },
+      "Low": {
+        "released": 69,
+        "on_time": 60,
+        "late": 0,
+        "unhandled": 9,
+        "mean_response_seconds": 518.0097294188157
+      },
+      "Medium": {
+        "released": 143,
+        "on_time": 121,
+        "late": 0,
+        "unhandled": 22,
+        "mean_response_seconds": 450.61533169659856
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-617-validation/Scenario1",
+    "policy": "static",
+    "reward": 1008.0609567869056,
+    "normalized_reward": 84.00507973224214,
+    "critical_on_time": 32,
+    "on_time": 299,
+    "late": 0,
+    "unhandled": 85,
+    "released": 384,
+    "handled": 299,
+    "mean_response_seconds": 408.6764940647025,
+    "p90_response_seconds": 808.8743684225119,
+    "on_time_mean_response_seconds": 408.6764940647025,
+    "overtime_seconds": 20340.695003993424,
+    "scheduled_seconds": 864000.0,
+    "moves": 62,
+    "relocation_seconds": 9068.368010857124,
+    "relocation_distance": 202771.0,
+    "incident_seconds": 451012.7372552441,
+    "total_occupied_seconds": 460081.10526610125,
+    "occupied_on_duty_seconds": 439740.4102621078,
+    "utilization_percent": 50.89588081737359,
+    "unavailable_seconds": 9068.368010857124,
+    "decisions": {
+      "ticks": 72,
+      "genuine": 72,
+      "move_options": 1151,
+      "moves": 62,
+      "stays": 10
+    },
+    "rejected": {
+      "trip_duration": 2590,
+      "off_duty": 4110,
+      "same_location": 131,
+      "source_coverage": 268,
+      "busy": 4464,
+      "cooldown": 246
+    },
+    "decision_seconds": 0.04858269900023515,
+    "learning": {},
+    "runtime": {
+      "candidate_batches": 994,
+      "skipped_no_dispatchable": 18,
+      "allocation_calls": 296,
+      "proven_allocations": 296,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.34316919899686127,
+      "model_build_seconds": 0.16681800000003477,
+      "solver_seconds": 0.2425079,
+      "simulation_seconds": 1.0537883979999378
+    },
+    "wall_seconds": 1.0728369980000707,
+    "priorities": {
+      "Critical": {
+        "released": 54,
+        "on_time": 32,
+        "late": 0,
+        "unhandled": 22,
+        "mean_response_seconds": 229.94229735345462
+      },
+      "High": {
+        "released": 118,
+        "on_time": 84,
+        "late": 0,
+        "unhandled": 34,
+        "mean_response_seconds": 354.12586134320424
+      },
+      "Low": {
+        "released": 69,
+        "on_time": 60,
+        "late": 0,
+        "unhandled": 9,
+        "mean_response_seconds": 527.5763196104741
+      },
+      "Medium": {
+        "released": 143,
+        "on_time": 123,
+        "late": 0,
+        "unhandled": 20,
+        "mean_response_seconds": 434.43062341933256
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-617-validation/Scenario1",
+    "policy": "heuristic",
+    "reward": 1002.7261189217113,
+    "normalized_reward": 83.56050991014261,
+    "critical_on_time": 29,
+    "on_time": 299,
+    "late": 0,
+    "unhandled": 85,
+    "released": 384,
+    "handled": 299,
+    "mean_response_seconds": 424.97668328265655,
+    "p90_response_seconds": 817.1135708612928,
+    "on_time_mean_response_seconds": 424.97668328265655,
+    "overtime_seconds": 22963.754986649972,
+    "scheduled_seconds": 864000.0,
+    "moves": 7,
+    "relocation_seconds": 1250.6823980857025,
+    "relocation_distance": 28808.0,
+    "incident_seconds": 456888.4782691618,
+    "total_occupied_seconds": 458139.1606672475,
+    "occupied_on_duty_seconds": 435175.4056805975,
+    "utilization_percent": 50.367523805624714,
+    "unavailable_seconds": 1250.6823980857025,
+    "decisions": {
+      "ticks": 72,
+      "genuine": 72,
+      "move_options": 1297,
+      "stays": 65,
+      "moves": 7
+    },
+    "rejected": {
+      "trip_duration": 2834,
+      "off_duty": 4074,
+      "same_location": 22,
+      "source_coverage": 215,
+      "busy": 4494,
+      "cooldown": 24
+    },
+    "decision_seconds": 0.25509979900016333,
+    "learning": {},
+    "runtime": {
+      "candidate_batches": 937,
+      "skipped_no_dispatchable": 17,
+      "allocation_calls": 296,
+      "proven_allocations": 296,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.22293200000024171,
+      "model_build_seconds": 0.05151790000081746,
+      "solver_seconds": 0.0839164,
+      "simulation_seconds": 0.8071195979999857
+    },
+    "wall_seconds": 0.8247670979999384,
+    "priorities": {
+      "Critical": {
+        "released": 54,
+        "on_time": 29,
+        "late": 0,
+        "unhandled": 25,
+        "mean_response_seconds": 223.4011899603628
+      },
+      "High": {
+        "released": 118,
+        "on_time": 90,
+        "late": 0,
+        "unhandled": 28,
+        "mean_response_seconds": 381.5178047042033
+      },
+      "Low": {
+        "released": 69,
+        "on_time": 60,
+        "late": 0,
+        "unhandled": 9,
+        "mean_response_seconds": 482.82081618636107
+      },
+      "Medium": {
+        "released": 143,
+        "on_time": 120,
+        "late": 0,
+        "unhandled": 23,
+        "mean_response_seconds": 477.36285331753186
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-617-validation/Scenario2",
+    "policy": "strict",
+    "reward": 921.6485358233438,
+    "normalized_reward": 76.80404465194532,
+    "critical_on_time": 21,
+    "on_time": 295,
+    "late": 0,
+    "unhandled": 74,
+    "released": 369,
+    "handled": 295,
+    "mean_response_seconds": 447.70641781517304,
+    "p90_response_seconds": 901.577061702963,
+    "on_time_mean_response_seconds": 447.70641781517304,
+    "overtime_seconds": 16930.54207192451,
+    "scheduled_seconds": 864000.0,
+    "moves": 0,
+    "relocation_seconds": 0.0,
+    "relocation_distance": 0.0,
+    "incident_seconds": 471988.81791685446,
+    "total_occupied_seconds": 471988.81791685446,
+    "occupied_on_duty_seconds": 455058.27584493,
+    "utilization_percent": 52.66878192649652,
+    "unavailable_seconds": 0.0,
+    "decisions": {},
+    "rejected": {},
+    "decision_seconds": 0.0,
+    "learning": {},
+    "runtime": {
+      "candidate_batches": 939,
+      "skipped_no_dispatchable": 1,
+      "allocation_calls": 290,
+      "proven_allocations": 290,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.3330745980001666,
+      "model_build_seconds": 0.1216570999989699,
+      "solver_seconds": 0.17644340000000008,
+      "simulation_seconds": 0.8200175980000495
+    },
+    "wall_seconds": 0.8340159979999271,
+    "priorities": {
+      "Critical": {
+        "released": 45,
+        "on_time": 21,
+        "late": 0,
+        "unhandled": 24,
+        "mean_response_seconds": 280.83306816592614
+      },
+      "High": {
+        "released": 110,
+        "on_time": 89,
+        "late": 0,
+        "unhandled": 21,
+        "mean_response_seconds": 355.96237684212826
+      },
+      "Low": {
+        "released": 61,
+        "on_time": 54,
+        "late": 0,
+        "unhandled": 7,
+        "mean_response_seconds": 630.9187283891604
+      },
+      "Medium": {
+        "released": 153,
+        "on_time": 131,
+        "late": 0,
+        "unhandled": 22,
+        "mean_response_seconds": 461.2643965803628
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-617-validation/Scenario2",
+    "policy": "static",
+    "reward": 922.6900375066235,
+    "normalized_reward": 76.89083645888529,
+    "critical_on_time": 22,
+    "on_time": 296,
+    "late": 0,
+    "unhandled": 73,
+    "released": 369,
+    "handled": 296,
+    "mean_response_seconds": 451.40618769927124,
+    "p90_response_seconds": 913.9427668716598,
+    "on_time_mean_response_seconds": 451.40618769927124,
+    "overtime_seconds": 19483.61426330454,
+    "scheduled_seconds": 864000.0,
+    "moves": 51,
+    "relocation_seconds": 7562.34297408385,
+    "relocation_distance": 171751.0,
+    "incident_seconds": 468176.435079771,
+    "total_occupied_seconds": 475738.7780538548,
+    "occupied_on_duty_seconds": 456255.1637905503,
+    "utilization_percent": 52.80731062390628,
+    "unavailable_seconds": 7562.34297408385,
+    "decisions": {
+      "ticks": 72,
+      "genuine": 72,
+      "move_options": 1071,
+      "moves": 51,
+      "stays": 21
+    },
+    "rejected": {
+      "trip_duration": 2538,
+      "off_duty": 4062,
+      "same_location": 148,
+      "source_coverage": 263,
+      "busy": 4644,
+      "cooldown": 234
+    },
+    "decision_seconds": 0.028929999999718348,
+    "learning": {},
+    "runtime": {
+      "candidate_batches": 988,
+      "skipped_no_dispatchable": 2,
+      "allocation_calls": 291,
+      "proven_allocations": 291,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.1846099989980985,
+      "model_build_seconds": 0.09703379999939443,
+      "solver_seconds": 0.12309750000000005,
+      "simulation_seconds": 0.6649076979999791
+    },
+    "wall_seconds": 0.6793775979999737,
+    "priorities": {
+      "Critical": {
+        "released": 45,
+        "on_time": 22,
+        "late": 0,
+        "unhandled": 23,
+        "mean_response_seconds": 248.61094875535647
+      },
+      "High": {
+        "released": 110,
+        "on_time": 90,
+        "late": 0,
+        "unhandled": 20,
+        "mean_response_seconds": 391.5447688771597
+      },
+      "Low": {
+        "released": 61,
+        "on_time": 54,
+        "late": 0,
+        "unhandled": 7,
+        "mean_response_seconds": 599.736622035962
+      },
+      "Medium": {
+        "released": 153,
+        "on_time": 130,
+        "late": 0,
+        "unhandled": 23,
+        "mean_response_seconds": 465.55372228830873
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-617-validation/Scenario2",
+    "policy": "heuristic",
+    "reward": 923.1333946239279,
+    "normalized_reward": 76.92778288532732,
+    "critical_on_time": 20,
+    "on_time": 299,
+    "late": 0,
+    "unhandled": 70,
+    "released": 369,
+    "handled": 299,
+    "mean_response_seconds": 474.5901237719431,
+    "p90_response_seconds": 924.633286095217,
+    "on_time_mean_response_seconds": 474.5901237719431,
+    "overtime_seconds": 15860.368691723452,
+    "scheduled_seconds": 864000.0,
+    "moves": 9,
+    "relocation_seconds": 1598.2658346663284,
+    "relocation_distance": 39628.0,
+    "incident_seconds": 482967.4868153803,
+    "total_occupied_seconds": 484565.7526500466,
+    "occupied_on_duty_seconds": 468705.38395832316,
+    "utilization_percent": 54.24830832850962,
+    "unavailable_seconds": 1598.2658346663284,
+    "decisions": {
+      "ticks": 72,
+      "genuine": 72,
+      "move_options": 1188,
+      "stays": 63,
+      "moves": 9
+    },
+    "rejected": {
+      "trip_duration": 2524,
+      "off_duty": 4098,
+      "same_location": 38,
+      "source_coverage": 282,
+      "busy": 4794,
+      "cooldown": 36
+    },
+    "decision_seconds": 0.22319900000013604,
+    "learning": {},
+    "runtime": {
+      "candidate_batches": 938,
+      "skipped_no_dispatchable": 0,
+      "allocation_calls": 293,
+      "proven_allocations": 293,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.22583869999891704,
+      "model_build_seconds": 0.19362899999930505,
+      "solver_seconds": 0.19961949900000003,
+      "simulation_seconds": 1.0855999980000206
+    },
+    "wall_seconds": 1.1036991979999584,
+    "priorities": {
+      "Critical": {
+        "released": 45,
+        "on_time": 20,
+        "late": 0,
+        "unhandled": 25,
+        "mean_response_seconds": 303.2190106283885
+      },
+      "High": {
+        "released": 110,
+        "on_time": 93,
+        "late": 0,
+        "unhandled": 17,
+        "mean_response_seconds": 385.74626091221864
+      },
+      "Low": {
+        "released": 61,
+        "on_time": 56,
+        "late": 0,
+        "unhandled": 5,
+        "mean_response_seconds": 675.6529044475039
+      },
+      "Medium": {
+        "released": 153,
+        "on_time": 130,
+        "late": 0,
+        "unhandled": 23,
+        "mean_response_seconds": 477.90078370266673
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-617-validation/Scenario3",
+    "policy": "strict",
+    "reward": 926.9477446191438,
+    "normalized_reward": 77.24564538492865,
+    "critical_on_time": 20,
+    "on_time": 321,
+    "late": 0,
+    "unhandled": 80,
+    "released": 401,
+    "handled": 321,
+    "mean_response_seconds": 434.49528415984946,
+    "p90_response_seconds": 832.8996507481879,
+    "on_time_mean_response_seconds": 434.49528415984946,
+    "overtime_seconds": 21976.238742164773,
+    "scheduled_seconds": 864000.0,
+    "moves": 0,
+    "relocation_seconds": 0.0,
+    "relocation_distance": 0.0,
+    "incident_seconds": 475213.4427357095,
+    "total_occupied_seconds": 475213.4427357095,
+    "occupied_on_duty_seconds": 453237.20399354474,
+    "utilization_percent": 52.45800972147509,
+    "unavailable_seconds": 0.0,
+    "decisions": {},
+    "rejected": {},
+    "decision_seconds": 0.0,
+    "learning": {},
+    "runtime": {
+      "candidate_batches": 967,
+      "skipped_no_dispatchable": 7,
+      "allocation_calls": 316,
+      "proven_allocations": 316,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.3749833979978803,
+      "model_build_seconds": 0.1892449990006071,
+      "solver_seconds": 0.20888249999999994,
+      "simulation_seconds": 0.9898971970000048
+    },
+    "wall_seconds": 1.030323597000006,
+    "priorities": {
+      "Critical": {
+        "released": 54,
+        "on_time": 20,
+        "late": 0,
+        "unhandled": 34,
+        "mean_response_seconds": 272.1286100106007
+      },
+      "High": {
+        "released": 105,
+        "on_time": 81,
+        "late": 0,
+        "unhandled": 24,
+        "mean_response_seconds": 376.8771882282102
+      },
+      "Low": {
+        "released": 81,
+        "on_time": 74,
+        "late": 0,
+        "unhandled": 7,
+        "mean_response_seconds": 512.0446860645195
+      },
+      "Medium": {
+        "released": 161,
+        "on_time": 146,
+        "late": 0,
+        "unhandled": 15,
+        "mean_response_seconds": 449.3976369852068
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-617-validation/Scenario3",
+    "policy": "static",
+    "reward": 897.304694297643,
+    "normalized_reward": 74.77539119147025,
+    "critical_on_time": 19,
+    "on_time": 321,
+    "late": 0,
+    "unhandled": 80,
+    "released": 401,
+    "handled": 321,
+    "mean_response_seconds": 449.04794269149124,
+    "p90_response_seconds": 843.2068083042177,
+    "on_time_mean_response_seconds": 449.04794269149124,
+    "overtime_seconds": 19227.299437950252,
+    "scheduled_seconds": 864000.0,
+    "moves": 54,
+    "relocation_seconds": 8414.908468251704,
+    "relocation_distance": 186056.0,
+    "incident_seconds": 485700.25971824315,
+    "total_occupied_seconds": 494115.16818649485,
+    "occupied_on_duty_seconds": 474887.8687485446,
+    "utilization_percent": 54.96387369774822,
+    "unavailable_seconds": 8414.908468251704,
+    "decisions": {
+      "ticks": 72,
+      "genuine": 69,
+      "move_options": 943,
+      "moves": 54,
+      "stays": 18,
+      "forced_stay": 3
+    },
+    "rejected": {
+      "trip_duration": 2618,
+      "off_duty": 4062,
+      "same_location": 125,
+      "source_coverage": 232,
+      "busy": 4782,
+      "cooldown": 198
+    },
+    "decision_seconds": 0.026683100000354898,
+    "learning": {},
+    "runtime": {
+      "candidate_batches": 998,
+      "skipped_no_dispatchable": 10,
+      "allocation_calls": 316,
+      "proven_allocations": 316,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.26846859799843514,
+      "model_build_seconds": 0.1418770000003633,
+      "solver_seconds": 0.17715140000000004,
+      "simulation_seconds": 0.8513659960000268
+    },
+    "wall_seconds": 0.8708140960000037,
+    "priorities": {
+      "Critical": {
+        "released": 54,
+        "on_time": 19,
+        "late": 0,
+        "unhandled": 35,
+        "mean_response_seconds": 298.32684683046523
+      },
+      "High": {
+        "released": 105,
+        "on_time": 79,
+        "late": 0,
+        "unhandled": 26,
+        "mean_response_seconds": 386.98290068647805
+      },
+      "Low": {
+        "released": 81,
+        "on_time": 76,
+        "late": 0,
+        "unhandled": 5,
+        "mean_response_seconds": 575.7925612916974
+      },
+      "Medium": {
+        "released": 161,
+        "on_time": 147,
+        "late": 0,
+        "unhandled": 14,
+        "mean_response_seconds": 436.3557530733951
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-617-validation/Scenario3",
+    "policy": "heuristic",
+    "reward": 915.3457920418717,
+    "normalized_reward": 76.27881600348931,
+    "critical_on_time": 22,
+    "on_time": 316,
+    "late": 0,
+    "unhandled": 85,
+    "released": 401,
+    "handled": 316,
+    "mean_response_seconds": 435.61343465552784,
+    "p90_response_seconds": 846.2049203432616,
+    "on_time_mean_response_seconds": 435.61343465552784,
+    "overtime_seconds": 20227.851468599158,
+    "scheduled_seconds": 864000.0,
+    "moves": 8,
+    "relocation_seconds": 1106.8704858270376,
+    "relocation_distance": 27984.0,
+    "incident_seconds": 475987.91034336743,
+    "total_occupied_seconds": 477094.78082919447,
+    "occupied_on_duty_seconds": 456866.9293605953,
+    "utilization_percent": 52.87811682414297,
+    "unavailable_seconds": 1106.8704858270376,
+    "decisions": {
+      "ticks": 72,
+      "genuine": 70,
+      "move_options": 1151,
+      "stays": 64,
+      "moves": 8,
+      "forced_stay": 2
+    },
+    "rejected": {
+      "trip_duration": 2709,
+      "off_duty": 4050,
+      "same_location": 30,
+      "source_coverage": 238,
+      "busy": 4740,
+      "cooldown": 42
+    },
+    "decision_seconds": 0.1970041000006404,
+    "learning": {},
+    "runtime": {
+      "candidate_batches": 994,
+      "skipped_no_dispatchable": 0,
+      "allocation_calls": 311,
+      "proven_allocations": 311,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.2694191999975146,
+      "model_build_seconds": 0.10029699999972763,
+      "solver_seconds": 0.15491599800000014,
+      "simulation_seconds": 0.9467635959999825
+    },
+    "wall_seconds": 0.9689914959999442,
+    "priorities": {
+      "Critical": {
+        "released": 54,
+        "on_time": 22,
+        "late": 0,
+        "unhandled": 32,
+        "mean_response_seconds": 254.4108620829248
+      },
+      "High": {
+        "released": 105,
+        "on_time": 72,
+        "late": 0,
+        "unhandled": 33,
+        "mean_response_seconds": 355.73213029630057
+      },
+      "Low": {
+        "released": 81,
+        "on_time": 76,
+        "late": 0,
+        "unhandled": 5,
+        "mean_response_seconds": 550.7706499161787
+      },
+      "Medium": {
+        "released": 161,
+        "on_time": 146,
+        "late": 0,
+        "unhandled": 15,
+        "mean_response_seconds": 442.3666000709535
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-617-validation/Scenario4",
+    "policy": "strict",
+    "reward": 1017.4704435783946,
+    "normalized_reward": 84.78920363153289,
+    "critical_on_time": 27,
+    "on_time": 312,
+    "late": 0,
+    "unhandled": 97,
+    "released": 409,
+    "handled": 312,
+    "mean_response_seconds": 438.4380152721777,
+    "p90_response_seconds": 811.1118665854301,
+    "on_time_mean_response_seconds": 438.4380152721777,
+    "overtime_seconds": 18212.806235559492,
+    "scheduled_seconds": 864000.0,
+    "moves": 0,
+    "relocation_seconds": 0.0,
+    "relocation_distance": 0.0,
+    "incident_seconds": 470165.19858094945,
+    "total_occupied_seconds": 470165.19858094945,
+    "occupied_on_duty_seconds": 451952.39234538993,
+    "utilization_percent": 52.30930466960532,
+    "unavailable_seconds": 0.0,
+    "decisions": {},
+    "rejected": {},
+    "decision_seconds": 0.0,
+    "learning": {},
+    "runtime": {
+      "candidate_batches": 1000,
+      "skipped_no_dispatchable": 0,
+      "allocation_calls": 305,
+      "proven_allocations": 305,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.4369021979998706,
+      "model_build_seconds": 0.13125559899970085,
+      "solver_seconds": 0.21632839899999998,
+      "simulation_seconds": 1.0338861960000258
+    },
+    "wall_seconds": 1.0502679960000023,
+    "priorities": {
+      "Critical": {
+        "released": 64,
+        "on_time": 27,
+        "late": 0,
+        "unhandled": 37,
+        "mean_response_seconds": 261.63948853839327
+      },
+      "High": {
+        "released": 113,
+        "on_time": 95,
+        "late": 0,
+        "unhandled": 18,
+        "mean_response_seconds": 343.93415959511395
+      },
+      "Low": {
+        "released": 79,
+        "on_time": 64,
+        "late": 0,
+        "unhandled": 15,
+        "mean_response_seconds": 645.9900941998525
+      },
+      "Medium": {
+        "released": 153,
+        "on_time": 126,
+        "late": 0,
+        "unhandled": 27,
+        "mean_response_seconds": 442.1530427306066
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-617-validation/Scenario4",
+    "policy": "static",
+    "reward": 1039.7140301355992,
+    "normalized_reward": 86.64283584463327,
+    "critical_on_time": 29,
+    "on_time": 315,
+    "late": 0,
+    "unhandled": 94,
+    "released": 409,
+    "handled": 315,
+    "mean_response_seconds": 445.69214941779984,
+    "p90_response_seconds": 829.8599969535935,
+    "on_time_mean_response_seconds": 445.69214941779984,
+    "overtime_seconds": 17120.950023414753,
+    "scheduled_seconds": 864000.0,
+    "moves": 45,
+    "relocation_seconds": 7144.83608335604,
+    "relocation_distance": 160427.0,
+    "incident_seconds": 468496.7847275249,
+    "total_occupied_seconds": 475641.62081088097,
+    "occupied_on_duty_seconds": 458520.6707874662,
+    "utilization_percent": 53.06952208188267,
+    "unavailable_seconds": 7144.83608335604,
+    "decisions": {
+      "ticks": 72,
+      "genuine": 72,
+      "move_options": 1025,
+      "moves": 45,
+      "stays": 27
+    },
+    "rejected": {
+      "trip_duration": 2567,
+      "off_duty": 4086,
+      "same_location": 175,
+      "source_coverage": 211,
+      "busy": 4698,
+      "cooldown": 198
+    },
+    "decision_seconds": 0.024426300000413903,
+    "learning": {},
+    "runtime": {
+      "candidate_batches": 1038,
+      "skipped_no_dispatchable": 0,
+      "allocation_calls": 307,
+      "proven_allocations": 307,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.24727909899820588,
+      "model_build_seconds": 0.10132109999847216,
+      "solver_seconds": 0.16110549799999999,
+      "simulation_seconds": 0.7416035960000045
+    },
+    "wall_seconds": 0.7604181959999323,
+    "priorities": {
+      "Critical": {
+        "released": 64,
+        "on_time": 29,
+        "late": 0,
+        "unhandled": 35,
+        "mean_response_seconds": 244.72355364635567
+      },
+      "High": {
+        "released": 113,
+        "on_time": 99,
+        "late": 0,
+        "unhandled": 14,
+        "mean_response_seconds": 355.419082737044
+      },
+      "Low": {
+        "released": 79,
+        "on_time": 64,
+        "late": 0,
+        "unhandled": 15,
+        "mean_response_seconds": 652.0691032358434
+      },
+      "Medium": {
+        "released": 153,
+        "on_time": 123,
+        "late": 0,
+        "unhandled": 30,
+        "mean_response_seconds": 458.35066839675864
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-617-validation/Scenario4",
+    "policy": "heuristic",
+    "reward": 1044.7569340483103,
+    "normalized_reward": 87.06307783735919,
+    "critical_on_time": 29,
+    "on_time": 319,
+    "late": 0,
+    "unhandled": 90,
+    "released": 409,
+    "handled": 319,
+    "mean_response_seconds": 473.4336706990655,
+    "p90_response_seconds": 865.2049203432616,
+    "on_time_mean_response_seconds": 473.4336706990655,
+    "overtime_seconds": 21258.02409343374,
+    "scheduled_seconds": 864000.0,
+    "moves": 15,
+    "relocation_seconds": 2574.3375632276457,
+    "relocation_distance": 61062.0,
+    "incident_seconds": 485535.5948604608,
+    "total_occupied_seconds": 488109.9324236884,
+    "occupied_on_duty_seconds": 466851.90833025466,
+    "utilization_percent": 54.03378568637206,
+    "unavailable_seconds": 2574.3375632276457,
+    "decisions": {
+      "ticks": 72,
+      "genuine": 72,
+      "move_options": 1103,
+      "stays": 57,
+      "moves": 15
+    },
+    "rejected": {
+      "trip_duration": 2657,
+      "off_duty": 4038,
+      "same_location": 65,
+      "source_coverage": 207,
+      "busy": 4842,
+      "cooldown": 48
+    },
+    "decision_seconds": 0.18115650000049754,
+    "learning": {},
+    "runtime": {
+      "candidate_batches": 1017,
+      "skipped_no_dispatchable": 7,
+      "allocation_calls": 313,
+      "proven_allocations": 313,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.24996949899878018,
+      "model_build_seconds": 0.24014509799928874,
+      "solver_seconds": 0.20373379900000013,
+      "simulation_seconds": 1.1220654950000153
+    },
+    "wall_seconds": 1.1458908949999795,
+    "priorities": {
+      "Critical": {
+        "released": 64,
+        "on_time": 29,
+        "late": 0,
+        "unhandled": 35,
+        "mean_response_seconds": 225.61944309820936
+      },
+      "High": {
+        "released": 113,
+        "on_time": 96,
+        "late": 0,
+        "unhandled": 17,
+        "mean_response_seconds": 366.763984985885
+      },
+      "Low": {
+        "released": 79,
+        "on_time": 68,
+        "late": 0,
+        "unhandled": 11,
+        "mean_response_seconds": 754.5163177645808
+      },
+      "Medium": {
+        "released": 153,
+        "on_time": 126,
+        "late": 0,
+        "unhandled": 27,
+        "mean_response_seconds": 460.0470233056934
+      }
+    }
+  }
+]

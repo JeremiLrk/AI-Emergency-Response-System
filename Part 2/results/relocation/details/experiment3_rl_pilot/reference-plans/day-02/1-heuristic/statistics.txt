@@ -1,0 +1,97 @@
+Emergency response results | Scenario2
+Mode: Strict deadlines
+
+--------------------------------------------------------
+Overview
+--------------------------------------------------------
+  Incidents handled: 279 of 352
+  Incidents not handled: 73
+  Responders used: 30
+  Average response time: 461.8 seconds
+
+--------------------------------------------------------
+Arrival deadlines
+--------------------------------------------------------
+  Reached on time: 279 of 352 (79.3%)
+  Reached late: 0
+  The on-time percentage includes every incident, even those not handled.
+
+--------------------------------------------------------
+Incidents handled by priority
+--------------------------------------------------------
+  Critical: 27 of 57 handled
+  High: 64 of 89 handled
+  Medium: 130 of 145 handled
+  Low: 58 of 61 handled
+  All Critical incidents handled: No
+  Critical incidents not handled: I10, I11, I143, I17, I177, I19, I198, I211, I22, I225, I227, I228, I23, I230, I239, I248, I269, I272, I283, I288, I335, I344, I43, I48, I53, I58, I60, I66, I68, I84
+  All incidents not handled: I10, I101, I103, I11, I112, I115, I116, I117, I118, I127, I13, I136, I14, I142, I143, I145, I166, I169, I17, I170, I171, I177, I19, I195, I198, I205, I211, I217, I22, I225, I227, I228, I23, I230, I239, I247, I248, I255, I256, I259, I262, I263, I269, I27, I271, I272, I278, I283, I285, I287, I288, I29, I310, I335, I344, I349, I35, I37, I38, I43, I48, I50, I53, I58, I60, I66, I68, I7, I72, I77, I84, I9, I99
+
+--------------------------------------------------------
+How to read these numbers
+--------------------------------------------------------
+  Handled means treatment was completed.
+  The deadline is the latest time all required skills can be on scene.
+  Average response time includes waiting and travel for handled incidents only.
+
+--------------------------------------------------------
+Plan check: Passed under the selected rules and estimated travel times.
+
+--------------------------------------------------------
+Run configuration:
+--------------------------------------------------------
+  Scenario: Scenario2
+  Deadline rule: Strict deadlines
+  Responder assignment: strict_csp
+  Road estimates: Bayesian (uses road reports and weather)
+  Road blockage cutoff: 20% (roads at or above this are excluded)
+  Traffic preference: Use historical traffic to consider detours
+  Maximum extra travel time: 5%
+  Minimum reduction in traffic exposure: 10%
+
+Team outcomes by priority
+Priority | Released | On time | Late | Unhandled | On-time rate | Mean response (completed)
+Critical | 57 | 27 | 0 | 30 | 47.4% | 243.19 s
+High | 89 | 64 | 0 | 25 | 71.9% | 399.89 s
+Medium | 145 | 130 | 0 | 15 | 89.7% | 494.07 s
+Low | 61 | 58 | 0 | 3 | 95.1% | 559.32 s
+
+Mean response (all completed): 461.75 s
+Mean response (on-time completed): 461.75 s
+P90 response (all completed): 897.81 s
+Mean lateness (late completed): N/A
+
+Responder workload (responder-seconds)
+  Assigned occupation: 449236.06
+  Occupation on late incidents: 0.00
+  Occupation on assignments dispatched after the deadline: 0.00
+  Assigned overtime: 17830.26
+  Scheduled-duty utilization: 49.93%
+  On-duty occupied / scheduled: 431405.79 / 864000.00
+  Initially busy on-duty time included only in utilization: 0.00
+
+Dispatch-time team choices
+  Singleton: 240
+  Multi-member, no feasible solo candidate: 28
+  Multi-member, feasible solo candidate existed: 11
+  Of those, with an on-time solo candidate: 11
+  Of those, at least one solo candidate was assigned elsewhere: 0
+
+Runtime (wall seconds)
+  Simulation loop: 0.763
+  Candidate generation: 0.200 across 894 batches
+  Pending batches skipped without dispatchable responders: 0
+  Model construction: 0.078
+  Solver phases: 0.129
+  Allocation calls: 271; proven: 271; interrupted with incumbent: 0; interrupted without incumbent: 0
+
+Relocation workload
+{
+  "moves": 11,
+  "relocation_seconds": 1858.295696333134,
+  "relocation_distance": 40027.0,
+  "incident_seconds": 449236.05562924186,
+  "total_occupied_seconds": 451094.351325575,
+  "occupied_on_duty_seconds": 433264.08760209085,
+  "utilization_percent": 50.14630643542718
+}

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "moves": [
+    {
+      "responder_id": "R11",
+      "origin": "F1",
+      "destination": "N33",
+      "departure_time": 1200.0,
+      "path": [
+        "F1",
+        "N93",
+        "N78",
+        "P1",
+        "N48",
+        "N33"
+      ],
+      "arrival_time": 1383.5605412185232
+    },
+    {
+      "responder_id": "R3",
+      "origin": "H3",
+      "destination": "N119",
+      "departure_time": 7200.0,
+      "path": [
+        "H3",
+        "N119"
+      ],
+      "arrival_time": 7262.8442627572595
+    },
+    {
+      "responder_id": "R17",
+      "origin": "N137",
+      "destination": "N123",
+      "departure_time": 24600.0,
+      "path": [
+        "N137",
+        "N138",
+        "N123"
+      ],
+      "arrival_time": 24702.86434674642
+    },
+    {
+      "responder_id": "R4",
+      "origin": "N70",
+      "destination": "F3",
+      "departure_time": 42600.0,
+      "path": [
+        "N70",
+        "N71",
+        "N56",
+        "N41",
+        "N42",
+        "F3"
+      ],
+      "arrival_time": 42814.04912456917
+    }
+  ]
+}

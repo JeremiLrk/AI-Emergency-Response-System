@@ -80,6 +80,7 @@ bash experiments/relocation/experiment2_heuristic_comparison.sh
 | 1. Training-only demand and staging analysis | bash experiments/relocation/experiment1_demand_analysis.sh | experiment1_demand_analysis.csv |
 | 2. Strict CSP, static staging and heuristic comparison | bash experiments/relocation/experiment2_heuristic_comparison.sh | experiment2_heuristic_comparison.csv |
 | 3. Two-round approximate Q-learning pilot after review | bash experiments/relocation/experiment3_rl_pilot.sh --approve-training | experiment3_rl_pilot.csv |
+| 4. Matched balanced-exploration comparison | bash experiments/relocation/experiment4_balanced_exploration.sh | experiment4_balanced_exploration.csv |
 
 Use Git Bash or a Linux shell. The commands create or use the relocation virtual environment and check the pinned solver dependency. RL_PYTHON sets the bootstrap Python and RL_RELOCATION_VENV can point at an existing working environment. --dry-run performs no generation, simulation or file writes. --reproduce creates a separate directory and preserves the previous run. --workers changes frozen evaluation parallelism only. --interval, --max-seconds, --cooldown and --threshold set the decision interval, trip cap, post-arrival cooldown and heuristic margin. Use the same values in experiments 2 and 3. Experiment 3 requires a matching completed Experiment 2 and the explicit approval flag, then records all checkpoints even if a fixed policy wins.
 
@@ -99,4 +100,10 @@ For a separate frozen comparison on a validation manifest, give the runner an ex
 python -m emergency_response.learning.relocation.training evaluate --model "Part 2/results/relocation/models/round-1.json" --days "Part 2/Generated/Relocation/seed-719-validation" --output "Part 2/results/relocation/frozen-s719" --workers 2
 ~~~
 
-This example reuses one of the pilot validation streams. For generalization, supply a fresh development validation manifest. Keep held-out evaluation separate until the design and selected model are frozen. No full relocation experiment has been run as part of implementation.
+This example reuses one of the pilot validation streams. For generalization, supply a fresh development validation manifest. Keep held-out evaluation separate until the design and selected model are frozen.
+
+Experiment 4 starts a fresh zero-weight fit with the Experiment 3 settings, day order and epsilon schedule. When exploring, it flips an even coin between staying and drawing uniformly from the feasible moves. The standard greedy branch, Q-learning update, reward and feasibility rules stay the same. The ordinary pilot remains available through Experiment 3.
+
+The launcher verifies the original Experiment 3 receipt and scenario fingerprints. It reuses the saved strict and heuristic scores and the ordinary training history. The heuristic and ordinary checkpoints are replayed with frozen weights to count longest feasible trips and coverage reductions. When the saved plans are present, the replay must reproduce them exactly. The main CSV distinguishes training action counts and TD errors from frozen outcomes and movement diagnostics.
+
+New checkpoints use models/experiment4-balanced-round-1.json and models/experiment4-balanced-round-2.json. The supporting history, all four rounds' named weights, baseline diagnostics and checkpoint selection live under details/experiment4_balanced_exploration/. Experiment 4 uses the existing relocation environment and the same --dry-run, --workers and --reproduce options.

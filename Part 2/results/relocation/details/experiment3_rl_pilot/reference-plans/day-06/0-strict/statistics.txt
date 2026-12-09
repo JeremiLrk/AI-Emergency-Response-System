@@ -1,0 +1,86 @@
+Emergency response results | Scenario2
+Mode: Strict deadlines
+
+--------------------------------------------------------
+Overview
+--------------------------------------------------------
+  Incidents handled: 338 of 419
+  Incidents not handled: 81
+  Responders used: 30
+  Average response time: 433.4 seconds
+
+--------------------------------------------------------
+Arrival deadlines
+--------------------------------------------------------
+  Reached on time: 338 of 419 (80.7%)
+  Reached late: 0
+  The on-time percentage includes every incident, even those not handled.
+
+--------------------------------------------------------
+Incidents handled by priority
+--------------------------------------------------------
+  Critical: 28 of 54 handled
+  High: 96 of 118 handled
+  Medium: 158 of 180 handled
+  Low: 56 of 67 handled
+  All Critical incidents handled: No
+  Critical incidents not handled: I10, I126, I131, I150, I187, I194, I227, I229, I23, I233, I238, I244, I252, I260, I270, I286, I298, I311, I315, I324, I325, I330, I340, I359, I376, I80
+  All incidents not handled: I10, I101, I103, I108, I109, I111, I112, I117, I12, I121, I126, I128, I129, I131, I133, I135, I136, I138, I141, I150, I16, I161, I162, I163, I175, I18, I183, I187, I194, I195, I197, I199, I206, I208, I227, I229, I23, I233, I234, I235, I237, I238, I239, I244, I252, I253, I260, I263, I267, I270, I286, I291, I294, I298, I300, I311, I315, I32, I320, I321, I322, I323, I324, I325, I330, I340, I359, I36, I376, I389, I390, I391, I394, I403, I57, I62, I80, I82, I85, I98, I99
+
+--------------------------------------------------------
+How to read these numbers
+--------------------------------------------------------
+  Handled means treatment was completed.
+  The deadline is the latest time all required skills can be on scene.
+  Average response time includes waiting and travel for handled incidents only.
+
+--------------------------------------------------------
+Plan check: Passed under the selected rules and estimated travel times.
+
+--------------------------------------------------------
+Run configuration:
+--------------------------------------------------------
+  Scenario: Scenario2
+  Deadline rule: Strict deadlines
+  Responder assignment: strict_csp
+  Road estimates: Bayesian (uses road reports and weather)
+  Road blockage cutoff: 20% (roads at or above this are excluded)
+  Traffic preference: Use historical traffic to consider detours
+  Maximum extra travel time: 5%
+  Minimum reduction in traffic exposure: 10%
+
+Team outcomes by priority
+Priority | Released | On time | Late | Unhandled | On-time rate | Mean response (completed)
+Critical | 54 | 28 | 0 | 26 | 51.9% | 272.27 s
+High | 118 | 96 | 0 | 22 | 81.4% | 323.23 s
+Medium | 180 | 158 | 0 | 22 | 87.8% | 469.08 s
+Low | 67 | 56 | 0 | 11 | 83.6% | 602.18 s
+
+Mean response (all completed): 433.40 s
+Mean response (on-time completed): 433.40 s
+P90 response (all completed): 885.61 s
+Mean lateness (late completed): N/A
+
+Responder workload (responder-seconds)
+  Assigned occupation: 505029.42
+  Occupation on late incidents: 0.00
+  Occupation on assignments dispatched after the deadline: 0.00
+  Assigned overtime: 22484.58
+  Scheduled-duty utilization: 55.85%
+  On-duty occupied / scheduled: 482544.84 / 864000.00
+  Initially busy on-duty time included only in utilization: 0.00
+
+Dispatch-time team choices
+  Singleton: 296
+  Multi-member, no feasible solo candidate: 32
+  Multi-member, feasible solo candidate existed: 10
+  Of those, with an on-time solo candidate: 10
+  Of those, at least one solo candidate was assigned elsewhere: 0
+
+Runtime (wall seconds)
+  Simulation loop: 1.015
+  Candidate generation: 0.395 across 1075 batches
+  Pending batches skipped without dispatchable responders: 3
+  Model construction: 0.141
+  Solver phases: 0.231
+  Allocation calls: 334; proven: 334; interrupted with incumbent: 0; interrupted without incumbent: 0

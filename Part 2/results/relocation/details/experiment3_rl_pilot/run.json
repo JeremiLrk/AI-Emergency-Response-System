@@ -1,0 +1,10 @@
+{
+  "key": "7b000da2d569de4838b5f94d8ee4703499264436782c492620e30b93fae548c5",
+  "files": {
+    "summaries/experiment3_rl_pilot.csv": "91c3f9fc51790dbd52facc73f666d57c7ccd391f8c22884c6db12ab71f41c70d",
+    "models/round-1.json": "cafb78baf623a250318efd2afab666b28abdfdb93b3ec22be97d42e45f64feb5",
+    "models/round-2.json": "356388fd3ce6603bcb6ea177cd737e26b454e72f439ed9cab517bc25a6d4a811",
+    "details/experiment3_rl_pilot/selection.json": "f7804f2d873b7244985dcddfe7d77013347b5bc71cafd83543f0eda52ce06e57",
+    "details/experiment3_rl_pilot/history.json": "e3cfbccda9bdd858f269da3c972329ea7d8f748c128aec0e6bb8ec4869226fa9"
+  }
+}

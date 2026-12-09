@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "moves": [
+    {
+      "responder_id": "R5",
+      "origin": "N16",
+      "destination": "N33",
+      "departure_time": 3600.0,
+      "path": [
+        "N16",
+        "N31",
+        "H1",
+        "N33"
+      ],
+      "arrival_time": 3793.384482695245
+    },
+    {
+      "responder_id": "R3",
+      "origin": "H3",
+      "destination": "N119",
+      "departure_time": 7200.0,
+      "path": [
+        "H3",
+        "N119"
+      ],
+      "arrival_time": 7262.8442627572595
+    },
+    {
+      "responder_id": "R20",
+      "origin": "N27",
+      "destination": "F3",
+      "departure_time": 15600.0,
+      "path": [
+        "N27",
+        "N42",
+        "F3"
+      ],
+      "arrival_time": 15704.238228083113
+    },
+    {
+      "responder_id": "R6",
+      "origin": "N97",
+      "destination": "N52",
+      "departure_time": 19200.0,
+      "path": [
+        "N97",
+        "N98",
+        "N82",
+        "N67",
+        "N52"
+      ],
+      "arrival_time": 19437.10137959541
+    },
+    {
+      "responder_id": "R16",
+      "origin": "N33",
+      "destination": "N52",
+      "departure_time": 21600.0,
+      "path": [
+        "N33",
+        "N34",
+        "N35",
+        "N36",
+        "H2",
+        "N52"
+      ],
+      "arrival_time": 21776.83815365923
+    },
+    {
+      "responder_id": "R6",
+      "origin": "N21",
+      "destination": "N33",
+      "departure_time": 27000.0,
+      "path": [
+        "N21",
+        "N36",
+        "N35",
+        "N34",
+        "N33"
+      ],
+      "arrival_time": 27177.423968591873
+    },
+    {
+      "responder_id": "R10",
+      "origin": "N142",
+      "destination": "N123",
+      "departure_time": 28800.0,
+      "path": [
+        "N142",
+        "N127",
+        "N126",
+        "N125",
+        "N124",
+        "N123"
+      ],
+      "arrival_time": 28986.76507765597
+    },
+    {
+      "responder_id": "R19",
+      "origin": "N2",
+      "destination": "N33",
+      "departure_time": 29400.0,
+      "path": [
+        "N2",
+        "N3",
+        "N18",
+        "N33"
+      ],
+      "arrival_time": 29551.146241331346
+    },
+    {
+      "responder_id": "R3",
+      "origin": "N21",
+      "destination": "N33",
+      "departure_time": 32400.0,
+      "path": [
+        "N21",
+        "N36",
+        "N35",
+        "N34",
+        "N33"
+      ],
+      "arrival_time": 32577.423968591873
+    },
+    {
+      "responder_id": "R20",
+      "origin": "N102",
+      "destination": "N119",
+      "departure_time": 36600.0,
+      "path": [
+        "N102",
+        "H3",
+        "N119"
+      ],
+      "arrival_time": 36765.78371342535
+    },
+    {
+      "responder_id": "R3",
+      "origin": "N15",
+      "destination": "F3",
+      "departure_time": 42000.0,
+      "path": [
+        "N15",
+        "N30",
+        "N45",
+        "N44",
+        "F3"
+      ],
+      "arrival_time": 42225.34621994646
+    }
+  ]
+}

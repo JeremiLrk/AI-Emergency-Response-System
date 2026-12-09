@@ -16,7 +16,8 @@ from experiments.late_admission.common import (
 
 DATA = PART2_GENERATED / "Relocation"
 OUTPUT = PART2_RESULTS / "relocation"
-NAMES = {1: "experiment1_demand_analysis", 2: "experiment2_heuristic_comparison", 3: "experiment3_rl_pilot"}
+NAMES = {1: "experiment1_demand_analysis", 2: "experiment2_heuristic_comparison",
+         3: "experiment3_rl_pilot", 4: "experiment4_balanced_exploration"}
 COHORTS = {
     "training": ((311, "training", 4), (521, "training", 4)),
     "development": ((617, "validation", 4),),
@@ -52,16 +53,28 @@ def datasets(groups, logs):
     return result
 
 
-def code_fingerprint():
+def code_fingerprints():
     core = PROJECT_ROOT / "emergency_response"
     files = [*core.glob("*.py"), *(core / "learning/relocation").glob("*.py"),
              core / "learning/late_admission/training.py",
              *Path(__file__).parent.glob("*.py"), PROJECT_ROOT / "requirements.txt"]
-    return signature({portable_path(path): digest(path.read_bytes().replace(b"\r\n", b"\n")) for path in files})
+    sources = {portable_path(path): digest(path.read_bytes().replace(b"\r\n", b"\n")) for path in files}
+    current = signature(sources)
+    compatibility = read_json(Path(__file__).with_name("experiment3_compatibility.json"))
+    # Recognize the original pilot receipts only from the audited source revision.
+    if all(sources.get(path) == checksum for path, checksum in compatibility["after"].items()):
+        previous = dict(sources)
+        for path, checksum in compatibility["before"].items():
+            if checksum is None:
+                previous.pop(path)
+            else:
+                previous[path] = checksum
+        return current, signature(previous)
+    return (current,)
 
 
 def run_key(number, cohorts, settings, threshold, code):
-    groups = {1: ("training",), 2: ("training", "development"), 3: tuple(COHORTS)}[number]
+    groups = {1: ("training",), 2: ("training", "development"), 3: tuple(COHORTS), 4: tuple(COHORTS)}[number]
     return signature({"code": code, "experiment": number, "settings": asdict(settings),
                       "threshold": threshold, "days": {g: [
                           (d.seed, d.index, d.split, d.input_signature) for d in cohorts[g]] for g in groups}})
@@ -128,6 +141,9 @@ def demand_analysis(days, demand, settings, details):
 
 def execute(args, settings, root):
     number = args.number
+    if number == 4:
+        from .balanced import run_balanced
+        return run_balanced(args, settings, root)
     name = NAMES[number]
     summary = root / "summaries" / f"{name}.csv"
     details = root / "details" / name
@@ -136,16 +152,16 @@ def execute(args, settings, root):
         raise ValueError("Run and review Experiment 2 before approving relocation training")
     groups = ("training",) if number == 1 else ("training", "development")
     cohorts = datasets(groups, logs)
-    code = code_fingerprint()
+    fingerprints = code_fingerprints()
     if number == 3:
-        if not cached(OUTPUT, 2, run_key(2, cohorts, settings, args.threshold, code)):
+        if not any(cached(OUTPUT, 2, run_key(2, cohorts, settings, args.threshold, code)) for code in fingerprints):
             raise ValueError("Experiment 2 results are missing or use different inputs/settings; review a matching run first")
         cohorts["validation"] = datasets(("validation",), logs)["validation"]
         prior = {d.input_signature for g in ("training", "development") for d in cohorts[g]}
         if any(d.input_signature in prior for d in cohorts["validation"]):
             raise ValueError("Validation day duplicates a training or development day")
-    key = run_key(number, cohorts, settings, args.threshold, code)
-    if cached(root, number, key):
+    key = run_key(number, cohorts, settings, args.threshold, fingerprints[0])
+    if any(cached(root, number, run_key(number, cohorts, settings, args.threshold, code)) for code in fingerprints):
         print(f"Reused compatible result: {summary}")
         return
     if (summary.exists() or (details / "plans").exists()
@@ -213,7 +229,7 @@ def main():
     parser.add_argument("--threshold", type=float, default=0.02)
     args = parser.parse_args()
     if args.number is None:
-        parser.error("Choose relocation experiment 1, 2 or 3")
+        parser.error("Choose relocation experiment 1, 2, 3 or 4")
     try:
         settings = RelocationSettings(interval=args.interval, max_seconds=args.max_seconds, cooldown=args.cooldown)
         if not 1 <= args.workers <= (os.cpu_count() or 1) or not isfinite(args.threshold) or args.threshold < 0:
@@ -224,6 +240,8 @@ def main():
             print("Check environment and inputs, reuse a compatible result or write:", main_csv)
             if args.number == 3:
                 print("Training requires matching Experiment 2 results and --approve-training.")
+            elif args.number == 4:
+                print("Requires compatible Experiment 3 artifacts. Changes only exploratory action sampling.")
             return
         if args.number == 3 and not args.approve_training:
             raise ValueError("Review Experiment 2, then explicitly pass --approve-training")

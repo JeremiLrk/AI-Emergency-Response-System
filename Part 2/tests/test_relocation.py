@@ -278,6 +278,96 @@ class RelocationLearningTests(unittest.TestCase):
         picks = {q.select(choices, 1, rng)[0] for _ in range(20)}
         self.assertEqual(picks, set(choices))
 
+class RelocationExplorationTests(unittest.TestCase):
+    def setUp(self):
+        zero = (0.0,) * len(FEATURE_NAMES)
+        positive = (*zero[:5], 1.0, *zero[6:])
+        self.moves = ("R", "B"), ("R", "C")
+        self.vectors = {STAY: zero, self.moves[0]: positive, self.moves[1]: zero}
+
+    def test_ordinary_exploration_preserves_original_seeded_choices(self):
+        # Both selected actions and the draw sequence match the Experiment 3 rule.
+        learner = LinearQ(weights=(0, 0, 0, 0, 0, 1, 0, 0, 0, 0))
+        reference, current = Random(32), Random(32)
+        for _ in range(100):
+            if reference.random() < 0.3:
+                expected = reference.choice(tuple(self.vectors)), "explore"
+            else:
+                expected = self.moves[0], "greedy"
+            self.assertEqual(learner.select(self.vectors, 0.3, current), expected)
+        self.assertEqual(current.getstate(), reference.getstate())
+
+    def test_balanced_exploration_samples_stay_or_only_feasible_moves(self):
+        # Force each half of the exploratory branch and inspect the candidate list.
+        from unittest.mock import Mock
+
+        learner = LinearQ()
+        stay = Mock()
+        stay.random.side_effect = (0.1, 0.49)
+        self.assertEqual(learner.select(self.vectors, 0.3, stay, exploration="balanced"), (STAY, "explore"))
+        stay.choice.assert_not_called()
+        move = Mock()
+        move.random.side_effect = (0.1, 0.5)
+        move.choice.return_value = self.moves[1]
+        self.assertEqual(learner.select(self.vectors, 0.3, move, exploration="balanced"),
+                         (self.moves[1], "explore"))
+        move.choice.assert_called_once_with(self.moves)
+
+    def test_balanced_greedy_branch_uses_the_same_feasible_maximum(self):
+        # A non-exploratory choice takes the same ranked action with one RNG draw.
+        from unittest.mock import Mock
+
+        learner = LinearQ(weights=(0, 0, 0, 0, 0, 1, 0, 0, 0, 0))
+        for exploration in ("ordinary", "balanced"):
+            rng = Mock()
+            rng.random.return_value = 0.9
+            self.assertEqual(learner.select(self.vectors, 0.3, rng, exploration=exploration),
+                             (self.moves[0], "greedy"))
+            rng.random.assert_called_once()
+            rng.choice.assert_not_called()
+
+    def test_balanced_forced_stay_neither_draws_nor_updates(self):
+        # A one-action tick keeps the pending reward and previous decision intact.
+        from unittest.mock import Mock
+
+        rng, coverage = Mock(), Mock()
+        learner = LinearQ()
+        day = LearningDay(learner, coverage, Rewards(), None,
+                          training=True, epsilon=0.3, rng=rng, exploration="balanced")
+        day.previous = self.vectors[self.moves[0]]
+        day.pending = 3.0
+        self.assertIsNone(day.choose(None, {STAY: None}, ()))
+        self.assertEqual(day.diagnostics()["forced_stay"], 1)
+        self.assertEqual(day.pending, 3.0)
+        self.assertEqual(day.previous, self.vectors[self.moves[0]])
+        self.assertEqual(day.updates, 0)
+        self.assertFalse(rng.mock_calls)
+        coverage.options.assert_not_called()
+
+    def test_frozen_balanced_policy_keeps_tie_order_and_weights(self):
+        # Frozen evaluation invokes the real episode chooser without consuming a draw.
+        from unittest.mock import Mock
+
+        learner, coverage, rng = LinearQ(), Mock(), Mock()
+        coverage.settings = settings()
+        coverage.options.return_value = {action: (0.0, 0.0) for action in (STAY, *self.moves)}
+        from emergency_response.relocation import RelocationRecord
+        from emergency_response.search import Route
+
+        trip = RelocationRecord("R", 0, Route(("A", "B"), ("A->B",), 5), 5)
+        second = RelocationRecord("R", 0, Route(("A", "C"), ("A->C",), 5), 5)
+        actions = {STAY: None, self.moves[0]: trip, self.moves[1]: second}
+        day = LearningDay(learner, coverage, Rewards(), None, exploration="balanced", rng=rng)
+        snapshot = DecisionSnapshot(0, (), (), (), True)
+        before = learner.weights
+        for _ in range(5):
+            self.assertIsNone(day.choose(snapshot, actions, ()))
+        day.finish()
+        self.assertEqual(learner.weights, before)
+        self.assertEqual(day.updates, 0)
+        self.assertFalse(rng.mock_calls)
+
+
 class RelocationRunnerTests(unittest.TestCase):
     def test_tiny_round_exports_replayable_plans_and_reloads_frozen_weights(self):
         # Exercise the actual runner with two tiny input objects, not generated experimental cohorts.
@@ -311,3 +401,67 @@ class RelocationRunnerTests(unittest.TestCase):
             write_json(model, {**metadata, "weights": weights})
             self.assertEqual(load_model(model)[3], weights)
             self.assertTrue((root / "reports/round-1-plans/day-01/0-learned/relocations.json").is_file())
+
+
+class BalancedComparisonTests(unittest.TestCase):
+    def test_move_diagnostics_ignore_coverage_rounding(self):
+        # A tiny float difference must not be reported as a coverage loss.
+        from types import SimpleNamespace
+        from emergency_response.learning.relocation.training import AuditedCoverage
+
+        audit = AuditedCoverage(None, None, settings(), None)
+        chosen, other = ("R", "B"), ("R", "C")
+        audit.scores = {STAY: (0.50, 0.50), chosen: (0.50 - 2e-16, 0.45), other: (0.60, 0.60)}
+        moves = {STAY: None, chosen: SimpleNamespace(route=SimpleNamespace(seconds=5.0)),
+                 other: SimpleNamespace(route=SimpleNamespace(seconds=3.0))}
+        self.assertEqual(audit.track(lambda *_: chosen, None, moves, ()), chosen)
+        self.assertEqual(audit.counts, {"longest_trip": 1, "critical_coverage_decreased": 0,
+                                       "overall_coverage_decreased": 1})
+
+    def test_comparison_row_separates_frozen_choices_and_training_diagnostics(self):
+        # Frozen decision counts and historical training TDs belong in separate columns.
+        import json
+        from experiments.relocation.balanced import comparison_row, OUTCOME_METRICS
+
+        day = dict.fromkeys(OUTCOME_METRICS, 0)
+        day.update(
+            released=10, late=0, handled=8, incident_seconds=60, decision_seconds=0.1, wall_seconds=0.2,
+            occupied_on_duty_seconds=60, scheduled_seconds=100,
+            decisions={"genuine": 3, "moves": 2, "stays": 2, "forced_stay": 1}, rejected={},
+            move_diagnostics={"longest_trip": 1, "critical_coverage_decreased": 1},
+        )
+        training = [
+            {"learning": {"explore_stay": 2, "greedy_move": 1, "updates": 3,
+                          "mean_abs_td": 2.0, "max_abs_td": 4.0, "terminal_td": -4.0}},
+            {"learning": {"explore_move": 1, "updates": 1,
+                          "mean_abs_td": 1.0, "max_abs_td": 1.0, "terminal_td": 1.0}},
+        ]
+        row = comparison_row("balanced_rl", 1, [day], training=training, weights=[3, 4], eligible=False)
+        self.assertEqual((row["training_explore_stay"], row["training_explore_move"]), (2, 1))
+        self.assertEqual((row["frozen_voluntary_stays"], row["frozen_forced_stays"]), (1, 1))
+        self.assertEqual((row["frozen_longest_trip"], row["frozen_critical_coverage_decreased"]), (1, 1))
+        self.assertEqual(row["training_mean_abs_td"], 1.75)
+        self.assertEqual(json.loads(row["training_terminal_td_errors"]), [-4.0, 1.0])
+        self.assertEqual(row["weight_norm"], 5.0)
+
+    def test_saved_round_checkpoint_without_exploration_mode_still_loads(self):
+        # Historical checkpoint shape predates the new exploration metadata.
+        from dataclasses import asdict
+        from emergency_response.learning.relocation.training import Pilot, ROUTING, SOLVER, load_model, write_json
+        from emergency_response.learning.relocation.coverage import THRESHOLDS
+        from emergency_response.learning.relocation.policy import FEATURE_VERSION
+
+        training = asdict(Pilot())
+        training.pop("exploration")
+        demand = fit_demand([("training", [incident()])])
+        weights = (0.1,) * len(FEATURE_NAMES)
+        with TemporaryDirectory() as work:
+            checkpoint = Path(work) / "round-1.json"
+            write_json(checkpoint, {
+                "strategy": "relocation", "feature_version": FEATURE_VERSION, "features": FEATURE_NAMES,
+                "routing": ROUTING, "solver": SOLVER, "coverage_thresholds": THRESHOLDS,
+                "settings": asdict(settings()), "weights": weights, "threshold": 0.02,
+                "rewards": asdict(Rewards()), "demand": demand.blocks, "training": training,
+            })
+            self.assertEqual(load_model(checkpoint)[3], weights)
+            self.assertEqual(Pilot(**training).exploration, "ordinary")
