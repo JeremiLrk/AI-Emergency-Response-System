@@ -27,7 +27,20 @@ def compatible_sources():
         return True
     # The opt-in relocation revision was regression-tested with relocation disabled.
     replacement = Path(__file__).with_name("relocation_compatibility.json")
-    return replacement.is_file() and matches(ROOT, {**original, **read_json(replacement)})
+    if not replacement.is_file():
+        return False
+    relocated = {**original, **read_json(replacement)}
+    if matches(ROOT, relocated):
+        return True
+    path = Path(__file__).with_name("submission_compatibility.json")
+    if not path.is_file():
+        return False
+    transition = read_json(path)
+    before, after = transition["before"], transition["after"]
+    # Anchor the workflow-only change to the already-audited source, then check every file.
+    return (before.keys() == after.keys()
+            and all(relocated.get(path) == checksum for path, checksum in before.items())
+            and matches(ROOT, {**relocated, **after}))
 
 
 def recorded_fit(path):

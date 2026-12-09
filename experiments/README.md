@@ -46,7 +46,7 @@ RL_EXPERIMENT_JOBS=2 RL_VALIDATION_WORKERS=2 bash experiments/late_admission/exp
 
 ## Development tools and split separation
 
-Use `python -m emergency_response.learning.late_admission.training train --help` for custom fits and `python -m emergency_response.learning.late_admission.training evaluate --help` for frozen replay. Specify `--split validation` when evaluating a model during development. Training, validation, and held-out incident streams are distinct. All seven completed experiments used only training and validation. Experiment 8 has a separate, pending launcher that requires an explicit `--model` and freezes it before opening the held-out cohort.
+Use `python -m emergency_response.learning.late_admission.training train --help` for custom fits and `python -m emergency_response.learning.late_admission.training evaluate --help` for frozen replay. Specify `--split validation` when evaluating a model during development. Training, validation, and held-out incident streams are distinct. All seven completed experiments used only training and validation. Experiment 8 requires an explicit `--model` and a fresh `--evaluation-seed`. Seed 73 at workload 1.0 was evaluated in the allocation generalization study. The overlap check rejects it even without generated files.
 
 The [performance record](benchmarks/PERFORMANCE.md) documents the optimization measurements and the diagnostic benchmark commands. The [earlier paired initialization study](<../Part 2/results/late_admission/details/initialization/>) contains its reports, verified plans and round artifacts. To reproduce it with a fresh output directory from the root:
 
@@ -123,10 +123,10 @@ Experiment 5 reuses both balanced Experiment 4 checkpoints at gamma 1.00 and tra
 
 Gamma multiplies the maximum next Q-value once. Only feasible next actions participate in the maximum. At termination the future value is zero. Lower gamma reduces the influence of estimated future values. The large weight norms and negative terminal errors are reasons to test that hypothesis. Neither demonstrates why the archived policy moved so often. Gamma is per **learning transition**, with forced stays skipped as learning decisions. A transition can span more than one 600-second tick. The equation does not discount by elapsed physical time.
 
-Review frozen Critical timeliness, voluntary stays, trip counts and duration, coverage losses and overtime before choosing a lower gamma. Experiment 6 requires completed compatible default Experiment 5 outputs and an explicit choice of one tested lower value. For example, **if** you choose 0.95 after reviewing Experiment 5, run:
+Review frozen Critical timeliness, voluntary stays, trip counts and duration, coverage losses and overtime before choosing a lower gamma. Experiment 6 requires completed compatible default Experiment 5 outputs and an explicit choice of one tested lower value. The archived comparison used **0.50**. To verify and reuse it, run:
 
 ```bash
-bash experiments/relocation/experiment6_feature_representation.sh --gamma 0.95
+bash experiments/relocation/experiment6_feature_representation.sh --gamma 0.50
 ```
 
 | Configuration | Feature version | Gamma | Source |
@@ -154,7 +154,7 @@ The analysis fits historical demand on 16 training days, chooses recent-window s
 
 The main CSV is `Part 2/results/relocation/summaries/experiment7_spatial_demand_analysis.csv`. The corresponding `details/experiment7_spatial_demand_analysis/` directory holds the findings, figures, directed-road accessibility, compressed per-day results, matched forecasts and frozen training-day reward audits. Use `--dry-run` to preview or `--reproduce` for a fresh output directory. With `--skip-audit`, the forecasts run without the three frozen simulator audits. Existing saved results are protected.
 
-### Relocation Experiment 8 — Spatial heuristic (prepared)
+### Relocation Experiment 8 — Spatial heuristic (completed)
 
 Review Experiment 7 first. This command explicitly starts the paired comparison on eight additional development days from seeds 1993 and 2081.
 
@@ -164,7 +164,7 @@ bash experiments/relocation/experiment8_spatial_heuristic.sh --approve-compariso
 
 The comparison runs strict CSP, the original relocation heuristic, uniform coverage at nine grid representatives, and district coverage weighted equally by historical and recent demand. Each relocation policy has the original six movement destinations, masks, score coefficients and threshold. The capability profile uses the original eight training days. Geographic historical weights use all 16 historical days from Experiment 7. The 3×3 grid changes where coverage is measured. The district treatment changes how the six coverage values are weighted. Critical demand uses a 60-minute lookback and overall demand uses 30 minutes. Available and projected responders contribute through the existing complete-capability coverage model. An isolated-incident coverage score cannot measure how many concurrent teams the system can field.
 
-The launcher requires the saved confirmation and five-minute-lead results to show positive district gains for all and Critical calls. It uses the shared `.venv`, defaults to one worker, supports `--workers N` for independent paired days and writes a launcher log. The main CSV will be `Part 2/results/relocation/summaries/experiment8_spatial_heuristic.csv`. The corresponding details directory will contain per-day results, matched differences and the run manifest. Use `--dry-run` to preview and `--reproduce` to keep prior outputs intact. The comparison uses no held-out days and trains no model.
+The launcher requires the saved confirmation and five-minute-lead results to show positive district gains for all and Critical calls. It uses the shared `.venv`, defaults to one worker, supports `--workers N` for independent paired days and writes a launcher log. The main CSV is `Part 2/results/relocation/summaries/experiment8_spatial_heuristic.csv`. The corresponding details directory contains per-day results, matched differences and the run manifest. Use `--dry-run` to preview and `--reproduce` to keep prior outputs intact. The comparison uses no held-out days and trains no model.
 
 ### Relocation Experiment 9A — Operational bottlenecks
 
@@ -196,7 +196,7 @@ After the independently weighted pilots, a shared ten-feature learner used those
 
 The pilot used seed 31, 12 distinct days, one training round, alpha 0.003, gamma 0.50 and epsilon decreasing linearly from 0.30 to 0.10. A second pilot used a Critical training reward of 24 instead of 12. One normalized update covers each interval between genuine choices. The training reward credits each committed timely incident and its projected emergency overtime once. Daily totals are checked by independent replay. All frozen comparisons use the same common reward and leave weights immutable. Selection requires at least strict CSP's Critical and total timeliness and at most 105% of its overtime. Eligible policies are ranked by Critical timeliness, total timeliness, common reward, then overtime. The selection challenger is frozen before confirmation. It is recommended only if it meets the same operational limits on confirmation. Otherwise the fallback remains strict CSP. The held-out command compares the frozen challengers with strict CSP on the reserved stream.
 
-The main CSV is `Part 2/results/allocation/summaries/capability_allocation.csv`. The output directory also holds the fitting and selection manifest, per-day rows, paired differences, diagnostics and checkpoints. Use `--reproduce` for a new output directory. Final evaluation requires an explicit completed study directory and uses reserved evaluation days. Run it only once the strategy is frozen.
+The main CSV is `Part 2/results/allocation/summaries/capability_allocation.csv`. The output directory also holds the fitting and selection manifest, per-day rows, paired differences, diagnostics and checkpoints. Use `--reproduce` for a new output directory. The legacy `--held-out` option replays the already evaluated seed-73 cohort with an explicit completed study directory.
 
 ```bash
 bash experiments/allocation/run.sh --workers 4 --held-out "Part 2/results/allocation"
@@ -220,7 +220,7 @@ In the paired diagnostic, each training day is replayed with one forced deferral
 
 Selection requires at least strict CSP's Critical, High and total timeliness and no more than 105% of its overtime. Eligible candidates are ranked on Critical, High, total, common reward and then lower overtime. The selection choice and checkpoint checksums are saved before confirmation. Confirmation applies the same operational limits, with strict CSP as fallback. The matched deterministic rules are included when assessing the value of learning.
 
-The completed default study is under `Part 2/results/allocation/final-study/`. Its main comparison is `summaries/final_allocation.csv` and its learning curve is `summaries/learning_curve.csv`. The held-out evaluator uses the frozen manifest and compares strict CSP, the recommended policy, and the retained learned challenger with its applicable fixed references. It runs only with this explicit command.
+The completed default study is under `Part 2/results/allocation/final-study/`. Its main comparison is `summaries/final_allocation.csv` and its learning curve is `summaries/learning_curve.csv`. The legacy `--held-out` command replays the already evaluated seed-73 cohort using the frozen manifest and matched policy references.
 
 ```bash
 bash experiments/allocation/run.sh --final-study --workers 4 --held-out "Part 2/results/allocation/final-study"
@@ -232,7 +232,7 @@ bash experiments/allocation/run.sh --final-study --workers 4 --held-out "Part 2/
 bash experiments/allocation/run.sh --generalization --workers 8 --reproduce
 ```
 
-The evaluator verifies the retained shared-allocation checkpoint against the final study's recorded hash, validates the fitting fingerprints, and persists the protocol before generating or opening evaluation data. It evaluates strict CSP, fixed scarcity, fixed spatial scarcity, and the same frozen checkpoint for every workload. Seeds 3407, 3433, 3461 and 3491 contribute 16 days each at workload 1.0 and the first four day indices each at 0.75, 1.25 and 1.50. The generator's demand multiplier changes incident streams, so matching seed and day across workloads controls the input settings while policy comparisons are paired within each generated scenario. Eight days from the separate reserved seed 73 stream are evaluated after freezing.
+The evaluator verifies the retained shared-allocation checkpoint against the final study's recorded hash, validates the fitting fingerprints, and persists the protocol before regenerating or opening evaluation data. It evaluates strict CSP, fixed scarcity, fixed spatial scarcity, and the same frozen checkpoint for every workload. Seeds 3407, 3433, 3461 and 3491 contribute 16 days each at workload 1.0 and the first four day indices each at 0.75, 1.25 and 1.50. The generator's demand multiplier changes incident streams, so matching seed and day across workloads controls the input settings while policy comparisons are paired within each generated scenario. The original run evaluated eight days from the separate seed-73 stream after freezing. Reproduction replays those previously evaluated days.
 
 The default report is under `Part 2/results/allocation/generalization/`. Open `summary.csv` for pooled and per-seed metrics. The `details/` directory holds daily data, paired distributions, decision context, and diagnostic single-choice interventions. Wins mean higher timeliness/reward or lower workload/overtime. Percentage-point changes use pooled call counts, while the mean and median daily changes give days equal weight. The reserved results have their own cohort label. The five SVG figures are generated with Gnuplot. The compressed trajectory file holds the source evidence.
 
@@ -249,3 +249,48 @@ This study verifies the archived original RL model and all four seed-31 checkpoi
 The opt-in `allocation-v3` adds three terms to `allocation-v2`: response-time change multiplied by on-duty busy fraction, and workload and spatial coverage changes multiplied by recent observed demand. Demand pressure is the number of releases in the last ten minutes divided by ten and capped at one. Thus response, occupation and spatial effects can change rankings as the observable situation changes. Generator parameters are excluded from the input features. All settings otherwise use the original epsilon schedule from 0.30 to 0.10 over 96 days, alpha 0.003, gamma 0.5 and the original operational reward divided by 12.
 
 Open `Part 2/results/allocation/robustness/summary.csv` for pooled and per-seed performance. `learning-curve.csv` includes the checkpoints and learning diagnostics. The details directory holds paired comparisons, same-state model rankings, and a small set of earlier-workload trajectory replays. The replays measure time to the next assignment for a substituted-out responder and include one controlled intervention per workload. The recorded confirmation rule governs promotion even when development performance favors a challenger. The figures use Gnuplot.
+
+## Submission experiment index
+
+| Family | What the archive establishes | Entry point |
+|---|---|---|
+| Late admission 1–7 | Compared training data, exploration, learning rates, reward priorities and seed effects. Handling more calls sometimes reduced timely Critical responses and increased overtime. | `bash experiments/late_admission/experiment7_generalization.sh` |
+| Relocation 1–6 | Demand analysis, strict and heuristic references, ordinary and balanced exploration, discounts, and a 13-feature alternative. Learned policies kept relocating excessively. | Run `experiment4_balanced_exploration.sh`, `experiment5_discount_factor.sh`, then `experiment6_feature_representation.sh --gamma 0.50` under `experiments/relocation/` with Bash. |
+| Spatial relocation 7–9A | Recent district demand predicted near-term calls, spatial relocation failed to beat strict CSP overall, and the bottleneck audit found no missed call made timely by a local interruption in the sampled trajectories. | `bash experiments/relocation/experiment9_bottleneck_analysis.sh --reproduce` |
+| Capability allocation | Compared strict, fixed scarcity and fixed spatial scarcity, plus separate and shared features. Shared weights changed decisions more often. Confirmation gains were inconsistent. | `bash experiments/allocation/run.sh --reproduce` |
+| Final allocation | Extended one training sequence to 96 days, tested two reward variants and selective deferral, and froze candidates before independent development confirmation. The longer runs and reward variants did not improve the measured selection results. | `bash experiments/allocation/run.sh --final-study --reproduce` |
+| Frozen generalization | Across 64 normal-load days, the retained learner improved aggregate Critical and total timeliness and reward. Shifted workloads and the already-evaluated seed-73 cohort exposed resource and reliability trade-offs. | `bash experiments/allocation/run.sh --generalization --reproduce` |
+| Allocation robustness | Learner and generator seeds, matched normal and mixed workloads, and three workload interactions. None displaced the original model after fresh confirmation. | `bash experiments/allocation/run.sh --robustness --reproduce` |
+
+The 16-day **selection** cohort in the final allocation study chose the learned challenger. Its tied 12-, 24-, 48- and 96-day checkpoints had identical measured selection outcomes, so the first was retained. The separate 16-day **confirmation** cohort measured its +21 timely Critical, −6 timely High and +14 total timely changes against strict CSP. The 64-day normal-load generalization and later robustness confirmation are additional experiments with their own scenario manifests. The completed relocation Experiment 8 is a development comparison.
+
+## Retained allocation model
+
+The retained model uses `allocation-v2`. Strict CSP first proves its lexicographic batch. The portfolio keeps the same incidents and considers an on-time team replacement for **one** incident, with at most 60 additional response seconds and no responders shared with the rest of the batch. Existing team candidates and simulator checks enforce capabilities, shifts, availability, non-overlap and deadlines. The independent validator replays the committed plan. The learner sees three possible actions, with duplicate batches removed in strict, scarcity, spatial order. Without a proven nonempty baseline or a distinct alternative the batch is forced. [Portfolio and features](../emergency_response/learning/allocation/policy.py) · [Simulator](../emergency_response/simulation.py) · [Validator](../emergency_response/plan_validation.py)
+
+Let (a_0) be the strict batch, (R(a)) the sum of team response seconds, and (W(a)) the sum of commitment seconds across assigned responders. Let (S(a)) be scarcity cost and (L(a)) weighted spatial coverage lost. The fixed scarcity alternative minimizes (R+W/20+40S) over the single-team replacements and original batch. The spatial alternative adds (120L). Both break objective ties by response time and then workload, retaining the first exact tie. For skill (s), if (n_s) dispatchable providers exist and the batch consumes (k_s), its contribution to (S) is (sum_{j=0}^{k_s-1}1/(n_s-j)).
+
+For (L), each of six staging sites receives weight ((h_d+r_d)/2). Here (h_d) is the pooled district share of Critical calls in the fitting days, and (r_d) is the district share of released Critical calls in ((t-3600,t]), using uniform shares when the corresponding count is zero. Skills are grouped by their exact required combinations. The profile fitter retains the four most frequent combinations per priority globally, then weights them by observed counts in the matching two-hour block, with a pooled fallback for blocks with fewer than 20 calls and for blocks with no retained profiles. Within each site, the spatial term normalizes the current block's Critical profile counts across its Critical profiles. A site-profile pair is counted as lost only if it was covered before assignment and all dispatchable providers of at least one required skill within directed travel time 300 seconds are in the batch. [Fitting and forecast](allocation/study.py) · [Historical capability profiles](../emergency_response/learning/relocation/coverage.py) · [Recent demand](relocation/spatial/heuristic_workflow.py) · [Spatial scoring](../emergency_response/learning/allocation/policy.py)
+
+| # | Feature | Exact value | Retained weight |
+|---|---|---|---:|
+| 1 | `bias` | 1 | 2.3751668412354245 |
+| 2 | `free_fraction` | (F=#dispatchable/max(1,#all responders)) | 0.8734060823567639 |
+| 3 | `urgent_pending` | (U=min(1,#pending High or Critical/5)) | 0.5436499839758975 |
+| 4 | `last_provider_fraction` | Skills with exactly one dispatchable provider divided by (max(1,#skills with at least one dispatchable provider)) | 0.4228211926978006 |
+| 5 | `response_extra` | ((R(a)-R(a_0))/60) | 0.23439241526937127 |
+| 6 | `workload_delta` | ((W(a)-W(a_0))/1800) | −0.2338924802113905 |
+| 7 | `scarcity_gain` | ((S(a_0)-S(a))/5) | 0.26988019169596783 |
+| 8 | `spatial_gain` | (L(a_0)-L(a)) | 0.026220891382532988 |
+| 9 | `scarcity_when_busy` | Feature 7 times (1-F) | 0.17658737373857952 |
+| 10 | `coverage_when_urgent` | Feature 8 times (U) | 0.005285627567506698 |
+
+A responder is dispatchable only when free and on duty. The first four terms share the same weights and values across actions at one state, so they cancel in an action comparison. The last six depend on the batch, including two interactions with observed state. For this checkpoint, every allocated team books its priority points (12, 4, 2, 1) and subtracts 0.5 points per responder-hour of estimated overtime once at commitment. Work intervals run from departure to completion, with overlapping scheduled duty deducted. Strict assignments finish in simulation, and the resulting daily reward is checked against independent replay. The relocation penalty in the common evaluation formula is zero for this portfolio. [Shared representation](../emergency_response/learning/allocation/learner.py) · [Reward and Q-learning](../emergency_response/learning/relocation/learner.py)
+
+The learner calculates (Q(s,a)=sum_i w_if_i(s,a)). At a genuine decision it updates the previous chosen action by (delta=r+gammamax_{a'}Q(s',a')-Q(s,a)) and (w_ileftarrow w_i+alphadelta f_i(s,a)), using accumulated reward divided by 12. Forced allocations still contribute reward to the interval and create no new action or update. Before the first genuine decision there is no previous action to credit. The terminal update uses zero future value. Epsilon-greedy explores uniformly over distinct available batches or chooses the maximum Q-value, breaking ties in action order. Frozen evaluation uses epsilon zero and records no previous training action. All features use the current snapshot and fitted training counts. [Learning interval and terminal update](../emergency_response/learning/allocation/learner.py) · [Linear update](../emergency_response/learning/relocation/learner.py)
+
+Training starts from zero weights. Generator seeds **311, 521, and 1301** supply training day indices **0–3 each**, in that order. The learner uses seed **31**, alpha **0.003**, gamma **0.5**, and epsilon (0.30-0.20(i-1)/95) on training day (i) of the planned 96-day sequence. The retained checkpoint stops at day **12**, after **248 TD updates**, with epsilon about 0.27684. The [checkpoint](<../Part 2/results/allocation/final-study/models/learned-shared-common-12.json>) has SHA-256 `862fc72ede09b75bbc6c84c6aafa601c40b87ff9a2de4597d1396aabc9f796df`. The [training code](allocation/final_study.py) and [input manifest](<../Part 2/results/allocation/final-study/details/inputs.json>) define the sequence and preprocessing. The [reference command](allocation/reference.py) reproduces the selected archive bytes and validates the update count.
+
+The retained allocation RL provides positive aggregate improvements at normal workload, with gains that vary across scenarios. It does not consistently outperform all deterministic heuristics or satisfy operational limits under every workload. Strict CSP remains the more robust default.
+
+For a short clean-checkout check, run `bash experiments/allocation/run.sh --robustness --verify-prerequisites`. It restores the archived original training and development inputs, verifies their fingerprints and checks the retained model. It performs no training or evaluation.

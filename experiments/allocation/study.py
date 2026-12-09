@@ -136,7 +136,7 @@ def audit(trace):
     return dict(counts)
 
 
-def run_day(spec, paths, policy, *, learner=None, epsilon=0., rng=None, critical=False, cap=60, probe=False, guard=False, training_variant="common", force=None, observe=None):
+def run_day(spec, paths, policy, *, learner=None, epsilon=0., rng=None, critical=False, cap=60, probe=False, guard=False, training_variant="common", force=None, observe=None, plan_output=None):
     started = perf_counter()
     day = Day.load(spec.path, cities=CITIES)
     trace = Trace() if probe else None
@@ -163,11 +163,14 @@ def run_day(spec, paths, policy, *, learner=None, epsilon=0., rng=None, critical
     if episode:
         episode.finish()
     stats = summarize(result)
-    replay = validate_plan(day.scenario, make_plan(result), team_plan=True, **ROAD_CONFIG)
+    plan = make_plan(result)
+    replay = validate_plan(day.scenario, plan, team_plan=True, **ROAD_CONFIG)
     if not replay.valid or replay.statistics != stats:
         raise ValueError(f"Independent replay differs for {policy} on {spec.path}")
     if episode and not isclose(episode.total - episode.bonus, episode.rewards.total(stats, 0), abs_tol=1e-8):
         raise ValueError("Training reward differed from independent replay")
+    if plan_output is not None:
+        save_json(plan_output, plan)
     outcomes = stats.priority_outcomes
     extra = {}
     if observe is not None:

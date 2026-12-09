@@ -5,7 +5,7 @@ from emergency_response.learning.relocation.learner import LinearQ, Rewards
 from emergency_response.learning.relocation.policy import ACTION_FEATURE_VERSION, FEATURE_VERSION, encode_features
 from emergency_response.learning.relocation.training import Pilot, fit, load_checkpoint
 from emergency_response.project_paths import portable_path
-from experiments.late_admission.common import digest, read_json, save_csv, save_json, signature
+from experiments.late_admission.common import digest, matches_text_receipt, read_json, save_csv, save_json, signature
 from .balanced import comparison_row, verify_order
 from .workflow import COHORTS, NAMES, OUTPUT, cached, code_fingerprints, datasets, run_key
 
@@ -86,7 +86,7 @@ def variant_paths(root, name, version, gamma):
     return details, models
 
 
-def checked_variant(root, name, config, key):
+def checked_variant(root, name, config, keys):
     details, paths = variant_paths(root, name, config.feature_version, config.gamma)
     receipt = details / "run.json"
     if not receipt.is_file():
@@ -94,8 +94,8 @@ def checked_variant(root, name, config, key):
     data = read_json(receipt)
     required = {path.relative_to(root).as_posix() for path in
                 (*paths, details / "history.json", details / "selection.json")}
-    if data["key"] != key or not required <= data["files"].keys() or any(
-        not (root / path).is_file() or digest((root / path).read_bytes()) != sha
+    if data["key"] not in keys or not required <= data["files"].keys() or any(
+        not matches_text_receipt(root / path, sha)
         for path, sha in data["files"].items()
     ):
         raise ValueError(f"Incompatible saved configuration at {details}. Use --reproduce for a fresh fit.")
@@ -108,7 +108,7 @@ def checked_variant(root, name, config, key):
 
 
 def fit_variant(root, name, config, key, cohorts, demand, settings, threshold, workers, reference):
-    saved = checked_variant(root, name, config, key)
+    saved = checked_variant(root, name, config, (key,))
     if saved is not None:
         print(f"Reusing {variant_tag(config.feature_version, config.gamma)}", flush=True)
         return saved
@@ -163,28 +163,31 @@ def run_controlled(args, settings, root):
     fingerprints = code_fingerprints()
     demand, history, old_models, old_paths, receipt = archived_control(cohorts, settings, threshold, fingerprints)
     inputs = cohort_inputs(cohorts)
-    base_key = signature((receipt, inputs, fingerprints[0]))
+    base_keys = [signature((receipt, inputs, code)) for code in fingerprints]
+    base_key = base_keys[0]
     reference = history["reference"]
     configurations = [("gamma_1" if number == 5 else "A", (history, old_models, old_paths))]
     requested = LOWER_GAMMAS if number == 5 else (1.0, args.gamma)
     version = FEATURE_VERSION if number == 5 else ACTION_FEATURE_VERSION
     key = signature((base_key, number, version, requested))
-    if cached(root, number, key):
-        print(f"Main CSV: {root / 'summaries' / (name + '.csv')}")
+    if number == 6:
+        source_keys = [signature((base, 5, FEATURE_VERSION, LOWER_GAMMAS)) for base in base_keys]
+        if not any(cached(OUTPUT, 5, source_key) for source_key in source_keys):
+            raise ValueError("Complete compatible Experiment 5 in the default results directory before Experiment 6")
+        config = replace(BALANCED, gamma=args.gamma)
+        lower = checked_variant(OUTPUT, NAMES[5], config,
+                                [signature((base, asdict(config))) for base in base_keys])
+        if lower is None:
+            raise ValueError(f"Missing completed Experiment 5 checkpoint at gamma {args.gamma:g}")
+        configurations.append(("C", lower))
+
+    keys = [signature((base, number, version, requested)) for base in base_keys]
+    if any(cached(root, number, candidate) for candidate in keys):
+        print(f"Reused compatible result: {root / 'summaries' / (name + '.csv')}")
         return
     summary = root / "summaries" / f"{name}.csv"
     if summary.exists() or (details / "run.json").exists():
         raise ValueError(f"Existing incompatible summary at {summary}. Use --reproduce.")
-
-    if number == 6:
-        source_key = signature((base_key, 5, FEATURE_VERSION, LOWER_GAMMAS))
-        if not cached(OUTPUT, 5, source_key):
-            raise ValueError("Complete compatible Experiment 5 in the default results directory before Experiment 6")
-        config = replace(BALANCED, gamma=args.gamma)
-        lower = checked_variant(OUTPUT, NAMES[5], config, signature((base_key, asdict(config))))
-        if lower is None:
-            raise ValueError(f"Missing completed Experiment 5 checkpoint at gamma {args.gamma:g}")
-        configurations.append(("C", lower))
 
     for gamma in requested:
         config = replace(BALANCED, gamma=gamma, feature_version=version)

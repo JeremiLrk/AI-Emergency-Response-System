@@ -13,7 +13,7 @@ from time import perf_counter
 from emergency_response.learning.allocation.learner import AllocationQ
 from emergency_response.learning.allocation.policy import action_features
 from emergency_response.project_paths import PART2_GENERATED, PROJECT_ROOT, portable_path
-from experiments.late_admission.common import DaySpec, digest, ensure_dataset, inspect_dataset, read_json, save_csv, save_json
+from experiments.late_admission.common import DaySpec, digest, ensure_dataset, ensure_recorded_datasets, read_json, save_csv, save_json
 
 from . import final_study as final
 from .generalization import ROOT as PREVIOUS, Decisions, WORKLOADS, historical_seeds
@@ -175,7 +175,11 @@ def save_raw(path, rows):
         work.unlink(missing_ok=True)
 
 
-def historical_pool():
+def historical_pool(logs=ROOT / "logs" / "prerequisites"):
+    manifest = read_json(PREVIOUS / "inputs.json")
+    records = [{**day, "workload": entry["workload"]} for entry in manifest
+               if entry["cohort"] != "held-out" for day in entry["days"]]
+    ensure_recorded_datasets(records, logs)
     with gzip.open(PREVIOUS/"trajectories.json.gz","rt",encoding="utf-8") as f:
         rows=json.load(f)
     wanted=[r for r in rows if r["cohort"]!="held-out" and r["day"]<2]
@@ -186,12 +190,10 @@ def historical_pool():
         base.append(row)
     strict=[r for r in base if r["policy"]=="strict"]
     ds=specs([{"path":r["scenario"],**r} for r in strict])
-    for w in WORKLOADS:
-        for seed in sorted({d.seed for d in ds}):
-            cached=[d for d in ds if d.scale==w and d.seed==seed]
-            actual=inspect_dataset(cached[0].path.parent,seed,{"evaluation":16 if w==1 else 4},w)
-            if actual[:2]!=cached:
-                raise ValueError("Archived development fingerprint or path does not match")
+    if not {(d.path.relative_to(PROJECT_ROOT).as_posix(), d.seed, d.index, d.split, d.scale, d.input_signature)
+            for d in ds} <= {(r["path"], r["seed"], r["day"], r["split"], r["workload"], r["fingerprint"])
+                             for r in records}:
+        raise ValueError("Archived development evidence differs from the verified input manifest")
     return ds,base
 
 
@@ -230,7 +232,7 @@ def confirm_new_challengers(root,workers):
 
 def study(root,workers):
     archived,paths,refs,old=original_inputs(root)
-    development,base=historical_pool()
+    development,base=historical_pool(root / "logs" / "prerequisites")
     frozen_path=root/"protocol.json"
     protocol = {"reference":old,"new_seeds":NEW,"mixed_seeds":MIXED,"confirmation_seeds":CONFIRM,
                 "selection_rule":RULE,"learner_seeds":[31,57,83],"development":with_load(development)}
@@ -296,11 +298,22 @@ def main():
     parser.add_argument("--workers",type=int,default=10)
     parser.add_argument("--reproduce",action="store_true")
     parser.add_argument("--reports-only",action="store_true")
+    parser.add_argument("--verify-prerequisites", action="store_true",
+                        help="Restore and fingerprint-check archived inputs without training or evaluating")
     parser.add_argument("--confirm-new",action="store_true",help=argparse.SUPPRESS)
     a=parser.parse_args()
     if a.workers<1:
         parser.error("--workers must be positive")
     root=ROOT
+    if a.verify_prerequisites:
+        if a.reproduce or a.reports_only or a.confirm_new:
+            parser.error("--verify-prerequisites runs by itself")
+        archived, fitting, _, _ = original_inputs(root)
+        development, baselines = historical_pool()
+        final.verify_disjoint(archived, development)
+        print(f"Verified {len(archived)} original training days, {len(fitting)} fitting paths, "
+              f"{len(development)} development days and {len(baselines)} archived policy rows.")
+        return
     if a.reproduce:
         parent=OUTPUT/"reproductions"
         parent.mkdir(parents=True,exist_ok=True)

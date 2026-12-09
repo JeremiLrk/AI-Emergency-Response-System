@@ -11,7 +11,7 @@ from tempfile import mkdtemp
 from emergency_response.project_paths import PART2_GENERATED, PART2_RESULTS, PROJECT_ROOT, portable_path
 from emergency_response.relocation import RelocationSettings, STAY, TravelTimes, district, staging_medoids
 from experiments.late_admission.common import (
-    digest, ensure_dataset, read_json, save_csv, save_json, signature,
+    digest, ensure_dataset, matches_text_receipt, read_json, save_csv, save_json, signature,
 )
 
 DATA = PART2_GENERATED / "Relocation"
@@ -62,7 +62,8 @@ def code_fingerprints():
     sources = {portable_path(path): digest(path.read_bytes().replace(b"\r\n", b"\n")) for path in files}
     fingerprints = [signature(sources)]
     # Apply audited source transitions newest first for historical receipt reuse.
-    for manifest in ("experiment4_compatibility.json", "experiment3_compatibility.json"):
+    for manifest in ("submission_compatibility.json", "experiment4_compatibility.json",
+                     "experiment3_compatibility.json"):
         compatibility = read_json(Path(__file__).with_name(manifest))
         if not all(sources.get(path) == checksum for path, checksum in compatibility["after"].items()):
             break
@@ -90,7 +91,7 @@ def cached(root, number, key):
     saved = read_json(receipt)
     summary = f"summaries/{name}.csv"
     return (saved.get("key") == key and summary in saved.get("files", {})
-            and all((root / path).is_file() and digest((root / path).read_bytes()) == checksum
+            and all(matches_text_receipt(root / path, checksum)
                     for path, checksum in saved["files"].items()))
 
 

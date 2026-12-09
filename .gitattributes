@@ -1,2 +1,5 @@
 *.sh text eol=lf
 *.bash text eol=lf
+# Historical fingerprints are byte hashes for these authored inputs and the retained model.
+"Part 2/Generator/city/**" -text
+"Part 2/results/allocation/final-study/models/learned-shared-common-12.json" -text

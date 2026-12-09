@@ -52,7 +52,9 @@ def dry_plan(number, args, jobs, workers):
     elif number in (6, 7):
         print("  Verify the recorded models and compare eight frozen policies.")
     else:
-        print(f"  Freeze {args.model} before evaluating seed 73 at scales 1 and {FINAL_SCALE}")
+        print(f"  Check prior use before evaluating seed {args.evaluation_seed} at scales 1 and {FINAL_SCALE}.")
+        if args.evaluation_seed == 73:
+            print("  Seed 73 at scale 1.0 was already evaluated. Supply a fresh --evaluation-seed.")
     location = OUTPUT / ("reproductions/<new run>" if args.reproduce else "") / "summaries" / f"{name}.csv"
     print(f"  Main CSV: {location}")
 
@@ -120,22 +122,22 @@ def generalization(logs, output):
     return days
 
 
-def final_days(model, output, logs):
+def final_days(model, output, logs, seed=73):
     from .fits import OPTIONAL_WORK
     from emergency_response.learning.late_admission.training import load_checkpoint
 
     metadata, _, _ = load_checkpoint(model)
     if metadata["optional_work_limit"] != OPTIONAL_WORK:
         raise ValueError("The chosen final model must use the same optional work limit as the matched controls")
-    parent = GENERATED / "RL-Workflow-Held-Out"
+    parent = GENERATED / ("RL-Workflow-Held-Out" if seed == 73 else f"RL-Workflow-Held-Out-{seed}")
     known = known_streams((parent,))
     for scale in (1.0, FINAL_SCALE):
-        collision = overlap(73, "evaluation", 8, scale, known)
+        collision = overlap(seed, "evaluation", 8, scale, known)
         if collision:
-            raise ValueError(f"Held-out stream has evidence of previous use: {collision}")
-    selection = {"model": portable_path(model), "sha256": digest(model.read_bytes()), "generator_seed": 73,
+            raise ValueError(f"Held-out stream has evidence of previous use: {collision}. Choose a fresh --evaluation-seed.")
+    selection = {"model": portable_path(model), "sha256": digest(model.read_bytes()), "generator_seed": seed,
                  "evaluation_days": 8, "scales": [1.0, FINAL_SCALE]}
-    lock = OUTPUT / "details" / experiment_name(8) / "model-selection.json"
+    lock = OUTPUT / "details" / experiment_name(8) / ("model-selection.json" if seed == 73 else f"model-selection-{seed}.json")
     if lock.exists():
         if read_json(lock)["sha256"] != selection["sha256"]:
             raise ValueError(f"A different model was already frozen for this held-out cohort. See {lock}")
@@ -143,7 +145,7 @@ def final_days(model, output, logs):
         save_json(lock, selection)
     save_json(output / "model-selection.json", selection)
     return [day for scale in (1.0, FINAL_SCALE) for day in
-            ensure_dataset(parent / f"scale-{scale:g}", 73, {"evaluation": 8}, scale, logs)]
+            ensure_dataset(parent / f"scale-{scale:g}", seed, {"evaluation": 8}, scale, logs)]
 
 
 def run_evaluation(number, args, data, counts, summary, details, logs, workers, cache):
@@ -153,13 +155,18 @@ def run_evaluation(number, args, data, counts, summary, details, logs, workers, 
     policies = [Policy(name) for name in FIXED]
     if number == 8:
         policies.append(Policy("learned_final", args.model))
-        days = final_days(args.model, details, logs)
+        days = final_days(args.model, details, logs, args.evaluation_seed)
     else:
         for fit in SEED_FITS:
             path, _ = produce_fit(fit, data, counts, None, logs, workers, cache, allow_training=True)
             policies.append(Policy(f"learned_s{fit.seed}", path / "model.json"))
         days = [day for day in data if day.split == "validation"] if number == 6 else generalization(logs, details)
     evaluation_report(number, compare(days, policies, details, workers), details, summary=summary)
+    if number == 8:
+        save_json(details / "evaluation-inputs.json", [
+            {"path": portable_path(day.path), "seed": day.seed, "day": day.index, "split": day.split,
+             "workload": day.scale, "fingerprint": day.input_signature} for day in days
+        ])
 
 
 def main():
@@ -170,8 +177,13 @@ def main():
     parser.add_argument("--summaries-only", action="store_true",
                         help="Verify and report existing fits. Experiments 1-5 only.")
     parser.add_argument("--model", type=Path, help="Explicit final frozen model for experiment 8")
+    parser.add_argument("--evaluation-seed", type=int, help="Fresh generator seed for experiment 8")
     args = parser.parse_args()
     number = args.experiment
+    if args.evaluation_seed is not None and (number != 8 or args.evaluation_seed < 0):
+        parser.error("--evaluation-seed requires experiment 8 and a nonnegative seed")
+    if args.evaluation_seed is None:
+        args.evaluation_seed = 73
     if (args.model is None) != (number != 8):
         parser.error("Experiment 8 requires --model. Other experiments use their recorded models.")
     if args.model is not None:

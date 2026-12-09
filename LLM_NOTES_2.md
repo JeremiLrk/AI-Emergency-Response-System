@@ -1179,3 +1179,7 @@ Codex added the isolated frozen allocation evaluator and reports, including 112 
 ### Controlled allocation robustness
 
 Codex added the opt-in workload interactions and executed controlled learner-seed, generator-seed, and mixed-workload comparisons. The original frozen checkpoint and fitting data were verified against historical records and preserved. The study also replayed a small earlier workload sample to inspect preserved responder availability and froze its finalist before independent confirmation. The generator, allocation alternatives, operational reward and Q-learning equations were reused.
+
+### Submission cleanup and reproducibility
+
+Codex restored missing generated inputs from tracked manifests, verified archived relocation receipts across line-ending conversions, added tracked evaluation overlap checks, and provided a targeted command that reproduces the selected allocation checkpoint byte-for-byte. The archived results, training choices and selected policy were preserved. The experiment guide records the exact feature derivation and separates selection, confirmation and previously evaluated seed-73 results.

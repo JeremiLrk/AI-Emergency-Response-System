@@ -105,7 +105,8 @@ def run_balanced(args, requested_settings, root):
 
     receipt = read_json(archived / "run.json")
     key = signature((run_key(4, cohorts, settings, threshold, fingerprints[0]), receipt))
-    if cached(root, 4, key):
+    if any(cached(root, 4, signature((run_key(4, cohorts, settings, threshold, code), receipt)))
+           for code in fingerprints):
         print(f"Reused compatible result: {summary}")
         return
     checkpoints = [root / "models" / f"experiment4-balanced-round-{i}.json" for i in (1, 2)]
