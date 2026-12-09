@@ -1,0 +1,7 @@
+{
+  "checkpoints": {
+    "learned-shared-original-s57-12": "02f1da2bb1b20df49daa27abe94f14476308aaa75a58ae87c9bfdc30b5ec856a",
+    "learned-shared-aware-s57-12": "88ea4585d3189a5682a20eb7e09cb4d596cf259021e5df574e77fa62c59b1222"
+  },
+  "rule": "Best newly trained and best workload-aware challenger by the same frozen development rule."
+}

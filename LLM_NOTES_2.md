@@ -1175,3 +1175,7 @@ Codex added the isolated final allocation study, incremental checkpoints through
 ### Frozen generalization and workload robustness
 
 Codex added the isolated frozen allocation evaluator and reports, including 112 generalization and workload scenarios, a separately labeled reserved evaluation, and single-choice diagnostic replays. The work reused existing policies, reward, generator, simulator and independent validator. The checkpoint and fitting fingerprints were verified and the evaluation protocol was persisted before creating the new streams or opening the reserved data. No model was trained or tuned.
+
+### Controlled allocation robustness
+
+Codex added the opt-in workload interactions and executed controlled learner-seed, generator-seed, and mixed-workload comparisons. The original frozen checkpoint and fitting data were verified against historical records and preserved. The study also replayed a small earlier workload sample to inspect preserved responder availability and froze its finalist before independent confirmation. The generator, allocation alternatives, operational reward and Q-learning equations were reused.

@@ -14,6 +14,8 @@ FEATURE_NAMES = tuple(f"{action}_{name}" for action in ACTIONS for name in
 SHARED_FEATURE_NAMES = ("bias", "free_fraction", "urgent_pending", "last_provider_fraction",
                         "response_extra", "workload_delta", "scarcity_gain", "spatial_gain",
                         "scarcity_when_busy", "coverage_when_urgent")
+WORKLOAD_FEATURE_NAMES = (*SHARED_FEATURE_NAMES, "response_extra_when_busy",
+                          "workload_delta_when_recently_busy", "coverage_gain_when_recently_busy")
 MAX_RESPONSE_EXTRA = 60
 
 
@@ -73,18 +75,25 @@ class Scores:
         return (fsum(t.response_time for t in batch), workload, scarcity, loss)
 
 
-def action_features(snapshot, metrics, providers, *, shared=False):
+def action_features(snapshot, metrics, providers, *, shared=False, workload_aware=False):
     base = metrics["strict"]
     free = sum(r.can_dispatch for r in snapshot.responders) / max(1, len(snapshot.responders))
     urgent = min(1., sum(v.status == "pending" and v.incident.priority in ("High", "Critical")
                          for v in snapshot.incidents) / 5)
     rare = sum(n == 1 for n in providers.values()) / max(1, len(providers))
+    if workload_aware:
+        on_duty = [r for r in snapshot.responders if r.on_duty]
+        busy = 1 - sum(r.can_dispatch for r in on_duty)/max(1, len(on_duty)) if on_duty else 0.
+        pressure = min(1., sum(snapshot.time-600 < v.incident.timestamp <= snapshot.time
+                               for v in snapshot.incidents)/10)
     result = {}
     for action, (response, work, scarce, spatial) in metrics.items():
         local = (1., free, urgent, rare, (response-base[0])/60, (work-base[1])/1800,
                  (base[2]-scarce)/5, base[3]-spatial)
         if shared:
             result[action] = (*local, local[6] * (1-free), local[7] * urgent)
+            if workload_aware:
+                result[action] += (local[4] * busy, local[5] * pressure, local[7] * pressure)
         else:
             result[action] = tuple(x for category in ACTIONS
                                    for x in (local if category == action else (0.,)*len(local)))
@@ -152,7 +161,8 @@ class PortfolioAllocator(CspTeamAllocator):
             self.counts["genuine"] += 1
         if self.episode:
             chosen = self.episode.choose(action_features(
-                snapshot, metrics, scores.providers, shared=self.episode.learner.shared), now=snapshot.time,
+                snapshot, metrics, scores.providers, shared=self.episode.learner.shared,
+                workload_aware=getattr(self.episode.learner, "workload_aware", False)), now=snapshot.time,
                 attribution={name: {team.incident_id: {"responders": [m.responder_id for m in team.members],
                                                        "occupation": team.occupation_time}
                                     for team in batch}

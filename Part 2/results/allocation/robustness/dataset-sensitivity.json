@@ -1,0 +1,5 @@
+{
+  "different_operational_days": 5,
+  "comparison_days": 32,
+  "additional_seed_trigger_days": 8
+}

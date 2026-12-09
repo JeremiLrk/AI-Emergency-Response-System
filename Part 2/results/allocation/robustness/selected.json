@@ -1,0 +1,361 @@
+{
+  "selected": "original-rl",
+  "finalist": "learned-shared-common-24",
+  "checkpoint": "Part 2/results/allocation/final-study/models/learned-shared-common-24.json",
+  "checksum": "d07028ce3a9a991b16508fcf99f05ddb374be688edb1b6c60a274e290531a029",
+  "scores": {
+    "original-rl": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      true
+    ],
+    "learned-shared-common-24": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-common-48": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-common-96": [
+      2,
+      2,
+      -0.4524886877828109,
+      -0.11312217194570273,
+      -0.11461346886556356,
+      false
+    ],
+    "learned-shared-original-s57-12": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-original-s57-24": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-original-s57-48": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-original-s57-96": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-original-s83-12": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-original-s83-24": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-original-s83-48": [
+      2,
+      3,
+      0.0,
+      0.0,
+      -0.05889281507656108,
+      false
+    ],
+    "learned-shared-original-s83-96": [
+      2,
+      3,
+      0.0,
+      0.0,
+      -0.05889281507656108,
+      false
+    ],
+    "learned-shared-new-s31-12": [
+      2,
+      3,
+      0.0,
+      -0.27322404371584774,
+      0.07267441860464885,
+      false
+    ],
+    "learned-shared-new-s31-24": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-new-s31-48": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-new-s31-96": [
+      2,
+      2,
+      -0.4524886877828109,
+      -0.3863462156615505,
+      -0.020193337710356474,
+      false
+    ],
+    "learned-shared-matched-s31-12": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-matched-s31-24": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-matched-s31-48": [
+      2,
+      2,
+      -0.6033182503770789,
+      -0.42405360631011746,
+      -0.020193337710356474,
+      false
+    ],
+    "learned-shared-matched-s31-96": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-mixed-s31-12": [
+      2,
+      2,
+      -0.6033182503770789,
+      -0.42405360631011746,
+      -0.020193337710356474,
+      false
+    ],
+    "learned-shared-mixed-s31-24": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-mixed-s31-48": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-mixed-s31-96": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-mixed-s57-12": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-mixed-s57-24": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-mixed-s57-48": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-mixed-s57-96": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-mixed-s83-12": [
+      2,
+      2,
+      -0.4524886877828109,
+      -0.11312217194570273,
+      -0.11461346886556356,
+      false
+    ],
+    "learned-shared-mixed-s83-24": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-mixed-s83-48": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-mixed-s83-96": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-aware-s31-12": [
+      2,
+      2,
+      -0.6033182503770789,
+      -0.42405360631011746,
+      -0.020193337710356474,
+      false
+    ],
+    "learned-shared-aware-s31-24": [
+      2,
+      1,
+      -0.4524886877828109,
+      0.07236938066872511,
+      -0.12231416385328586,
+      false
+    ],
+    "learned-shared-aware-s31-48": [
+      2,
+      2,
+      -0.6033182503770789,
+      -0.42405360631011746,
+      -0.020193337710356474,
+      false
+    ],
+    "learned-shared-aware-s31-96": [
+      2,
+      2,
+      -0.6033182503770789,
+      -0.42405360631011746,
+      -0.020193337710356474,
+      false
+    ],
+    "learned-shared-aware-s57-12": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-aware-s57-24": [
+      2,
+      2,
+      -0.6033182503770789,
+      -0.42405360631011746,
+      -0.020193337710356474,
+      false
+    ],
+    "learned-shared-aware-s57-48": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-aware-s57-96": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-aware-s83-12": [
+      2,
+      3,
+      0.0,
+      0.0,
+      -0.05889281507656108,
+      false
+    ],
+    "learned-shared-aware-s83-24": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-aware-s83-48": [
+      2,
+      4,
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "learned-shared-aware-s83-96": [
+      2,
+      3,
+      -0.6033182503770789,
+      -0.15082956259426972,
+      -0.09286775631500532,
+      false
+    ]
+  },
+  "rule": "Prefer models meeting the strict Critical/High/total and 105% overtime limits at more workloads. Then prefer more workloads meeting Critical/High/total and reward versus original RL. Then maximize worst heavy-workload Critical rate change versus original RL, followed by mean Critical and High rate changes versus original RL. Stable ties favor original RL, then archive order."
+}

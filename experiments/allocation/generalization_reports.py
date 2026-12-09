@@ -74,8 +74,8 @@ def paired(rows, model):
                    **{f"{k}_base": base[k] for k in METRICS}}
 
 
-def paired_aggregate(rows, seed):
-    for field in METRICS:
+def paired_aggregate(rows, seed, *, metrics=METRICS):
+    for field in metrics:
         values = [r[f"{field}_delta"] for r in rows if r[f"{field}_delta"] is not None]
         if not values:
             continue

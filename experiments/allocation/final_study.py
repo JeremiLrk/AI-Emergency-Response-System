@@ -31,15 +31,15 @@ def config(name, weights, mode="learned"):
     return name, mode, weights, False, 60
 
 
-def training(root, days, paths, name, milestones, planned, *, variant="common", seed=31, mode="learned"):
-    model, rng = (DeferralQ() if mode == "deferral" else AllocationQ(shared=True)), Random(seed)
+def training(root, days, paths, name, milestones, planned, *, variant="common", seed=31, mode="learned", record_workload=False):
+    model, rng = (DeferralQ() if mode == "deferral" else AllocationQ(shared=True, workload_aware=mode == "workload-learned")), Random(seed)
     rows, configurations = [], []
     for index, day in enumerate(days, 1):
         epsilon = .30 - .20 * (index-1) / (planned-1)
         options = {} if variant == "common" else {"training_variant": variant}
         started = perf_counter()
         row = run_day(day, paths, mode, learner=model, epsilon=epsilon, rng=rng, **options)
-        rows.append({**row, "episode": index, "epsilon": epsilon, "episode_seconds": perf_counter()-started})
+        rows.append({**row, **({"workload": day.scale} if record_workload else {}), "episode": index, "epsilon": epsilon, "episode_seconds": perf_counter()-started})
         if index % 12 == 0:
             print(f"{name}: {index}/{len(days)}", flush=True)
         if index in milestones:
@@ -51,6 +51,7 @@ def training(root, days, paths, name, milestones, planned, *, variant="common", 
                 "training_reward": {"overtime_points_per_hour": 1 if variant == "overtime" else .5,
                                     "preservation_scale": .30 if variant == "preservation" else 0,
                                     "normalize_by": 12},
+                **({"training_workloads": [d.scale for d in days[:index]]} if record_workload else {}),
                 "deferral": {"wait": WAIT, "minimum_slack": MIN_SLACK, "minimum_occupation": MIN_OCCUPATION}
                 if mode == "deferral" else None,
                 "fitting_paths": [portable_path(p) for p in paths], "planned_days": planned,
@@ -244,7 +245,7 @@ def read_config(root, name):
         return name, name, None, False, 60
     model = read_json(root/"models"/f"{name}.json")
     mode = model.get("mode", "learned")
-    learner = DeferralQ(model["weights"]) if mode == "deferral" else AllocationQ(model["weights"], shared=True)
+    learner = DeferralQ(model["weights"]) if mode == "deferral" else AllocationQ(model["weights"], shared=True, workload_aware=mode == "workload-learned")
     if (model["feature_version"] != learner.feature_version or tuple(model["feature_names"]) != learner.feature_names
             or model["routing"] != ROAD_CONFIG or model["solver"] != SOLVER
             or model["gamma"] != learner.gamma or model["alpha"] != learner.alpha):

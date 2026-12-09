@@ -237,3 +237,15 @@ The evaluator verifies the retained shared-allocation checkpoint against the fin
 The default report is under `Part 2/results/allocation/generalization/`. Open `summary.csv` for pooled and per-seed metrics. The `details/` directory holds daily data, paired distributions, decision context, and diagnostic single-choice interventions. Wins mean higher timeliness/reward or lower workload/overtime. Percentage-point changes use pooled call counts, while the mean and median daily changes give days equal weight. The reserved results have their own cohort label. The five SVG figures are generated with Gnuplot. The compressed trajectory file holds the source evidence.
 
 The interventions keep the same frozen continuation in both branches and use the strict CSP batch for one previously observed RL decision. They establish the simulated effect of that substitution at the reproduced state. Comparisons of decision context or divergent whole-day policy runs describe associations.
+
+### Allocation RL seed and workload optimization
+
+```bash
+bash experiments/allocation/run.sh --robustness --workers 10 --reproduce
+```
+
+This study verifies the archived original RL model and all four seed-31 checkpoints before training. It keeps the original fitting days, CSP alternatives, reward and Q-learning update. The original, new and matched 96-day sequences and the mixed 96-day sequence are recorded with generator seeds, day indices and demand multipliers. Each mixed sequence contains 24 days per workload. Its four-workload cycle rotates by generator-seed block, and the matched control uses the same generator seeds and day indices at workload 1.0. Learner seeds 31, 57 and 83 control exploration only. The development comparison uses days 0 and 1 from each of four earlier seeds at each workload. The finalists are frozen before four fresh generator seeds produce 64 normal and 48 shifted-load confirmation days.
+
+The opt-in `allocation-v3` adds three terms to `allocation-v2`: response-time change multiplied by on-duty busy fraction, and workload and spatial coverage changes multiplied by recent observed demand. Demand pressure is the number of releases in the last ten minutes divided by ten and capped at one. Thus response, occupation and spatial effects can change rankings as the observable situation changes. Generator parameters are excluded from the input features. All settings otherwise use the original epsilon schedule from 0.30 to 0.10 over 96 days, alpha 0.003, gamma 0.5 and the original operational reward divided by 12.
+
+Open `Part 2/results/allocation/robustness/summary.csv` for pooled and per-seed performance. `learning-curve.csv` includes the checkpoints and learning diagnostics. The details directory holds paired comparisons, same-state model rankings, and a small set of earlier-workload trajectory replays. The replays measure time to the next assignment for a substituted-out responder and include one controlled intervention per workload. The recorded confirmation rule governs promotion even when development performance favors a challenger. The figures use Gnuplot.

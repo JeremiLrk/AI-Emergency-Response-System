@@ -1,0 +1,5 @@
+workload,days,preserved_responder_slots,median_wait_to_next_assignment_seconds,assigned_again,critical_before_counterfactual_completion,median_added_team_arrival_seconds,median_added_occupation_seconds,next_job_changes_district,genuine_decisions,median_candidate_substitutions,top_district_critical_capture_percent,overlapping_critical_releases_scored
+0.75,4,83,832.5,72,8,6.2506369174443535,0.0,47,69,2,30.275229357798164,109
+1.0,4,84,776.0096065177713,80,3,0.0,0.0,61,75,1,34.82142857142857,112
+1.25,4,74,550.0,70,7,0.0,0.0,49,68,1.0,28.571428571428573,147
+1.5,4,85,353.0,83,1,0.0,0.0,58,75,1,34.48275862068966,174

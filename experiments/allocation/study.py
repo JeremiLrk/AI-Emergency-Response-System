@@ -176,6 +176,11 @@ def run_day(spec, paths, policy, *, learner=None, epsilon=0., rng=None, critical
             "skills": sorted(view.incident.required_capabilities), "timely": view.deadline_result == "met",
             "team": list(view.responder_ids),
         } for view in result.incidents]}
+        if getattr(observe, "record_assignments", False):
+            extra["trajectory_assignments"] = [
+                {"id": a.incident_id, "responder": a.responder_id, "departure": a.departure_time,
+                 "arrival": a.arrival_time, "completion": a.completion_time,
+                 "origin": a.route.nodes[0], "destination": a.route.nodes[-1]} for a in result.assignments]
     if isinstance(allocator, DeferralAllocator):
         departures = {a.incident_id: a.departure_time for a in result.assignments}
         handled = {i.incident.id for i in result.incidents if i.deadline_result == "met"}
@@ -215,7 +220,8 @@ def evaluate_task(task):
     out = []
     for name, mode, weights, critical, cap in configurations:
         learner = (DeferralQ(weights) if mode == "deferral" else
-                   AllocationQ(weights, shared=name.startswith("learned-shared"))) if weights is not None else None
+                   AllocationQ(weights, shared=name.startswith("learned-shared") or mode == "workload-learned",
+                               workload_aware=mode == "workload-learned")) if weights is not None else None
         row = run_day(day, paths, mode, learner=learner, critical=critical, cap=cap, guard=name.endswith("-guarded"))
         if learner and learner.weights != tuple(weights):
             raise ValueError("Frozen weights changed")

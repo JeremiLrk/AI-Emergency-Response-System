@@ -1,0 +1,9 @@
+{
+  "learned_reference": "original-rl",
+  "finalist": "learned-shared-common-24",
+  "promote": false,
+  "heavy_critical_retained": true,
+  "normal_reference_outcomes_retained_and_eligible": true,
+  "eligible_workloads": 2,
+  "reference_eligible_workloads": 2
+}

@@ -34,3 +34,4 @@ __pycache__/
 /Part 2/results/allocation/details/logs/
 /Part 2/results/allocation/final-study/details/logs/
 /Part 2/results/allocation/generalization/logs/
+/Part 2/results/allocation/robustness/logs/

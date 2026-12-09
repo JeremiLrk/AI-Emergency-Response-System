@@ -4,17 +4,22 @@ from math import isfinite
 from types import SimpleNamespace
 
 from ..relocation.learner import LearningDay, LinearQ, Rewards
-from .policy import FEATURE_NAMES, SHARED_FEATURE_NAMES
+from .policy import FEATURE_NAMES, SHARED_FEATURE_NAMES, WORKLOAD_FEATURE_NAMES
 
 
 class AllocationQ(LinearQ):
-    def __init__(self, weights=None, *, alpha=.003, gamma=.5, shared=False):
+    def __init__(self, weights=None, *, alpha=.003, gamma=.5, shared=False, workload_aware=False):
         if not isfinite(alpha) or alpha <= 0 or not 0 <= gamma <= 1:
             raise ValueError("Invalid allocation Q parameters")
         self.alpha, self.gamma = alpha, gamma
+        if workload_aware and not shared:
+            raise ValueError("Workload interactions require shared features")
         self.shared = shared
+        self.workload_aware = workload_aware
         self.feature_version = "allocation-v2" if shared else "allocation-v1"
         self.feature_names = SHARED_FEATURE_NAMES if shared else FEATURE_NAMES
+        if workload_aware:
+            self.feature_version, self.feature_names = "allocation-v3", WORKLOAD_FEATURE_NAMES
         self.weights = (0.,) * len(self.feature_names) if weights is None else tuple(weights)
         if len(self.weights) != len(self.feature_names) or not all(isfinite(w) for w in self.weights):
             raise ValueError("Invalid allocation checkpoint weights")

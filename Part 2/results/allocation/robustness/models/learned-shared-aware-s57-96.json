@@ -1,0 +1,857 @@
+{
+  "weights": [
+    6.879724134730788,
+    2.0052838563240494,
+    1.9867585788393047,
+    1.888875118223795,
+    0.803330189550316,
+    -0.3083567958449664,
+    0.639879873086161,
+    0.07859951979018837,
+    0.4681906711151352,
+    0.004096617855895419,
+    0.43918072239209366,
+    -0.151937708958988,
+    0.03818123341681637
+  ],
+  "feature_names": [
+    "bias",
+    "free_fraction",
+    "urgent_pending",
+    "last_provider_fraction",
+    "response_extra",
+    "workload_delta",
+    "scarcity_gain",
+    "spatial_gain",
+    "scarcity_when_busy",
+    "coverage_when_urgent",
+    "response_extra_when_busy",
+    "workload_delta_when_recently_busy",
+    "coverage_gain_when_recently_busy"
+  ],
+  "feature_version": "allocation-v3",
+  "alpha": 0.003,
+  "gamma": 0.5,
+  "learner_seed": 57,
+  "training_round": 1,
+  "training_variant": "common",
+  "mode": "workload-learned",
+  "trained_days": [
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-0.75-training/Scenario1",
+      "seed": 4051,
+      "day": 0,
+      "split": "training",
+      "fingerprint": "189573cc321a6ae24b49ab122f7bc628ed5cbda9dcf4c00800539dce6669306c"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.00-training/Scenario2",
+      "seed": 4051,
+      "day": 1,
+      "split": "training",
+      "fingerprint": "d26e2c3fa3b240e05457d7cb2f07264487bbaedb903c599ef15b62a5ba2a205e"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.25-training/Scenario3",
+      "seed": 4051,
+      "day": 2,
+      "split": "training",
+      "fingerprint": "e74a8e73af985491b315f2270c9ce1590b79fddb34b229ac94ec0db185b88aec"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.50-training/Scenario4",
+      "seed": 4051,
+      "day": 3,
+      "split": "training",
+      "fingerprint": "78a19ca1a0de82582889bd17829b39ab66ee15898b9d74fa65503184b7462765"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-0.75-training/Scenario5",
+      "seed": 4051,
+      "day": 4,
+      "split": "training",
+      "fingerprint": "04b6f2f98c2ed123ae466b59e877f8cc656935ddde9082ceb80c180742030733"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.00-training/Scenario6",
+      "seed": 4051,
+      "day": 5,
+      "split": "training",
+      "fingerprint": "cd1df3289e3e57c26e9647c4046917bf5bc3fbeaffba2478621a24e32547ceab"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.25-training/Scenario7",
+      "seed": 4051,
+      "day": 6,
+      "split": "training",
+      "fingerprint": "3e5ea98f8863134095ffd791eb91afa2f162d364cccc0ab33846bec662bd297e"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.50-training/Scenario8",
+      "seed": 4051,
+      "day": 7,
+      "split": "training",
+      "fingerprint": "55ec55f8ca793ee52ae739294a079198b019ba03aefcf28378c8efb5b4065c2b"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-0.75-training/Scenario9",
+      "seed": 4051,
+      "day": 8,
+      "split": "training",
+      "fingerprint": "51bd463f6f5345554dc7d041045e8abb1392e1213e20d92b295057328902d2a5"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.00-training/Scenario10",
+      "seed": 4051,
+      "day": 9,
+      "split": "training",
+      "fingerprint": "b56440305e48f1a7bf2a2f2d55b5e68f6c17e3676ba3109391aae99706502e01"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.25-training/Scenario11",
+      "seed": 4051,
+      "day": 10,
+      "split": "training",
+      "fingerprint": "93e062cccefc229e5596b2814147e9a8820df50bba509a1a10ae9e5090b45641"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.50-training/Scenario12",
+      "seed": 4051,
+      "day": 11,
+      "split": "training",
+      "fingerprint": "13a700f791472f7805b5f0661f01edcfbd33fb83d986facdb3798c7a842c69c0"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-0.75-training/Scenario13",
+      "seed": 4051,
+      "day": 12,
+      "split": "training",
+      "fingerprint": "9e8f17410ee5c5c3f5c1e3dd3bff1fbe52416aa41947bc0f0ea965872a2d9206"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.00-training/Scenario14",
+      "seed": 4051,
+      "day": 13,
+      "split": "training",
+      "fingerprint": "941df4be18986ae02752ecfb0947d5d457aa820586ef242918c7e167e5c220a7"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.25-training/Scenario15",
+      "seed": 4051,
+      "day": 14,
+      "split": "training",
+      "fingerprint": "73e911882c8a384cdace58c4c8493ac33d7a24d872c09d024157e1bbe15d93eb"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.50-training/Scenario16",
+      "seed": 4051,
+      "day": 15,
+      "split": "training",
+      "fingerprint": "b585f6b7a643df4624742063e20a44b38eb39d689b47a0b406e13c70bfe65483"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-0.75-training/Scenario17",
+      "seed": 4051,
+      "day": 16,
+      "split": "training",
+      "fingerprint": "7d59d0aa434a3a8d0120dc363808660788e83b81bb339383ec31d0d49826fbae"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.00-training/Scenario18",
+      "seed": 4051,
+      "day": 17,
+      "split": "training",
+      "fingerprint": "4c322d8a696c4bd6c74c3e9b51cf058d68e0b9984c2387c545a7db3fb7e31a48"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.25-training/Scenario19",
+      "seed": 4051,
+      "day": 18,
+      "split": "training",
+      "fingerprint": "f318f53d12be7c027c18fe1a7d0ed23e4a6f67f7c3e3477bf74bf131ec146850"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.50-training/Scenario20",
+      "seed": 4051,
+      "day": 19,
+      "split": "training",
+      "fingerprint": "a626ecbf5c9b5915dfd9e84dd3e88831003607480a0cd59ba99514c587cc8449"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-0.75-training/Scenario21",
+      "seed": 4051,
+      "day": 20,
+      "split": "training",
+      "fingerprint": "927290cc81f9e9de502551398c97a1dea5b680ecb1d59317fa42efba83df671a"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.00-training/Scenario22",
+      "seed": 4051,
+      "day": 21,
+      "split": "training",
+      "fingerprint": "0446cb3f6a90ef7978af8faeaf6cdfbd1664063ca70f9be267f939cb84f218f4"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.25-training/Scenario23",
+      "seed": 4051,
+      "day": 22,
+      "split": "training",
+      "fingerprint": "779b3cde2c44e866e05292d2e98d667ec69cb7c04f78683729e8eb618e6c6dd1"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4051/load-1.50-training/Scenario24",
+      "seed": 4051,
+      "day": 23,
+      "split": "training",
+      "fingerprint": "6f28cb0ad1676db94ad75aaa28b725a25a774dd9babbb07c8d46726049fbd3bb"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.00-training/Scenario1",
+      "seed": 4057,
+      "day": 0,
+      "split": "training",
+      "fingerprint": "62464986a76a7e8111a6ef4e57d633d762bb38316d8c66ca1384af87ad6d6e70"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.25-training/Scenario2",
+      "seed": 4057,
+      "day": 1,
+      "split": "training",
+      "fingerprint": "bc52a9e870753dfa967e0a5dad06207d858ba4af1f37424d363a04bcefdecb12"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.50-training/Scenario3",
+      "seed": 4057,
+      "day": 2,
+      "split": "training",
+      "fingerprint": "154de5f97787143363129bad56753d81c589af9f1890a028179e82a20f3f260c"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-0.75-training/Scenario4",
+      "seed": 4057,
+      "day": 3,
+      "split": "training",
+      "fingerprint": "96fbf2b65654eda70a273402b470fe9bb95b5662183ac55327ddde799b9026ce"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.00-training/Scenario5",
+      "seed": 4057,
+      "day": 4,
+      "split": "training",
+      "fingerprint": "3c87ebd37c2a7487ade2834f669c2c96e03fdcd0e655368e21292e1f099f451a"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.25-training/Scenario6",
+      "seed": 4057,
+      "day": 5,
+      "split": "training",
+      "fingerprint": "efb773aaa57cea0468e4356681698e8f6c406cec0fd9b9a4cbe98a4b9a8b0a21"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.50-training/Scenario7",
+      "seed": 4057,
+      "day": 6,
+      "split": "training",
+      "fingerprint": "052b9793d7be411fc934e08435f22dbe4a793a9601c0f0cc7f2f8d1de7bca3a7"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-0.75-training/Scenario8",
+      "seed": 4057,
+      "day": 7,
+      "split": "training",
+      "fingerprint": "14c1fab879f3d66fe7a5c05739df7fa59df4defca35f3933e42818cc90cf39b8"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.00-training/Scenario9",
+      "seed": 4057,
+      "day": 8,
+      "split": "training",
+      "fingerprint": "4a66fa9b9720e7430e06ab944ea5f584541bd5e2dedff5be9595c08e53f9508e"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.25-training/Scenario10",
+      "seed": 4057,
+      "day": 9,
+      "split": "training",
+      "fingerprint": "112f0b61085fddb96a9012f766e99ece73dc1f017baa430c09bee3b7ceee4d62"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.50-training/Scenario11",
+      "seed": 4057,
+      "day": 10,
+      "split": "training",
+      "fingerprint": "12175d62b1f6c91571fad1c80a1b0e397827bcd43340d1a980e3921ccb599dcc"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-0.75-training/Scenario12",
+      "seed": 4057,
+      "day": 11,
+      "split": "training",
+      "fingerprint": "d6b2cd6cf84405c7daf745e960323fa16cfd3daf94dc758cbe705c697a6f3a1d"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.00-training/Scenario13",
+      "seed": 4057,
+      "day": 12,
+      "split": "training",
+      "fingerprint": "ab520674e6bba0ce3833e3b7bb9fd437a560154eb164c74a4cc3b31d4cad46f9"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.25-training/Scenario14",
+      "seed": 4057,
+      "day": 13,
+      "split": "training",
+      "fingerprint": "846475284effa944e5773ab217c2606bafbedd20faed22fed36ddda2403310c7"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.50-training/Scenario15",
+      "seed": 4057,
+      "day": 14,
+      "split": "training",
+      "fingerprint": "99bec23463ef753d7558194c90ae97ea83eaf6194b4bca6a3b5d80a4a69e8bcd"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-0.75-training/Scenario16",
+      "seed": 4057,
+      "day": 15,
+      "split": "training",
+      "fingerprint": "a40a499190a681ed54f2e8f66666211f3d5b77e6840cf101b5999ffd0a3538a8"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.00-training/Scenario17",
+      "seed": 4057,
+      "day": 16,
+      "split": "training",
+      "fingerprint": "4aa96ea83acde2e85ce2ca77b38569a2146e1a0087fa8b49147144d9d17c371b"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.25-training/Scenario18",
+      "seed": 4057,
+      "day": 17,
+      "split": "training",
+      "fingerprint": "c6b8e0c2f732e291066b5779426f0d2cfdfb872af9ed6ab45b937e0457da2432"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.50-training/Scenario19",
+      "seed": 4057,
+      "day": 18,
+      "split": "training",
+      "fingerprint": "5911bb16c8a965421abc94c1f3eeebbe33805a452ccda383b29f39d2a2065470"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-0.75-training/Scenario20",
+      "seed": 4057,
+      "day": 19,
+      "split": "training",
+      "fingerprint": "dcd25ef9c96a6f9c01c5f3e2444b617868ba6f692ab8e2ac84c1c7ca0b69aa65"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.00-training/Scenario21",
+      "seed": 4057,
+      "day": 20,
+      "split": "training",
+      "fingerprint": "bcd614350ff542c979e192d6c7bd09e87c966c07f60fa8dd45ee13a097869b27"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.25-training/Scenario22",
+      "seed": 4057,
+      "day": 21,
+      "split": "training",
+      "fingerprint": "1e871f20a5fd8b86ea9b4607edc0ee963f1bf31da6490b1670d3c1110d40be63"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-1.50-training/Scenario23",
+      "seed": 4057,
+      "day": 22,
+      "split": "training",
+      "fingerprint": "79f380da22fd18aca32f8866f6f5223e7d2f1f4722f7c6d3698fd1559f673a1d"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4057/load-0.75-training/Scenario24",
+      "seed": 4057,
+      "day": 23,
+      "split": "training",
+      "fingerprint": "740040ad883e884ada69977e3fab28186141510ee262beaa3b2d374f4e25793b"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.25-training/Scenario1",
+      "seed": 4073,
+      "day": 0,
+      "split": "training",
+      "fingerprint": "9ee661df743da682c082d3c9f7e1e03c0f4c293697efd5c67e30252778af18ce"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.50-training/Scenario2",
+      "seed": 4073,
+      "day": 1,
+      "split": "training",
+      "fingerprint": "527ce1b13dac9738407837f6ce75575bac23284f1716fe14e5a9de1c794d580f"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-0.75-training/Scenario3",
+      "seed": 4073,
+      "day": 2,
+      "split": "training",
+      "fingerprint": "40705bf8b383c1601f13a4433ddb4baf05512d66fec791da2af94299ec21ad40"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.00-training/Scenario4",
+      "seed": 4073,
+      "day": 3,
+      "split": "training",
+      "fingerprint": "b5739eb6def5f12a1e37917897634fccff89ce65260b3d929990eabca9092557"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.25-training/Scenario5",
+      "seed": 4073,
+      "day": 4,
+      "split": "training",
+      "fingerprint": "d5f8493dda7c6aac21cb4623320cf2f2917f45fe673094c6470069a23a7ef297"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.50-training/Scenario6",
+      "seed": 4073,
+      "day": 5,
+      "split": "training",
+      "fingerprint": "98af573716dde3d25967bac873b6e5fb94d3e5dbfbc92613879c35b9c6cb1182"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-0.75-training/Scenario7",
+      "seed": 4073,
+      "day": 6,
+      "split": "training",
+      "fingerprint": "8390d1971092d8ef03931fed14e8287f400de886ba8803953a5096ff6342da04"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.00-training/Scenario8",
+      "seed": 4073,
+      "day": 7,
+      "split": "training",
+      "fingerprint": "89795770e69227b6f4c94533763d04114df64b432194bde3e54938cc44c8802d"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.25-training/Scenario9",
+      "seed": 4073,
+      "day": 8,
+      "split": "training",
+      "fingerprint": "2c0e86a9c615fc4fa1ccb8d673224596888bd4974f1e32663d1ae26c634cc624"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.50-training/Scenario10",
+      "seed": 4073,
+      "day": 9,
+      "split": "training",
+      "fingerprint": "3f56d80489fdd8d41a8e22da0db52109f58cd65c3123414a0b2c63765d8b77fa"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-0.75-training/Scenario11",
+      "seed": 4073,
+      "day": 10,
+      "split": "training",
+      "fingerprint": "2948a921930b8a11ef70fa4fd509314fa6cca27b59e4ddc82e0368612bd3b022"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.00-training/Scenario12",
+      "seed": 4073,
+      "day": 11,
+      "split": "training",
+      "fingerprint": "7768692fce518028ebbe18e3190f6d9a5747fd87f2d9e2ed4d5a490a5e177e2b"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.25-training/Scenario13",
+      "seed": 4073,
+      "day": 12,
+      "split": "training",
+      "fingerprint": "53572303245c39d16b64e10bf7f270e23423d0fc09b9b9b03aa1551b58c12627"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.50-training/Scenario14",
+      "seed": 4073,
+      "day": 13,
+      "split": "training",
+      "fingerprint": "ded3fc48199f394f8e5f18b75bdee4aa4f341908b3f8d4cf38aa3097bba63e17"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-0.75-training/Scenario15",
+      "seed": 4073,
+      "day": 14,
+      "split": "training",
+      "fingerprint": "89de07a29435d43a842741938745aac9835802b2eff61afb15970d4b0c477b17"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.00-training/Scenario16",
+      "seed": 4073,
+      "day": 15,
+      "split": "training",
+      "fingerprint": "da972b33d42b7af6fac4dde61169393d7c9ada6e122f7da949a61fc103801482"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.25-training/Scenario17",
+      "seed": 4073,
+      "day": 16,
+      "split": "training",
+      "fingerprint": "a2cc190fbdb23f467cbdf7152f7a99718f0358f3e37053186254aae23529b8e5"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.50-training/Scenario18",
+      "seed": 4073,
+      "day": 17,
+      "split": "training",
+      "fingerprint": "5a0b840513374718dc6a99e2fb1ba73fc167baaccb8f17d656bb206975b89877"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-0.75-training/Scenario19",
+      "seed": 4073,
+      "day": 18,
+      "split": "training",
+      "fingerprint": "b8feed1396150f15a6e8e6f881c3f84b8b9ae569f8e274e4ea654deddc158237"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.00-training/Scenario20",
+      "seed": 4073,
+      "day": 19,
+      "split": "training",
+      "fingerprint": "f1e9fb8a040db1933a5df0f1845deed5c3a25d425b1c0e87912344fd9dcfaf64"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.25-training/Scenario21",
+      "seed": 4073,
+      "day": 20,
+      "split": "training",
+      "fingerprint": "674e7ff86de14164ece65d882fa63899dc629efec22d1e17130d72e9aa3b90c5"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.50-training/Scenario22",
+      "seed": 4073,
+      "day": 21,
+      "split": "training",
+      "fingerprint": "24d8fc28e91134641fa27f22dd852962988e0eddb7b06c2941a671e5a2e23cbe"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-0.75-training/Scenario23",
+      "seed": 4073,
+      "day": 22,
+      "split": "training",
+      "fingerprint": "ac9d1088ced804d44488a5e1baa36fa73ac79d3cc617cba641ed74d396224c64"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4073/load-1.00-training/Scenario24",
+      "seed": 4073,
+      "day": 23,
+      "split": "training",
+      "fingerprint": "490eef4cb64e30db2bad1d178072fcd1ce0d4f3e55ac39e9c947f6277d84b5d0"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.50-training/Scenario1",
+      "seed": 4079,
+      "day": 0,
+      "split": "training",
+      "fingerprint": "3bf57c5b0ee637255ae2854f1e2cad463809ecd8ca45e519639520529d777465"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-0.75-training/Scenario2",
+      "seed": 4079,
+      "day": 1,
+      "split": "training",
+      "fingerprint": "d2c98ff0ca35affe2bd4b01eaf3d58b41b9b83afb87e27ca42513a424de80a2e"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.00-training/Scenario3",
+      "seed": 4079,
+      "day": 2,
+      "split": "training",
+      "fingerprint": "cdc8512917a3b1bf1567b14f47a621eeaedc3dd7b8dea2c3ac81e95dfcd385ed"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.25-training/Scenario4",
+      "seed": 4079,
+      "day": 3,
+      "split": "training",
+      "fingerprint": "9a548e3b71961195acf6cc8af69ee1f9ba58c79bf3bf6330965fdc63ee7bff1c"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.50-training/Scenario5",
+      "seed": 4079,
+      "day": 4,
+      "split": "training",
+      "fingerprint": "9dc4d0b8b198ef71dc3736fc3114a99fd454fd8d44f8964c3f0e9b17ea88619e"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-0.75-training/Scenario6",
+      "seed": 4079,
+      "day": 5,
+      "split": "training",
+      "fingerprint": "aa02c142d70691cdaf05fa15e1522d265af6b1a241712aa80403d8e865557269"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.00-training/Scenario7",
+      "seed": 4079,
+      "day": 6,
+      "split": "training",
+      "fingerprint": "41ea26e7f8b2866a0a795fea1d7f2af8391986733dc515dfe0de30401c24908b"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.25-training/Scenario8",
+      "seed": 4079,
+      "day": 7,
+      "split": "training",
+      "fingerprint": "e06abf9dd7636f43fec9281b52c791b705dd95f6a226cac790e2d5a6adb2cedb"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.50-training/Scenario9",
+      "seed": 4079,
+      "day": 8,
+      "split": "training",
+      "fingerprint": "3271b82e866b10d15a417787572909538555807ca5e99cb13e4dbd881c09154c"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-0.75-training/Scenario10",
+      "seed": 4079,
+      "day": 9,
+      "split": "training",
+      "fingerprint": "d01ba5f6b411a32bd9052842989a9a1e691551a3dc8367c7636300c713114ff4"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.00-training/Scenario11",
+      "seed": 4079,
+      "day": 10,
+      "split": "training",
+      "fingerprint": "692f222700f173ec045737b2aa218235267a9adc65492cd4602e154ec2a3d63f"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.25-training/Scenario12",
+      "seed": 4079,
+      "day": 11,
+      "split": "training",
+      "fingerprint": "f7acd495015766dcd54f08ed8c4df3ab80311d82ec1d5879676e41dd2304a06a"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.50-training/Scenario13",
+      "seed": 4079,
+      "day": 12,
+      "split": "training",
+      "fingerprint": "d55de56d57e0c7a5ab21586a5396b2d75d946201ef5896e6545a75f70a9207b7"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-0.75-training/Scenario14",
+      "seed": 4079,
+      "day": 13,
+      "split": "training",
+      "fingerprint": "f93e1fb14f96ce228464a2bee40268effbbe950b644cbda27ec493b9b980bd53"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.00-training/Scenario15",
+      "seed": 4079,
+      "day": 14,
+      "split": "training",
+      "fingerprint": "f0d46774dc91d2a9b729f6bfb0eb984c52c22260fe6ae8b6501aea9026773a1d"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.25-training/Scenario16",
+      "seed": 4079,
+      "day": 15,
+      "split": "training",
+      "fingerprint": "8b39994fd724ea9b25fe628d89ba82a8341dc92d7b0c9c62858f03b867538548"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.50-training/Scenario17",
+      "seed": 4079,
+      "day": 16,
+      "split": "training",
+      "fingerprint": "53725c9fe17321f6331e2c3d164717b7ddc9353defe75bb8959ab4b2074c017c"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-0.75-training/Scenario18",
+      "seed": 4079,
+      "day": 17,
+      "split": "training",
+      "fingerprint": "c24cf61c12153edc46c43ebfeb1c379a0324d85276eaba0239027cc0554910ef"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.00-training/Scenario19",
+      "seed": 4079,
+      "day": 18,
+      "split": "training",
+      "fingerprint": "76c3c406099af1c150212a6a59de4cc639809e8f8f518f8b73886bdfab8d96a9"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.25-training/Scenario20",
+      "seed": 4079,
+      "day": 19,
+      "split": "training",
+      "fingerprint": "6ff18c67d2b5c252ff253b87d145ae408910b60bef51dab908fec19c683a24d0"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.50-training/Scenario21",
+      "seed": 4079,
+      "day": 20,
+      "split": "training",
+      "fingerprint": "f19aef5de65d83fb1ad7019e38e2df038120d5ed455b29e406da399727da3c79"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-0.75-training/Scenario22",
+      "seed": 4079,
+      "day": 21,
+      "split": "training",
+      "fingerprint": "481aa964aee4fc4b81bcbe256584a6185ac739428798706b340217c686b34809"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.00-training/Scenario23",
+      "seed": 4079,
+      "day": 22,
+      "split": "training",
+      "fingerprint": "6319389edba100dd6df92ed91f81d93b7eb9f0faeb205f20de33f088f0fae630"
+    },
+    {
+      "path": "Part 2/Generated/AllocationRobustness/seed-4079/load-1.25-training/Scenario24",
+      "seed": 4079,
+      "day": 23,
+      "split": "training",
+      "fingerprint": "4137258da590d26d94fb0110c3f833fe451177ad69b2f27299163f62d94c498c"
+    }
+  ],
+  "training_reward": {
+    "overtime_points_per_hour": 0.5,
+    "preservation_scale": 0,
+    "normalize_by": 12
+  },
+  "training_workloads": [
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    0.75,
+    1.0,
+    1.25
+  ],
+  "deferral": null,
+  "fitting_paths": [
+    "Part 2/Generated/Relocation/seed-311-training/Scenario1",
+    "Part 2/Generated/Relocation/seed-311-training/Scenario2",
+    "Part 2/Generated/Relocation/seed-311-training/Scenario3",
+    "Part 2/Generated/Relocation/seed-311-training/Scenario4",
+    "Part 2/Generated/Relocation/seed-521-training/Scenario1",
+    "Part 2/Generated/Relocation/seed-521-training/Scenario2",
+    "Part 2/Generated/Relocation/seed-521-training/Scenario3",
+    "Part 2/Generated/Relocation/seed-521-training/Scenario4",
+    "Part 2/Generated/Relocation/seed-1301-training/Scenario1",
+    "Part 2/Generated/Relocation/seed-1301-training/Scenario2",
+    "Part 2/Generated/Relocation/seed-1301-training/Scenario3",
+    "Part 2/Generated/Relocation/seed-1301-training/Scenario4"
+  ],
+  "planned_days": 96,
+  "epsilon": [
+    0.3,
+    0.1
+  ],
+  "last_epsilon": 0.09999999999999998,
+  "common_reward": {
+    "on_time": [
+      12,
+      4,
+      2,
+      1
+    ],
+    "travel_seconds_per_point": 600,
+    "overtime_points_per_hour": 0.5,
+    "scale": 12
+  },
+  "routing": {
+    "routing_policy": "bayesian",
+    "blocked_threshold": 0.2
+  },
+  "solver": {
+    "deterministic_work_limit": 1.0,
+    "ortools_version": "9.15.6755"
+  },
+  "response_cap_seconds": 60
+}

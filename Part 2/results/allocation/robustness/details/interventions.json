@@ -1,0 +1,50 @@
+[
+  {
+    "workload": 0.75,
+    "seed": 3407,
+    "scenario": "Part 2/Generated/AllocationGeneralization/load-0.75/seed-3407/Scenario1",
+    "decision_time": 22.0,
+    "frozen_minus_intervention_critical_on_time": -2,
+    "frozen_minus_intervention_high_on_time": -2,
+    "frozen_minus_intervention_on_time": -4,
+    "frozen_minus_intervention_reward": -34.018485022507775,
+    "frozen_minus_intervention_overtime_seconds": 133.09216205607663,
+    "validated": true
+  },
+  {
+    "workload": 1.0,
+    "seed": 3407,
+    "scenario": "Part 2/Generated/AllocationGeneralization/load-1.00/seed-3407/Scenario1",
+    "decision_time": 16.0,
+    "frozen_minus_intervention_critical_on_time": -2,
+    "frozen_minus_intervention_high_on_time": 4,
+    "frozen_minus_intervention_on_time": 3,
+    "frozen_minus_intervention_reward": -4.369697908451826,
+    "frozen_minus_intervention_overtime_seconds": 2661.8249408529064,
+    "validated": true
+  },
+  {
+    "workload": 1.25,
+    "seed": 3407,
+    "scenario": "Part 2/Generated/AllocationGeneralization/load-1.25/seed-3407/Scenario1",
+    "decision_time": 13.0,
+    "frozen_minus_intervention_critical_on_time": 0,
+    "frozen_minus_intervention_high_on_time": 1,
+    "frozen_minus_intervention_on_time": 1,
+    "frozen_minus_intervention_reward": 3.687037825311336,
+    "frozen_minus_intervention_overtime_seconds": -4946.672342242746,
+    "validated": true
+  },
+  {
+    "workload": 1.5,
+    "seed": 3407,
+    "scenario": "Part 2/Generated/AllocationGeneralization/load-1.50/seed-3407/Scenario1",
+    "decision_time": 11.0,
+    "frozen_minus_intervention_critical_on_time": 7,
+    "frozen_minus_intervention_high_on_time": 4,
+    "frozen_minus_intervention_on_time": 3,
+    "frozen_minus_intervention_reward": 85.89804877157144,
+    "frozen_minus_intervention_overtime_seconds": 734.0488446860109,
+    "validated": true
+  }
+]
