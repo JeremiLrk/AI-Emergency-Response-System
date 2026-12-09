@@ -1,0 +1,249 @@
+{
+  "weights": [
+    3.860162574390336,
+    1.34941659291425,
+    1.0336863459090866,
+    0.7705715898747673,
+    0.3508335604920216,
+    -0.29147973896896273,
+    0.41963314144986674,
+    0.03398171473746799,
+    0.2806033283831313,
+    0.009829582290778542
+  ],
+  "feature_names": [
+    "bias",
+    "free_fraction",
+    "urgent_pending",
+    "last_provider_fraction",
+    "response_extra",
+    "workload_delta",
+    "scarcity_gain",
+    "spatial_gain",
+    "scarcity_when_busy",
+    "coverage_when_urgent"
+  ],
+  "feature_version": "allocation-v2",
+  "alpha": 0.003,
+  "gamma": 0.5,
+  "learner_seed": 31,
+  "training_round": 1,
+  "training_variant": "preservation",
+  "mode": "learned",
+  "trained_days": [
+    {
+      "path": "Part 2/Generated/Relocation/seed-311-training/Scenario1",
+      "seed": 311,
+      "day": 0,
+      "split": "training",
+      "fingerprint": "cfcb42b1e1913d5761d03f7268561be93a7b79ddf0dc244d0b0f2e819b11efe7"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-311-training/Scenario2",
+      "seed": 311,
+      "day": 1,
+      "split": "training",
+      "fingerprint": "10ee59e38077d48513bb71faab94454397e029f8365f83bc187f0e961da4511c"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-311-training/Scenario3",
+      "seed": 311,
+      "day": 2,
+      "split": "training",
+      "fingerprint": "3b526b7c373341e300ef04aaf04e072e139710c6b6cae5fdf28f67daf0c4cd80"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-311-training/Scenario4",
+      "seed": 311,
+      "day": 3,
+      "split": "training",
+      "fingerprint": "ee05e7addb89d1455ef653f9575bb1b4342b60950a62a28429b342fa28ccf54d"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-521-training/Scenario1",
+      "seed": 521,
+      "day": 0,
+      "split": "training",
+      "fingerprint": "554d1f0df89f52a9c3ceb133bfe8b75c65088f7065aba46a6a52066fa51fcde2"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-521-training/Scenario2",
+      "seed": 521,
+      "day": 1,
+      "split": "training",
+      "fingerprint": "d93956904ab9e5b2dda385e789b94f9af6c84a3c898c029b2f1ef251aa0914e8"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-521-training/Scenario3",
+      "seed": 521,
+      "day": 2,
+      "split": "training",
+      "fingerprint": "0958216d95faa57b3b324f76036d4c6bb072f499771b121a974aaabebae84b5e"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-521-training/Scenario4",
+      "seed": 521,
+      "day": 3,
+      "split": "training",
+      "fingerprint": "da09ed3cf1c9ca6c889c6b9c3b6418257180b077a01e03db50de8baa0e4fced9"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-1301-training/Scenario1",
+      "seed": 1301,
+      "day": 0,
+      "split": "training",
+      "fingerprint": "502dcad5930724adcc8751966f3a0ef82e4caec99714e988d13f3c8c06252dcf"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-1301-training/Scenario2",
+      "seed": 1301,
+      "day": 1,
+      "split": "training",
+      "fingerprint": "ad9739345a92c6ebcdefc15de34653bf08ee1ab9ba5443ef96d954b37de20760"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-1301-training/Scenario3",
+      "seed": 1301,
+      "day": 2,
+      "split": "training",
+      "fingerprint": "202e67ca615d0c9632b498f4b3aee82796f68b33182755598df3b53ac71fbac4"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-1301-training/Scenario4",
+      "seed": 1301,
+      "day": 3,
+      "split": "training",
+      "fingerprint": "5ec84825d59d33d17f8e61973ea3f5ce7d78f0bfe1dd633a758bfcd968596636"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-1423-training/Scenario1",
+      "seed": 1423,
+      "day": 0,
+      "split": "training",
+      "fingerprint": "b275462e21dd5105640b4345904fea4830dcec2865cf2004570ad76ab223bfa5"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-1423-training/Scenario2",
+      "seed": 1423,
+      "day": 1,
+      "split": "training",
+      "fingerprint": "414b07d7a0d10bf530ce2a139e9df40eb737a40e9c113fd3d7949e0d523506c8"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-1423-training/Scenario3",
+      "seed": 1423,
+      "day": 2,
+      "split": "training",
+      "fingerprint": "b63ef295a9641fa8f544fbf811fff9854dd7c083cb830267d400d317441e0198"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-1423-training/Scenario4",
+      "seed": 1423,
+      "day": 3,
+      "split": "training",
+      "fingerprint": "64858672671c1d0616cb1eee00361905089963a06150febe91026dfa3692d630"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2243-training/Scenario1",
+      "seed": 2243,
+      "day": 0,
+      "split": "training",
+      "fingerprint": "e8f9f78c7e81e41aaea1b583b16cd87400d5f0c1746128d13766ce1edda19c07"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2243-training/Scenario2",
+      "seed": 2243,
+      "day": 1,
+      "split": "training",
+      "fingerprint": "3d5998d2b32590f96fea6964223add7fa975f46aa705a622bb672f184ffb312a"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2243-training/Scenario3",
+      "seed": 2243,
+      "day": 2,
+      "split": "training",
+      "fingerprint": "4eed1fa225d897fe00e2a15adba96923a1383e57eee0448fbf80f14d3d48d229"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2243-training/Scenario4",
+      "seed": 2243,
+      "day": 3,
+      "split": "training",
+      "fingerprint": "4d0f4997a880a8099013b4828e9fd348847dc960be251cf0cb0186f913c41584"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2273-training/Scenario1",
+      "seed": 2273,
+      "day": 0,
+      "split": "training",
+      "fingerprint": "d1a7901ade9ddfbc55007b0860dfeafb3ad667a85b09bd91a88027c681d2e95b"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2273-training/Scenario2",
+      "seed": 2273,
+      "day": 1,
+      "split": "training",
+      "fingerprint": "14442c9ef63bda0bb3785b8709f86ebd1730a7173c5b26f84e73096421da41d4"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2273-training/Scenario3",
+      "seed": 2273,
+      "day": 2,
+      "split": "training",
+      "fingerprint": "b0b6f2d5ec7e629061f6aed08b849e76a32a0365432b97f673182d366994d5f7"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2273-training/Scenario4",
+      "seed": 2273,
+      "day": 3,
+      "split": "training",
+      "fingerprint": "a1269bfbe622e425a8bae77dac3af47902124392d71bc27b964acc8e8386e0c8"
+    }
+  ],
+  "training_reward": {
+    "overtime_points_per_hour": 0.5,
+    "preservation_scale": 0.3,
+    "normalize_by": 12
+  },
+  "deferral": null,
+  "fitting_paths": [
+    "Part 2/Generated/Relocation/seed-311-training/Scenario1",
+    "Part 2/Generated/Relocation/seed-311-training/Scenario2",
+    "Part 2/Generated/Relocation/seed-311-training/Scenario3",
+    "Part 2/Generated/Relocation/seed-311-training/Scenario4",
+    "Part 2/Generated/Relocation/seed-521-training/Scenario1",
+    "Part 2/Generated/Relocation/seed-521-training/Scenario2",
+    "Part 2/Generated/Relocation/seed-521-training/Scenario3",
+    "Part 2/Generated/Relocation/seed-521-training/Scenario4",
+    "Part 2/Generated/Relocation/seed-1301-training/Scenario1",
+    "Part 2/Generated/Relocation/seed-1301-training/Scenario2",
+    "Part 2/Generated/Relocation/seed-1301-training/Scenario3",
+    "Part 2/Generated/Relocation/seed-1301-training/Scenario4"
+  ],
+  "planned_days": 96,
+  "epsilon": [
+    0.3,
+    0.1
+  ],
+  "last_epsilon": 0.251578947368421,
+  "common_reward": {
+    "on_time": [
+      12,
+      4,
+      2,
+      1
+    ],
+    "travel_seconds_per_point": 600,
+    "overtime_points_per_hour": 0.5,
+    "scale": 12
+  },
+  "routing": {
+    "routing_policy": "bayesian",
+    "blocked_threshold": 0.2
+  },
+  "solver": {
+    "deterministic_work_limit": 1.0,
+    "ortools_version": "9.15.6755"
+  },
+  "response_cap_seconds": 60
+}

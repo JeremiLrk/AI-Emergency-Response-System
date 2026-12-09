@@ -1,0 +1,13 @@
+{
+  "key": "dc94622a12a218867f142db3566a968ac33d1b402dedab07999d93037f59f393",
+  "experiment3_key": "7b000da2d569de4838b5f94d8ee4703499264436782c492620e30b93fae548c5",
+  "files": {
+    "summaries/experiment4_balanced_exploration.csv": "116e23f3c6ebaa55c6ed1a80c1cdf7cb569a0606125de67a82a8c2e353bd0e07",
+    "details/experiment4_balanced_exploration/weights.json": "bb7be1605b9636139582ff92ae4c303976412d053ba1317108730c7021bab86b",
+    "details/experiment4_balanced_exploration/history.json": "9034b0c182ca544127de96e70a28d29d14e2d3e12fe6317c1aee85c554112988",
+    "details/experiment4_balanced_exploration/baseline-diagnostics.json": "f6550ec4c7538722d528255968eb5f33c97fa43441040effe312b40e6dc94af3",
+    "details/experiment4_balanced_exploration/selection.json": "c9bc218ea7e44e15cb00d0940b2ad42e544e472b9eec54e2d4ed8626eb5aa20d",
+    "models/experiment4-balanced-round-1.json": "a3d39a9b7916b04ac534b8f5a9fc3a1a65cfaf9669d3cec8d572abe8f5bcadf0",
+    "models/experiment4-balanced-round-2.json": "cd3607263def1284ee0f50c249c1c63404e8e6a61e673365863427c2bafcc1f3"
+  }
+}

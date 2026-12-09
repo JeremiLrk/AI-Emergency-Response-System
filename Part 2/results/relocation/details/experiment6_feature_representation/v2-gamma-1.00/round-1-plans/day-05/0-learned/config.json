@@ -1,0 +1,55 @@
+{
+  "routing_policy": "bayesian",
+  "blocked_threshold": 0.2,
+  "traffic_policy": "hmm-bounded",
+  "max_extra_fraction": 0.05,
+  "min_exposure_reduction": 0.1,
+  "deterministic_work_limit": 1.0,
+  "ortools_version": "9.15.6755",
+  "allocator": "strict_csp",
+  "relocation_policy": "learned",
+  "relocation_reward": {
+    "on_time": [
+      12,
+      4,
+      2,
+      1
+    ],
+    "travel_seconds_per_point": 600,
+    "overtime_points_per_hour": 0.5,
+    "scale": 12
+  },
+  "heuristic_threshold": 0.02,
+  "scenario": "Scenario1",
+  "assignment_part": 2,
+  "scenario_directory": "../../../../../../../../Generated/Relocation/seed-823-validation/Scenario1",
+  "team_plan": true,
+  "strict_deadlines": true,
+  "relocation": {
+    "staging": [
+      "N33",
+      "N52",
+      "F3",
+      "N123",
+      "N98",
+      "N119"
+    ],
+    "interval": 600,
+    "max_seconds": 300,
+    "cooldown": 900,
+    "horizon": 43200,
+    "protected_profiles": [
+      [
+        "Medical emergency",
+        "Rescue"
+      ],
+      [
+        "Life support"
+      ],
+      [
+        "Fire suppression"
+      ]
+    ],
+    "protection_seconds": 300
+  }
+}

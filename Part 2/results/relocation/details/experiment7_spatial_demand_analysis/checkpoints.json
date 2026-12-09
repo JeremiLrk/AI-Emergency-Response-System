@@ -1,0 +1,1164 @@
+[
+  {
+    "model": "experiment4-balanced-round-1.json",
+    "version": 1,
+    "gamma": 1.0,
+    "weight_count": 10,
+    "weight_fingerprint": "53515b183154191ed0ed442518d2157bc7fecef260f86a84aee5c620e55a18a9",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 0,
+        "greedy_stay": 4,
+        "greedy_move": 44,
+        "explore_stay": 14,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 46,
+        "explore_stay": 13,
+        "explore_move": 11
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 52,
+        "explore_stay": 8,
+        "explore_move": 12
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 49,
+        "explore_stay": 15,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 53,
+        "explore_stay": 9,
+        "explore_move": 9
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 51,
+        "explore_stay": 10,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 51,
+        "explore_stay": 12,
+        "explore_move": 9
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 55,
+        "explore_stay": 8,
+        "explore_move": 9
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b4cce2d6ce4391802a1bd0d6bd5e9b189b2730b40f43a8e17b36faad69c88b17",
+      "day-02/0-learned/relocations.json": "16d9b94fcd907ca43aea53e78fe1bffe13bc2ebb83535f340b2e3091b420ed54",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "3ba09f3bf50e71f1ab728d3a2994b7e1629922c8f5cc84bba33b66dfc8b547b5",
+      "day-07/0-learned/relocations.json": "bc28810cff28a51fbb37de8ae3fe5e53cc7b9a98bd5d892fbcf1a22bff133531",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "experiment4-balanced-round-2.json",
+    "version": 1,
+    "gamma": 1.0,
+    "weight_count": 10,
+    "weight_fingerprint": "32d96d07e9c47a79e282a2dfa9113f3491e34a1c3c3501a55c285915745c76eb",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 8,
+        "explore_move": 4
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 56,
+        "explore_stay": 4,
+        "explore_move": 12
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 60,
+        "explore_stay": 4,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 6,
+        "explore_move": 5
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 63,
+        "explore_stay": 4,
+        "explore_move": 5
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 67,
+        "explore_stay": 3,
+        "explore_move": 2
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 62,
+        "explore_stay": 3,
+        "explore_move": 7
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 67,
+        "explore_stay": 4,
+        "explore_move": 1
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b466794d95253e5d111f011854445d2d2265e473eb4000db7b5b2b43372fe36a",
+      "day-02/0-learned/relocations.json": "46cae17153fb5aef8e2ad3e7c385b58b8837092c650da060d4f5bde4d93f075c",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "346705eeb4a37cdc48450bf7737a538a479c0279474378398e5e1f89656089c7",
+      "day-07/0-learned/relocations.json": "94d48d8c066345bdd843fcacf6ee19f544bf4b21b236fb9ea57fae196ff388af",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "experiment5_discount_factor-v1-gamma-0.50-round-1.json",
+    "version": 1,
+    "gamma": 0.5,
+    "weight_count": 10,
+    "weight_fingerprint": "c4d2a43ccd0afb61548ff2b340daa3068133f7206e8c35fe77430ab9fa93ca0b",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 0,
+        "greedy_stay": 4,
+        "greedy_move": 44,
+        "explore_stay": 14,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 46,
+        "explore_stay": 13,
+        "explore_move": 11
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 52,
+        "explore_stay": 8,
+        "explore_move": 12
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 49,
+        "explore_stay": 15,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 53,
+        "explore_stay": 9,
+        "explore_move": 9
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 51,
+        "explore_stay": 10,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 51,
+        "explore_stay": 12,
+        "explore_move": 9
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 55,
+        "explore_stay": 8,
+        "explore_move": 9
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b466794d95253e5d111f011854445d2d2265e473eb4000db7b5b2b43372fe36a",
+      "day-02/0-learned/relocations.json": "46cae17153fb5aef8e2ad3e7c385b58b8837092c650da060d4f5bde4d93f075c",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "346705eeb4a37cdc48450bf7737a538a479c0279474378398e5e1f89656089c7",
+      "day-07/0-learned/relocations.json": "94d48d8c066345bdd843fcacf6ee19f544bf4b21b236fb9ea57fae196ff388af",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "experiment5_discount_factor-v1-gamma-0.50-round-2.json",
+    "version": 1,
+    "gamma": 0.5,
+    "weight_count": 10,
+    "weight_fingerprint": "2a4e31476362943f49a70588843bd2aa4312606dd79670c7dce6685677078763",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 8,
+        "explore_move": 4
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 56,
+        "explore_stay": 4,
+        "explore_move": 12
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 60,
+        "explore_stay": 4,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 6,
+        "explore_move": 5
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 63,
+        "explore_stay": 4,
+        "explore_move": 5
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 67,
+        "explore_stay": 3,
+        "explore_move": 2
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 62,
+        "explore_stay": 3,
+        "explore_move": 7
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 67,
+        "explore_stay": 4,
+        "explore_move": 1
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b466794d95253e5d111f011854445d2d2265e473eb4000db7b5b2b43372fe36a",
+      "day-02/0-learned/relocations.json": "46cae17153fb5aef8e2ad3e7c385b58b8837092c650da060d4f5bde4d93f075c",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "346705eeb4a37cdc48450bf7737a538a479c0279474378398e5e1f89656089c7",
+      "day-07/0-learned/relocations.json": "94d48d8c066345bdd843fcacf6ee19f544bf4b21b236fb9ea57fae196ff388af",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "experiment5_discount_factor-v1-gamma-0.90-round-1.json",
+    "version": 1,
+    "gamma": 0.9,
+    "weight_count": 10,
+    "weight_fingerprint": "532182789fea6a6d7362caf25fc026487a36254af003b1399605eafe0ab05dd8",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 0,
+        "greedy_stay": 4,
+        "greedy_move": 44,
+        "explore_stay": 14,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 46,
+        "explore_stay": 13,
+        "explore_move": 11
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 52,
+        "explore_stay": 8,
+        "explore_move": 12
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 49,
+        "explore_stay": 15,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 53,
+        "explore_stay": 9,
+        "explore_move": 9
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 51,
+        "explore_stay": 10,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 51,
+        "explore_stay": 12,
+        "explore_move": 9
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 55,
+        "explore_stay": 8,
+        "explore_move": 9
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b4cce2d6ce4391802a1bd0d6bd5e9b189b2730b40f43a8e17b36faad69c88b17",
+      "day-02/0-learned/relocations.json": "16d9b94fcd907ca43aea53e78fe1bffe13bc2ebb83535f340b2e3091b420ed54",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "3ba09f3bf50e71f1ab728d3a2994b7e1629922c8f5cc84bba33b66dfc8b547b5",
+      "day-07/0-learned/relocations.json": "bc28810cff28a51fbb37de8ae3fe5e53cc7b9a98bd5d892fbcf1a22bff133531",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "experiment5_discount_factor-v1-gamma-0.90-round-2.json",
+    "version": 1,
+    "gamma": 0.9,
+    "weight_count": 10,
+    "weight_fingerprint": "174afb7f5970dfb5123950927310f5380c840f1844d330720a74477d9922394a",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 8,
+        "explore_move": 4
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 56,
+        "explore_stay": 4,
+        "explore_move": 12
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 60,
+        "explore_stay": 4,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 6,
+        "explore_move": 5
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 63,
+        "explore_stay": 4,
+        "explore_move": 5
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 67,
+        "explore_stay": 3,
+        "explore_move": 2
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 62,
+        "explore_stay": 3,
+        "explore_move": 7
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 67,
+        "explore_stay": 4,
+        "explore_move": 1
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b466794d95253e5d111f011854445d2d2265e473eb4000db7b5b2b43372fe36a",
+      "day-02/0-learned/relocations.json": "46cae17153fb5aef8e2ad3e7c385b58b8837092c650da060d4f5bde4d93f075c",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "346705eeb4a37cdc48450bf7737a538a479c0279474378398e5e1f89656089c7",
+      "day-07/0-learned/relocations.json": "94d48d8c066345bdd843fcacf6ee19f544bf4b21b236fb9ea57fae196ff388af",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "experiment5_discount_factor-v1-gamma-0.95-round-1.json",
+    "version": 1,
+    "gamma": 0.95,
+    "weight_count": 10,
+    "weight_fingerprint": "0b042e2169431f4516b237568bd30a43b9277f794f738d806840726d933e3035",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 0,
+        "greedy_stay": 4,
+        "greedy_move": 44,
+        "explore_stay": 14,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 46,
+        "explore_stay": 13,
+        "explore_move": 11
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 52,
+        "explore_stay": 8,
+        "explore_move": 12
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 49,
+        "explore_stay": 15,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 53,
+        "explore_stay": 9,
+        "explore_move": 9
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 51,
+        "explore_stay": 10,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 51,
+        "explore_stay": 12,
+        "explore_move": 9
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 55,
+        "explore_stay": 8,
+        "explore_move": 9
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b4cce2d6ce4391802a1bd0d6bd5e9b189b2730b40f43a8e17b36faad69c88b17",
+      "day-02/0-learned/relocations.json": "16d9b94fcd907ca43aea53e78fe1bffe13bc2ebb83535f340b2e3091b420ed54",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "3ba09f3bf50e71f1ab728d3a2994b7e1629922c8f5cc84bba33b66dfc8b547b5",
+      "day-07/0-learned/relocations.json": "bc28810cff28a51fbb37de8ae3fe5e53cc7b9a98bd5d892fbcf1a22bff133531",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "experiment5_discount_factor-v1-gamma-0.95-round-2.json",
+    "version": 1,
+    "gamma": 0.95,
+    "weight_count": 10,
+    "weight_fingerprint": "0acb39e03658c253a330e33c34ce62d8e090549f5cf6b4d2af59f78b396a457d",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 8,
+        "explore_move": 4
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 56,
+        "explore_stay": 4,
+        "explore_move": 12
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 60,
+        "explore_stay": 4,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 6,
+        "explore_move": 5
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 63,
+        "explore_stay": 4,
+        "explore_move": 5
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 67,
+        "explore_stay": 3,
+        "explore_move": 2
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 62,
+        "explore_stay": 3,
+        "explore_move": 7
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 67,
+        "explore_stay": 4,
+        "explore_move": 1
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b466794d95253e5d111f011854445d2d2265e473eb4000db7b5b2b43372fe36a",
+      "day-02/0-learned/relocations.json": "46cae17153fb5aef8e2ad3e7c385b58b8837092c650da060d4f5bde4d93f075c",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "346705eeb4a37cdc48450bf7737a538a479c0279474378398e5e1f89656089c7",
+      "day-07/0-learned/relocations.json": "94d48d8c066345bdd843fcacf6ee19f544bf4b21b236fb9ea57fae196ff388af",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "experiment6_feature_representation-v2-gamma-0.50-round-1.json",
+    "version": 2,
+    "gamma": 0.5,
+    "weight_count": 13,
+    "weight_fingerprint": "8f75a73ec3ebe9226b88ecfa0961f81abc951790a15abd70c6cb2dd4e4ac4081",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 0,
+        "greedy_stay": 4,
+        "greedy_move": 44,
+        "explore_stay": 14,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 46,
+        "explore_stay": 13,
+        "explore_move": 11
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 52,
+        "explore_stay": 8,
+        "explore_move": 12
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 49,
+        "explore_stay": 15,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 53,
+        "explore_stay": 9,
+        "explore_move": 9
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 51,
+        "explore_stay": 10,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 51,
+        "explore_stay": 12,
+        "explore_move": 9
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 55,
+        "explore_stay": 8,
+        "explore_move": 9
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b466794d95253e5d111f011854445d2d2265e473eb4000db7b5b2b43372fe36a",
+      "day-02/0-learned/relocations.json": "46cae17153fb5aef8e2ad3e7c385b58b8837092c650da060d4f5bde4d93f075c",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "346705eeb4a37cdc48450bf7737a538a479c0279474378398e5e1f89656089c7",
+      "day-07/0-learned/relocations.json": "94d48d8c066345bdd843fcacf6ee19f544bf4b21b236fb9ea57fae196ff388af",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "experiment6_feature_representation-v2-gamma-0.50-round-2.json",
+    "version": 2,
+    "gamma": 0.5,
+    "weight_count": 13,
+    "weight_fingerprint": "7a1c03f75c71032b4fac72ee37ae20cc5ff641d7ec3e2a0df3d272312da176ec",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 8,
+        "explore_move": 4
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 56,
+        "explore_stay": 4,
+        "explore_move": 12
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 60,
+        "explore_stay": 4,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 6,
+        "explore_move": 5
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 63,
+        "explore_stay": 4,
+        "explore_move": 5
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 67,
+        "explore_stay": 3,
+        "explore_move": 2
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 62,
+        "explore_stay": 3,
+        "explore_move": 7
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 67,
+        "explore_stay": 4,
+        "explore_move": 1
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b466794d95253e5d111f011854445d2d2265e473eb4000db7b5b2b43372fe36a",
+      "day-02/0-learned/relocations.json": "46cae17153fb5aef8e2ad3e7c385b58b8837092c650da060d4f5bde4d93f075c",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "346705eeb4a37cdc48450bf7737a538a479c0279474378398e5e1f89656089c7",
+      "day-07/0-learned/relocations.json": "94d48d8c066345bdd843fcacf6ee19f544bf4b21b236fb9ea57fae196ff388af",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "experiment6_feature_representation-v2-gamma-1.00-round-1.json",
+    "version": 2,
+    "gamma": 1.0,
+    "weight_count": 13,
+    "weight_fingerprint": "6f7008caa9003c7bc67d4b34e1df4e6f18a88c3f12d740679f2c59a02253e0f8",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 0,
+        "greedy_stay": 4,
+        "greedy_move": 44,
+        "explore_stay": 14,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 46,
+        "explore_stay": 13,
+        "explore_move": 11
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 52,
+        "explore_stay": 8,
+        "explore_move": 12
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 49,
+        "explore_stay": 15,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 53,
+        "explore_stay": 9,
+        "explore_move": 9
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 51,
+        "explore_stay": 10,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 51,
+        "explore_stay": 12,
+        "explore_move": 9
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 55,
+        "explore_stay": 8,
+        "explore_move": 9
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b4cce2d6ce4391802a1bd0d6bd5e9b189b2730b40f43a8e17b36faad69c88b17",
+      "day-02/0-learned/relocations.json": "16d9b94fcd907ca43aea53e78fe1bffe13bc2ebb83535f340b2e3091b420ed54",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "3ba09f3bf50e71f1ab728d3a2994b7e1629922c8f5cc84bba33b66dfc8b547b5",
+      "day-07/0-learned/relocations.json": "bc28810cff28a51fbb37de8ae3fe5e53cc7b9a98bd5d892fbcf1a22bff133531",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "experiment6_feature_representation-v2-gamma-1.00-round-2.json",
+    "version": 2,
+    "gamma": 1.0,
+    "weight_count": 13,
+    "weight_fingerprint": "d56886232c91924316c5cb614c49b1f4b627f150f515aee748c06a941038a9f9",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 8,
+        "explore_move": 4
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 56,
+        "explore_stay": 4,
+        "explore_move": 12
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 60,
+        "explore_stay": 4,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 6,
+        "explore_move": 5
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 63,
+        "explore_stay": 4,
+        "explore_move": 5
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 67,
+        "explore_stay": 3,
+        "explore_move": 2
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 62,
+        "explore_stay": 3,
+        "explore_move": 7
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 67,
+        "explore_stay": 4,
+        "explore_move": 1
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b466794d95253e5d111f011854445d2d2265e473eb4000db7b5b2b43372fe36a",
+      "day-02/0-learned/relocations.json": "46cae17153fb5aef8e2ad3e7c385b58b8837092c650da060d4f5bde4d93f075c",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "346705eeb4a37cdc48450bf7737a538a479c0279474378398e5e1f89656089c7",
+      "day-07/0-learned/relocations.json": "94d48d8c066345bdd843fcacf6ee19f544bf4b21b236fb9ea57fae196ff388af",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "round-1.json",
+    "version": 1,
+    "gamma": 1.0,
+    "weight_count": 10,
+    "weight_fingerprint": "311278a28063701cf31c9cb8c5aa3fe4ce82698698128fc807d1206c3ae28452",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 45,
+        "explore_stay": 3,
+        "explore_move": 24
+      },
+      {
+        "forced_stay": 3,
+        "greedy_stay": 0,
+        "greedy_move": 46,
+        "explore_stay": 2,
+        "explore_move": 21
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 48,
+        "explore_stay": 2,
+        "explore_move": 22
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 52,
+        "explore_stay": 2,
+        "explore_move": 18
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 54,
+        "explore_stay": 0,
+        "explore_move": 17
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 60,
+        "explore_stay": 1,
+        "explore_move": 11
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 57,
+        "explore_stay": 2,
+        "explore_move": 13
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 52,
+        "explore_stay": 4,
+        "explore_move": 16
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b466794d95253e5d111f011854445d2d2265e473eb4000db7b5b2b43372fe36a",
+      "day-02/0-learned/relocations.json": "46cae17153fb5aef8e2ad3e7c385b58b8837092c650da060d4f5bde4d93f075c",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "346705eeb4a37cdc48450bf7737a538a479c0279474378398e5e1f89656089c7",
+      "day-07/0-learned/relocations.json": "94d48d8c066345bdd843fcacf6ee19f544bf4b21b236fb9ea57fae196ff388af",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  },
+  {
+    "model": "round-2.json",
+    "version": 1,
+    "gamma": 1.0,
+    "weight_count": 10,
+    "weight_fingerprint": "d0ef74c0f96c53cca95008619e9756544e05903061709ffc679cc72c468a6c1a",
+    "training_choices_by_day": [
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 61,
+        "explore_stay": 0,
+        "explore_move": 11
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 63,
+        "explore_stay": 1,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 60,
+        "explore_stay": 1,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 2,
+        "greedy_stay": 0,
+        "greedy_move": 54,
+        "explore_stay": 2,
+        "explore_move": 14
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 59,
+        "explore_stay": 1,
+        "explore_move": 11
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 63,
+        "explore_stay": 1,
+        "explore_move": 8
+      },
+      {
+        "forced_stay": 0,
+        "greedy_stay": 0,
+        "greedy_move": 61,
+        "explore_stay": 1,
+        "explore_move": 10
+      },
+      {
+        "forced_stay": 1,
+        "greedy_stay": 0,
+        "greedy_move": 69,
+        "explore_stay": 0,
+        "explore_move": 2
+      }
+    ],
+    "frozen_output_hashes": {
+      "day-01/0-learned/plan.json": "4deefb04f4e38aa77ef3e3246c4db8f8ed824fb773f6b6e588bdc182ac678071",
+      "day-01/0-learned/relocations.json": "5ca4a3ff1e1f0b4f3133b00e2ae7cf4ea6fa983ef666bfe887fb887938f53c02",
+      "day-02/0-learned/plan.json": "b4cce2d6ce4391802a1bd0d6bd5e9b189b2730b40f43a8e17b36faad69c88b17",
+      "day-02/0-learned/relocations.json": "16d9b94fcd907ca43aea53e78fe1bffe13bc2ebb83535f340b2e3091b420ed54",
+      "day-03/0-learned/plan.json": "e27e92e9dc97d43a02982af9ffb2bfbd90f38a499da8dd985e31829f77a3b96d",
+      "day-03/0-learned/relocations.json": "e02b32872c93453f84e114b5179a771ca6be57c904ce062dee51dcc69f2759a5",
+      "day-04/0-learned/plan.json": "03fd2fe8d0ae8c32f534bec5c0243586cf8ecd237ab066d87a0be4135499935f",
+      "day-04/0-learned/relocations.json": "483e02b4c52a6878c578d009008a9f37ba4e12ca82ec0a4f7d01bd90db24e19f",
+      "day-05/0-learned/plan.json": "74fca440b9b1bf13ba651334c35aeae7ad06b2a34cb4d230f1343f9bfae64ab7",
+      "day-05/0-learned/relocations.json": "fe1062ff4ee2b303ef00f51af22212bdaa2b39ed87a3743e69d3684d92f9d1f2",
+      "day-06/0-learned/plan.json": "0e1b807fe144f89d5c73027c9827920cce0e06e7dcb78f67c981bbd59a52ddd2",
+      "day-06/0-learned/relocations.json": "7c13c7e018287c43564c0b595ab2e1e6f4a634dad4457aaecca5cec01b6dda95",
+      "day-07/0-learned/plan.json": "3ba09f3bf50e71f1ab728d3a2994b7e1629922c8f5cc84bba33b66dfc8b547b5",
+      "day-07/0-learned/relocations.json": "bc28810cff28a51fbb37de8ae3fe5e53cc7b9a98bd5d892fbcf1a22bff133531",
+      "day-08/0-learned/plan.json": "dc228cb1a0ffd76ced06f52f81687e676bffd7f211889288ad31e5192c37381a",
+      "day-08/0-learned/relocations.json": "c5334c87c6f41295dcbe5b99cf752b96631bfa921f1c9ae46c037de4b46677eb"
+    }
+  }
+]

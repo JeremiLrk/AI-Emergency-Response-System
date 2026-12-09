@@ -1,0 +1,22 @@
+{
+  "key": "70c8b2ce0e0652a02fc30120bd82d835b009994dbb68b38a3f363cea10c32a32",
+  "files": {
+    "summaries/experiment5_discount_factor.csv": "84025714a828294a567693254393fea3e21041841ff16d8d13a7d3e52bfd7233",
+    "details/experiment5_discount_factor/weights-and-rankings.json": "8a15d6cb959a7d730c6f6cbd9c8bbfa3e9c5c77a53479f0fe905bcc814b26471",
+    "models/experiment5_discount_factor-v1-gamma-0.95-round-1.json": "f3e2556af1a19512bfafd9834bf6ae0e979fdae558edc7cb0e9a811021f5fbb3",
+    "models/experiment5_discount_factor-v1-gamma-0.95-round-2.json": "6aef4c5b982f4506dceb1c062551dc9e6d163e41f3e148590d3e2e272573a988",
+    "details/experiment5_discount_factor/v1-gamma-0.95/history.json": "9aaca2ab3aa5aedfe9e73d4f61342db6cd94c1abeaa38f4d93a1b8a31c0a8201",
+    "details/experiment5_discount_factor/v1-gamma-0.95/selection.json": "c9bc218ea7e44e15cb00d0940b2ad42e544e472b9eec54e2d4ed8626eb5aa20d",
+    "details/experiment5_discount_factor/v1-gamma-0.95/run.json": "5c8b8c887dd4022972191af85514ad63b627c88bf628717fc08eb811b69fc677",
+    "models/experiment5_discount_factor-v1-gamma-0.90-round-1.json": "9fb8d4e905d989b349bc36ce38fe60b7e262ce80402274c5637dfa2da809e493",
+    "models/experiment5_discount_factor-v1-gamma-0.90-round-2.json": "35f0f9dd4aba5bb23ec913574b0f3d3adeb909a1c10b3aa6030ddbfbd40c231a",
+    "details/experiment5_discount_factor/v1-gamma-0.90/history.json": "6f156fd28dd1ffde1ba25cded67350a4119b133270bb7fbebebcb202549cd7eb",
+    "details/experiment5_discount_factor/v1-gamma-0.90/selection.json": "c9bc218ea7e44e15cb00d0940b2ad42e544e472b9eec54e2d4ed8626eb5aa20d",
+    "details/experiment5_discount_factor/v1-gamma-0.90/run.json": "bb484b5b143afe93594693e05f8334550a5640ac280de8c456ee2c115f8dea51",
+    "models/experiment5_discount_factor-v1-gamma-0.50-round-1.json": "dc5b968c40256b00d83de0602d8f452ad9344332658477e76ab7a55df7ca4be0",
+    "models/experiment5_discount_factor-v1-gamma-0.50-round-2.json": "0064c71b902ad8d630ed8f790be02fac48ecae6780bd0443e47dc1c36e4645d8",
+    "details/experiment5_discount_factor/v1-gamma-0.50/history.json": "f27cf4d2efede5224c4f809c90e9f7dc6fc4033346c8b3d0a7432c7c2fae61f6",
+    "details/experiment5_discount_factor/v1-gamma-0.50/selection.json": "c9bc218ea7e44e15cb00d0940b2ad42e544e472b9eec54e2d4ed8626eb5aa20d",
+    "details/experiment5_discount_factor/v1-gamma-0.50/run.json": "90d3b1c833ee9ad1622801692a8cbb73cd297ed8acb167d2cb70a2c45585f300"
+  }
+}

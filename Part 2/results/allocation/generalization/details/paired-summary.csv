@@ -1,0 +1,595 @@
+cohort,workload,seed,reference,metric,absolute_difference,relative_difference_percent,mean_daily_difference,median_daily_difference,wins,ties,losses,rate_aggregation
+robustness,0.75,all,strict,critical_on_time,13,3.551912568306011,0.8125,0.5,8,3,5,
+robustness,0.75,all,strict,high_on_time,-10,-0.8598452278589854,-0.625,-0.5,6,2,8,
+robustness,0.75,all,strict,on_time,4,0.0959462700887503,0.25,0.5,8,4,4,
+robustness,0.75,all,strict,critical_rate,1.8518518518518547,3.5519125683060166,1.8975486246841804,1.1111111111111107,8,3,5,pooled percentage-point change; daily difference unweighted
+robustness,0.75,all,strict,high_rate,-0.7072135785006992,-0.8598452278589757,-0.7582769803556522,-0.55555555555555,6,2,8,pooled percentage-point change; daily difference unweighted
+robustness,0.75,all,strict,total_rate,0.08008008008008005,0.09594627008875026,0.04357270595769247,0.1424501424501443,8,4,4,pooled percentage-point change; daily difference unweighted
+robustness,0.75,all,strict,reward,114.14676489052533,0.8491289470769134,7.134172805657833,4.658226369750764,9,0,7,
+robustness,0.75,all,strict,overtime_seconds,-15456.70721178312,-5.3411311077022265,-966.044200736445,-816.9501756689333,11,0,5,
+robustness,0.75,all,strict,incident_seconds,-41242.94004538143,-0.6317948733164226,-2577.6837528363394,-2218.2100355738658,10,0,6,
+robustness,0.75,3407,strict,critical_on_time,1,1.1904761904761905,0.25,0.5,2,1,1,
+robustness,0.75,3407,strict,high_on_time,-8,-2.5641025641025643,-2,-3.0,1,0,3,
+robustness,0.75,3407,strict,on_time,-5,-0.4770992366412214,-1.25,-1.0,2,0,2,
+robustness,0.75,3407,strict,critical_rate,0.6410256410256423,1.190476190476193,0.4425064599483193,1.1111111111111107,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3407,strict,high_rate,-2.1390374331550817,-2.5641025641025657,-2.2299584411970166,-3.1408526713437652,1,0,3,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3407,strict,total_rate,-0.4000000000000057,-0.4770992366412281,-0.46858308350416067,-0.3820253820253825,2,0,2,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3407,strict,reward,-14.02683446136291,-0.4191424899066325,-3.5067086153407274,-4.772076176794144,2,0,2,
+robustness,0.75,3407,strict,overtime_seconds,-7006.7918781872995,-9.31715497339333,-1751.6979695468249,-1641.0515270823507,3,0,1,
+robustness,0.75,3407,strict,incident_seconds,-26203.81677566521,-1.596166684717229,-6550.954193916303,-3295.9941666065424,3,0,1,
+robustness,0.75,all,scarce,critical_on_time,8,2.1563342318059298,0.5,0.0,6,9,1,
+robustness,0.75,all,scarce,high_on_time,7,0.6108202443280978,0.4375,0.0,6,9,1,
+robustness,0.75,all,scarce,on_time,12,0.2883922134102379,0.75,0.0,5,9,2,
+robustness,0.75,all,scarce,critical_rate,1.1396011396011403,2.156334231805931,1.164377931294061,0.0,6,9,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,all,scarce,high_rate,0.4950495049505008,0.6108202443281049,0.474882570221288,0.0,6,9,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,all,scarce,total_rate,0.24024024024024015,0.2883922134102378,0.23652789928936535,0.0,5,9,2,pooled percentage-point change; daily difference unweighted
+robustness,0.75,all,scarce,reward,121.60734627881163,0.9051299696978595,7.600459142425727,0.0951283134992309,9,4,3,
+robustness,0.75,all,scarce,overtime_seconds,-4372.893207443642,-1.571251773658856,-273.3058254652276,0.0,7,5,4,
+robustness,0.75,all,scarce,incident_seconds,11527.035284913261,0.1780201252131101,720.4397053070788,0.0,6,3,7,
+robustness,0.75,3407,scarce,critical_on_time,4,4.938271604938271,1,1.0,3,1,0,
+robustness,0.75,3407,scarce,high_on_time,1,0.33003300330033003,0.25,0.5,2,1,1,
+robustness,0.75,3407,scarce,on_time,5,0.4816955684007707,1.25,1.0,2,1,1,
+robustness,0.75,3407,scarce,critical_rate,2.564102564102569,4.938271604938282,2.386950904392764,2.5516795865633064,3,1,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3407,scarce,high_rate,0.26737967914438343,0.3300330033003281,0.19034219192264246,0.45871559633027914,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3407,scarce,total_rate,0.3999999999999915,0.4816955684007604,0.36242667828632236,0.2849002849002886,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3407,scarce,reward,54.116756312659504,1.6507005239996568,13.529189078164876,12.787158851884215,3,0,1,
+robustness,0.75,3407,scarce,overtime_seconds,-840.6454511476331,-1.2176741296888998,-210.16136278690828,82.07523663878601,1,1,2,
+robustness,0.75,3407,scarce,incident_seconds,9795.905290388968,0.6100813500124025,2448.976322597242,2146.4414177315193,2,0,2,
+robustness,0.75,all,spatial,critical_on_time,12,3.2697547683923704,0.75,0.0,5,11,0,
+robustness,0.75,all,spatial,high_on_time,-6,-0.5176876617773943,-0.375,0.0,2,11,3,
+robustness,0.75,all,spatial,on_time,5,0.1199616122840691,0.3125,0.0,3,11,2,
+robustness,0.75,all,spatial,critical_rate,1.7094017094017104,3.2697547683923727,1.672090507344289,0.0,5,11,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,all,spatial,high_rate,-0.4243281471004252,-0.5176876617773953,-0.35891359716905047,0.0,2,11,3,pooled percentage-point change; daily difference unweighted
+robustness,0.75,all,spatial,total_rate,0.10010010010010717,0.11996161228407758,0.09309966493258948,0.0,3,11,2,pooled percentage-point change; daily difference unweighted
+robustness,0.75,all,spatial,reward,115.72690750686763,0.8609847106216613,7.232931719179227,0.0012800889358572931,8,6,2,
+robustness,0.75,all,spatial,overtime_seconds,9166.26595055237,3.4620099564260074,572.8916219095231,0.0,5,6,5,
+robustness,0.75,all,spatial,incident_seconds,21537.952948669787,0.33314083265290084,1346.1220592918617,0.0,4,5,7,
+robustness,0.75,3407,spatial,critical_on_time,5,6.25,1.25,0.5,2,2,0,
+robustness,0.75,3407,spatial,high_on_time,-4,-1.2987012987012987,-1,0.0,1,2,1,
+robustness,0.75,3407,spatial,on_time,3,0.28846153846153844,0.75,0.0,1,3,0,
+robustness,0.75,3407,spatial,critical_rate,3.2051282051282044,6.249999999999998,3.106831395348836,1.5625,2,2,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3407,spatial,high_rate,-1.069518716577548,-1.298701298701308,-0.8659427073581725,0.0,1,2,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3407,spatial,total_rate,0.23999999999999488,0.28846153846153233,0.21367521367521647,0.0,1,3,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3407,spatial,reward,48.0211051195605,1.4620490217639408,12.005276279890126,7.501257973668999,3,0,1,
+robustness,0.75,3407,spatial,overtime_seconds,7048.043139165049,11.52614884581965,1762.0107847912623,715.3203045019982,1,0,3,
+robustness,0.75,3407,spatial,incident_seconds,21995.012028240773,1.3803192010203857,5498.753007060193,3064.3682845130097,0,0,4,
+robustness,0.75,3433,strict,critical_on_time,13,15.662650602409638,3.25,3.0,3,1,0,
+robustness,0.75,3433,strict,high_on_time,5,1.6891891891891893,1.25,0.5,2,1,1,
+robustness,0.75,3433,strict,on_time,15,1.4619883040935673,3.75,3.0,4,0,0,
+robustness,0.75,3433,strict,critical_rate,7.065217391304344,15.66265060240963,7.407710492816873,7.037643207855968,3,1,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3433,strict,high_rate,1.3736263736263794,1.6891891891891964,1.4942037654162768,0.5319148936170208,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3433,strict,total_rate,1.207729468599041,1.461988304093576,1.2020264921493862,0.9453802353034462,4,0,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3433,strict,reward,167.79603438516347,5.1760164354741045,41.94900859629087,42.58871426061461,4,0,0,
+robustness,0.75,3433,strict,overtime_seconds,8668.552426823138,11.80209967761682,2167.1381067057846,2739.5211568213053,1,0,3,
+robustness,0.75,3433,strict,incident_seconds,31938.087695953378,1.953439037794716,7984.5219239883445,13001.462540243054,1,0,3,
+robustness,0.75,3433,scarce,critical_on_time,6,6.666666666666667,1.5,1.5,3,1,0,
+robustness,0.75,3433,scarce,high_on_time,5,1.6891891891891893,1.25,1.5,3,1,0,
+robustness,0.75,3433,scarce,on_time,10,0.9699321047526673,2.5,2.0,3,1,0,
+robustness,0.75,3433,scarce,critical_rate,3.2608695652173907,6.666666666666666,3.433351518457899,3.675213675213673,3,1,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3433,scarce,high_rate,1.3736263736263794,1.6891891891891964,1.3886752684496884,1.6662394257882625,3,1,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3433,scarce,total_rate,0.8051529790660226,0.9699321047526673,0.8240695342557522,0.6380380584104941,3,1,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3433,scarce,reward,91.35217900351915,2.753028960875481,22.83804475087979,27.08104065438141,4,0,0,
+robustness,0.75,3433,scarce,overtime_seconds,-2535.6888253379984,-2.9953745679231867,-633.9222063344996,-684.3517011227232,3,0,1,
+robustness,0.75,3433,scarce,incident_seconds,9861.692644721188,0.5951377879641582,2465.423161180297,1621.1221118980611,1,0,3,
+robustness,0.75,3433,spatial,critical_on_time,3,3.225806451612903,0.75,0.0,1,3,0,
+robustness,0.75,3433,spatial,high_on_time,0,0.0,0,0.0,0,4,0,
+robustness,0.75,3433,spatial,on_time,4,0.3857280617164899,1,0.0,1,3,0,
+robustness,0.75,3433,spatial,critical_rate,1.6304347826086953,3.2258064516129026,1.5957446808510625,0.0,1,3,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3433,spatial,high_rate,0.0,0.0,0.0,0.0,0,4,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3433,spatial,total_rate,0.32206119162640334,0.38572806171648305,0.32258064516128826,0.0,1,3,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3433,spatial,reward,36.25676143887131,1.074803697387212,9.064190359717827,0.055993417937656886,2,2,0,
+robustness,0.75,3433,spatial,overtime_seconds,5351.317640126126,6.970904562710534,1337.8294100315316,0.0,1,2,1,
+robustness,0.75,3433,spatial,incident_seconds,6118.5616510291,0.3684134468112152,1529.640412757275,37.68135545021505,1,1,2,
+robustness,0.75,3461,strict,critical_on_time,-3,-2.8846153846153846,-0.75,-1.0,1,1,2,
+robustness,0.75,3461,strict,high_on_time,-9,-3.125,-2.25,-3.5,1,0,3,
+robustness,0.75,3461,strict,on_time,-10,-0.9514747859181731,-2.5,0.0,1,2,1,
+robustness,0.75,3461,strict,critical_rate,-1.6574585635359114,-2.884615384615384,-1.33390660829685,-2.2222222222222214,1,1,2,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3461,strict,high_rate,-2.6392961876832857,-3.1250000000000018,-2.73159642182053,-4.003181336161191,1,0,3,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3461,strict,total_rate,-0.8077544426494399,-0.9514747859181794,-0.8684324793747251,0.0,1,2,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3461,strict,reward,-71.69696420874504,-2.0469392084829487,-17.92424105218626,-11.47899194980954,1,0,3,
+robustness,0.75,3461,strict,overtime_seconds,-9381.857697037165,-13.925154046555633,-2345.4644242592913,-1777.4386068624872,4,0,0,
+robustness,0.75,3461,strict,incident_seconds,-39474.31858755351,-2.4680350473383346,-9868.579646888378,-4300.713556834817,4,0,0,
+robustness,0.75,3461,scarce,critical_on_time,0,0.0,0,0.0,0,4,0,
+robustness,0.75,3461,scarce,high_on_time,0,0.0,0,0.0,0,4,0,
+robustness,0.75,3461,scarce,on_time,0,0.0,0,0.0,0,4,0,
+robustness,0.75,3461,scarce,critical_rate,0.0,0.0,0.0,0.0,0,4,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3461,scarce,high_rate,0.0,0.0,0.0,0.0,0,4,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3461,scarce,total_rate,0.0,0.0,0.0,0.0,0,4,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3461,scarce,reward,0.0938157564200992,0.0027344741776695837,0.0234539391050248,0.036295587654535666,2,1,1,
+robustness,0.75,3461,scarce,overtime_seconds,-675.4734462253764,-1.1513672195421534,-168.8683615563441,-261.3282311127623,2,1,1,
+robustness,0.75,3461,scarce,incident_seconds,-2677.13424103125,-0.1713228033103049,-669.2835602578125,-164.77900475624483,2,1,1,
+robustness,0.75,3461,spatial,critical_on_time,3,3.061224489795918,0.75,0.0,1,3,0,
+robustness,0.75,3461,spatial,high_on_time,-2,-0.7117437722419929,-0.5,0.0,0,3,1,
+robustness,0.75,3461,spatial,on_time,-1,-0.09596928982725528,-0.25,0.0,0,3,1,
+robustness,0.75,3461,spatial,critical_rate,1.6574585635359114,3.0612244897959178,1.4423076923076934,0.0,1,3,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3461,spatial,high_rate,-0.5865102639296254,-0.7117437722420009,-0.6329113924050631,0.0,0,3,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3461,spatial,total_rate,-0.08077544426494399,-0.09596928982725592,-0.0850340136054406,0.0,0,3,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3461,spatial,reward,24.409700651980188,0.7165549195153813,6.102425162995047,0.0012800889358572931,2,2,0,
+robustness,0.75,3461,spatial,overtime_seconds,-2949.8446942580304,-4.840457482914759,-737.4611735645076,-9.216640338472644,2,2,0,
+robustness,0.75,3461,spatial,incident_seconds,-4331.486555723182,-0.2768996772309098,-1082.8716389307956,-9.216640338476282,2,2,0,
+robustness,0.75,3491,strict,critical_on_time,2,2.1052631578947367,0.5,1.0,2,0,2,
+robustness,0.75,3491,strict,high_on_time,2,0.7490636704119851,0.5,0.5,2,1,1,
+robustness,0.75,3491,strict,on_time,4,0.3831417624521073,1,0.0,1,2,1,
+robustness,0.75,3491,strict,critical_rate,1.1049723756906076,2.1052631578947367,1.073884154268379,1.8372093023255793,2,0,2,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3491,strict,high_rate,0.5970149253731449,0.7490636704119984,0.43424317617866137,0.5376344086021518,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3491,strict,total_rate,0.3162055335968432,0.3831417624521137,0.3092798945602695,0.0,1,2,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3491,strict,reward,32.07452917546982,0.9569314576479515,8.018632293867455,9.109317392770038,2,0,2,
+robustness,0.75,3491,strict,overtime_seconds,-7736.610063381793,-10.545466214561102,-1934.1525158454483,-1962.7625719926327,3,0,1,
+robustness,0.75,3491,strict,incident_seconds,-7502.892378116085,-0.4542146304667301,-1875.7230945290212,-1552.466003590729,2,0,2,
+robustness,0.75,3491,scarce,critical_on_time,-2,-2.0202020202020203,-0.5,0.0,0,3,1,
+robustness,0.75,3491,scarce,high_on_time,1,0.373134328358209,0.25,0.0,1,3,0,
+robustness,0.75,3491,scarce,on_time,-3,-0.285442435775452,-0.75,0.0,0,3,1,
+robustness,0.75,3491,scarce,critical_rate,-1.1049723756906076,-2.02020202020202,-1.162790697674419,0.0,0,3,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3491,scarce,high_rate,0.29850746268657247,0.3731343283582156,0.32051282051282115,0.0,1,3,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3491,scarce,total_rate,-0.2371541501976253,-0.28544243577544814,-0.2403846153846132,0.0,0,3,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3491,scarce,reward,-23.955404793787125,-0.702949717990842,-5.988851198446781,0.0,0,3,1,
+robustness,0.75,3491,scarce,overtime_seconds,-321.08548473263363,-0.4868708523400352,-80.27137118315841,0.0,1,3,0,
+robustness,0.75,3491,scarce,incident_seconds,-5453.428409165645,-0.3305530656233458,-1363.3571022914111,0.0,1,2,1,
+robustness,0.75,3491,spatial,critical_on_time,1,1.0416666666666667,0.25,0.0,1,3,0,
+robustness,0.75,3491,spatial,high_on_time,0,0.0,0,0.0,1,2,1,
+robustness,0.75,3491,spatial,on_time,-1,-0.09532888465204957,-0.25,0.0,1,2,1,
+robustness,0.75,3491,spatial,critical_rate,0.5524861878453038,1.0416666666666665,0.5434782608695645,0.0,1,3,0,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3491,spatial,high_rate,0.0,0.0,0.0631997110870337,0.0,1,2,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3491,spatial,total_rate,-0.0790513833992037,-0.09532888465204259,-0.07882318550070622,0.0,1,2,1,pooled percentage-point change; daily difference unweighted
+robustness,0.75,3491,spatial,reward,7.039340296455634,0.20845904501368545,1.7598350741139086,0.0,1,2,1,
+robustness,0.75,3491,spatial,overtime_seconds,-283.25013448077516,-0.4297466073041756,-70.81253362019379,0.0,1,2,1,
+robustness,0.75,3491,spatial,incident_seconds,-2244.1341748769046,-0.13629064211515662,-561.0335437192261,0.0,1,2,1,
+generalization,1.0,all,strict,critical_on_time,73,4.135977337110481,1.140625,1.0,40,5,19,
+generalization,1.0,all,strict,high_on_time,29,0.5321100917431193,0.453125,0.0,29,7,28,
+generalization,1.0,all,strict,on_time,114,0.5664596273291925,1.78125,2.0,42,4,18,
+generalization,1.0,all,strict,critical_rate,1.9665948275862135,4.1359773371104955,1.8898535954323021,2.1286231884058004,40,5,19,pooled percentage-point change; daily difference unweighted
+generalization,1.0,all,strict,high_rate,0.40873854827341916,0.5321100917431025,0.4044371352903078,0.0,29,7,28,pooled percentage-point change; daily difference unweighted
+generalization,1.0,all,strict,total_rate,0.44129601672278795,0.5664596273291816,0.44548002179156665,0.5084964786457249,42,4,18,pooled percentage-point change; daily difference unweighted
+generalization,1.0,all,strict,reward,974.2445444566879,1.5068028190352571,15.222571007135748,12.847149580321798,42,0,22,
+generalization,1.0,all,strict,overtime_seconds,41439.27991185116,2.972947493461679,647.4887486226744,924.6618795232826,26,0,38,
+generalization,1.0,all,strict,incident_seconds,-137221.50379772385,-0.44448641525399285,-2144.085996839435,-1613.6967354162189,37,0,27,
+generalization,1.0,3407,strict,critical_on_time,0,0.0,0,0.5,8,2,6,
+generalization,1.0,3407,strict,high_on_time,15,1.1045655375552283,0.9375,1.0,10,1,5,
+generalization,1.0,3407,strict,on_time,29,0.5709785390824965,1.8125,2.0,11,1,4,
+generalization,1.0,3407,strict,critical_rate,0.0,0.0,0.1731420788376543,1.0416666666666679,8,2,6,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3407,strict,high_rate,0.8408071748878854,1.104565537555219,0.7063382824542499,0.8662066896655176,10,1,5,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3407,strict,total_rate,0.44444444444444287,0.5709785390824945,0.4322392205500112,0.4997062370512424,11,1,4,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3407,strict,reward,74.4707483823355,0.4583550066577208,4.654421773895969,9.231435752620655,10,0,6,
+generalization,1.0,3407,strict,overtime_seconds,18210.611647187365,4.9980259950183115,1138.1632279492103,537.1565443188574,8,0,8,
+generalization,1.0,3407,strict,incident_seconds,9288.900317233172,0.11902354429567763,580.5562698270733,-198.15106962941354,8,0,8,
+generalization,1.0,all,scarce,critical_on_time,25,1.3789299503585217,0.390625,0.0,24,22,18,
+generalization,1.0,all,scarce,high_on_time,-6,-0.10938924339106655,-0.09375,0.0,18,25,21,
+generalization,1.0,all,scarce,on_time,25,0.12367665974077371,0.390625,0.0,27,21,16,
+generalization,1.0,all,scarce,critical_rate,0.6734913793103487,1.3789299503585297,0.6377205975794423,0.0,24,22,18,pooled percentage-point change; daily difference unweighted
+generalization,1.0,all,scarce,high_rate,-0.0845665961945059,-0.10938924339107009,-0.10734269262174623,0.0,18,25,21,pooled percentage-point change; daily difference unweighted
+generalization,1.0,all,scarce,total_rate,0.09677544226376256,0.12367665974076274,0.09932826124010763,0.0,27,21,16,pooled percentage-point change; daily difference unweighted
+generalization,1.0,all,scarce,reward,272.46095199260105,0.4168734702619339,4.2572023748843915,0.0,30,12,22,
+generalization,1.0,all,scarce,overtime_seconds,11081.145653279513,0.7780409760598092,173.1429008324924,0.0,26,12,26,
+generalization,1.0,all,scarce,incident_seconds,26617.507745391515,0.08667915513082054,415.8985585217424,71.8549134627392,20,11,33,
+generalization,1.0,3407,scarce,critical_on_time,5,1.152073732718894,0.3125,0.0,6,4,6,
+generalization,1.0,3407,scarce,high_on_time,5,0.3654970760233918,0.3125,0.0,6,6,4,
+generalization,1.0,3407,scarce,on_time,18,0.35363457760314343,1.125,1.0,9,5,2,
+generalization,1.0,3407,scarce,critical_rate,0.5376344086021518,1.1520737327188968,0.4224767867796766,0.0,6,4,6,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3407,scarce,high_rate,0.28026905829595705,0.3654970760233826,0.24260759441752633,0.0,6,6,4,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3407,scarce,total_rate,0.2758620689655231,0.353634577603151,0.28157199349529805,0.24439298630922224,9,5,2,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3407,scarce,reward,94.49211679021232,0.5823007407177142,5.90575729938827,0.0,6,4,6,
+generalization,1.0,3407,scarce,overtime_seconds,10856.759110472403,2.9207610904059886,678.5474444045252,180.47729080301178,4,4,8,
+generalization,1.0,3407,scarce,incident_seconds,29903.346481276792,0.3841820312445861,1868.9591550797995,192.53604399011238,4,4,8,
+generalization,1.0,all,spatial,critical_on_time,30,1.6592920353982301,0.46875,0.0,20,29,15,
+generalization,1.0,all,spatial,high_on_time,-16,-0.2911737943585077,-0.25,0.0,10,40,14,
+generalization,1.0,all,spatial,on_time,28,0.1385384196724556,0.4375,0.0,17,36,11,
+generalization,1.0,all,spatial,critical_rate,0.8081896551724199,1.6592920353982428,0.7895546750278449,0.0,20,29,15,pooled percentage-point change; daily difference unweighted
+generalization,1.0,all,spatial,high_rate,-0.22551092318535382,-0.29117379435852325,-0.2114531912804296,0.0,10,40,14,pooled percentage-point change; daily difference unweighted
+generalization,1.0,all,spatial,total_rate,0.10838849533541861,0.1385384196724491,0.10713383741337457,0.0,17,36,11,pooled percentage-point change; daily difference unweighted
+generalization,1.0,all,spatial,reward,306.16889830780656,0.4686893669667904,4.7838890360594775,0.0,22,26,16,
+generalization,1.0,all,spatial,overtime_seconds,27583.93218379768,1.959456299381255,430.9989403718387,0.0,14,26,24,
+generalization,1.0,all,spatial,incident_seconds,69610.19222478493,0.22700141854436864,1087.6592535122645,0.0,16,25,23,
+generalization,1.0,3407,spatial,critical_on_time,8,1.8561484918793503,0.5,0.0,7,5,4,
+generalization,1.0,3407,spatial,high_on_time,-14,-1.0093727469358327,-0.875,0.0,2,8,6,
+generalization,1.0,3407,spatial,on_time,6,0.11760094080752646,0.375,0.5,8,5,3,
+generalization,1.0,3407,spatial,critical_rate,0.8602150537634401,1.8561484918793487,0.713525022270423,0.0,7,5,4,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3407,spatial,high_rate,-0.7847533632287025,-1.0093727469358365,-0.7320463664159096,0.0,2,8,6,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3407,spatial,total_rate,0.09195402298850297,0.11760094080752291,0.09752565056682716,0.11286681715576208,8,5,3,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3407,spatial,reward,52.38318943545437,0.3219720681461313,3.273949339715898,0.7508540043311882,9,2,5,
+generalization,1.0,3407,spatial,overtime_seconds,18841.036064730346,5.180012935359781,1177.5647540456466,1181.9115734874467,3,2,11,
+generalization,1.0,3407,spatial,incident_seconds,39451.27719564253,0.5074711818110555,2465.704824727658,2239.6875451734522,5,2,9,
+generalization,1.0,3433,strict,critical_on_time,39,8.783783783783784,2.4375,3.0,14,0,2,
+generalization,1.0,3433,strict,high_on_time,4,0.2949852507374631,0.25,0.0,5,4,7,
+generalization,1.0,3433,strict,on_time,42,0.8418520745640409,2.625,4.0,11,1,4,
+generalization,1.0,3433,strict,critical_rate,4.2716319824753555,8.783783783783782,4.11029967430256,5.128579777907657,14,0,2,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3433,strict,high_rate,0.22805017103763703,0.29498525073747445,0.3844031450947636,0.0,5,4,7,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3433,strict,total_rate,0.6551240056153489,0.8418520745640412,0.6654414059855833,0.9941339919728378,11,1,4,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3433,strict,reward,463.9527628660528,2.885714688100154,28.9970476791283,35.94781166695685,13,0,3,
+generalization,1.0,3433,strict,overtime_seconds,21940.10736441832,6.858319389835215,1371.256710276145,2057.691583442758,5,0,11,
+generalization,1.0,3433,strict,incident_seconds,4270.920327644679,0.056512516077342395,266.9325204777924,-318.8726651838224,9,0,7,
+generalization,1.0,3433,scarce,critical_on_time,17,3.648068669527897,1.0625,1.0,10,2,4,
+generalization,1.0,3433,scarce,high_on_time,-10,-0.7299270072992701,-0.625,-0.5,4,4,8,
+generalization,1.0,3433,scarce,on_time,7,0.1393312101910828,0.4375,0.0,7,4,5,
+generalization,1.0,3433,scarce,critical_rate,1.8619934282584865,3.648068669527893,1.8231733216918888,1.6539092400218678,10,2,4,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3433,scarce,high_rate,-0.5701254275940641,-0.7299270072992617,-0.5446393146837316,-0.4464285714285694,4,4,8,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3433,scarce,total_rate,0.10918733426922245,0.13933121019107983,0.11718589939408197,0.0,7,4,5,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3433,scarce,reward,160.2989352681966,0.9785529408634542,10.018683454262288,9.2723612045923,9,1,6,
+generalization,1.0,3433,scarce,overtime_seconds,-2152.333931012612,-0.6256831031034638,-134.52087068828826,42.04548205793253,7,1,8,
+generalization,1.0,3433,scarce,incident_seconds,-23915.606422490848,-0.3152737630379483,-1494.725401405678,-1452.381125415326,8,1,7,
+generalization,1.0,3433,spatial,critical_on_time,7,1.4705882352941178,0.4375,0.0,4,10,2,
+generalization,1.0,3433,spatial,high_on_time,-8,-0.5847953216374269,-0.5,0.0,1,10,5,
+generalization,1.0,3433,spatial,on_time,-5,-0.09928514694201747,-0.3125,0.0,2,10,4,
+generalization,1.0,3433,spatial,critical_rate,0.7667031763417285,1.4705882352941135,0.8052604340308886,0.0,4,10,2,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3433,spatial,high_rate,-0.45610034207524563,-0.584795321637413,-0.4190723921259254,0.0,1,10,5,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3433,spatial,total_rate,-0.0779909530494507,-0.09928514694202312,-0.07048814296278838,0.0,2,10,4,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3433,spatial,reward,43.42688176753575,0.2632236191051848,2.714180110470984,0.0,4,10,2,
+generalization,1.0,3433,spatial,overtime_seconds,4126.451273743774,1.2218605845385409,257.9032046089859,0.0,2,10,4,
+generalization,1.0,3433,spatial,incident_seconds,-16305.915167690138,-0.2151728638371003,-1019.1196979806336,0.0,4,10,2,
+generalization,1.0,3461,strict,critical_on_time,-1,-0.234192037470726,-0.0625,-0.5,6,2,8,
+generalization,1.0,3461,strict,high_on_time,3,0.21613832853025935,0.1875,-0.5,7,1,8,
+generalization,1.0,3461,strict,on_time,23,0.45535537517323305,1.4375,1.5,9,1,6,
+generalization,1.0,3461,strict,critical_rate,-0.10834236186349244,-0.23419203747073422,-0.14568451147416583,-0.9259259259259238,6,2,8,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3461,strict,high_rate,0.166481687014425,0.21613832853025494,0.1752096095467559,-0.45871559633027914,7,1,8,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3461,strict,total_rate,0.3563681437867956,0.4553553751732288,0.38019112791916765,0.3695291657653712,9,1,6,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3461,strict,reward,26.645752903752282,0.16555268685557192,1.6653595564845176,-1.6168738643095253,8,0,8,
+generalization,1.0,3461,strict,overtime_seconds,-11849.420907016036,-3.228800323550666,-740.5888066885022,195.50533051022649,7,0,9,
+generalization,1.0,3461,strict,incident_seconds,-96226.69702933065,-1.2331180250108573,-6014.168564333166,-6183.858788297774,10,0,6,
+generalization,1.0,3461,scarce,critical_on_time,-5,-1.160092807424594,-0.3125,0.0,3,7,6,
+generalization,1.0,3461,scarce,high_on_time,7,0.5057803468208093,0.4375,0.0,7,6,3,
+generalization,1.0,3461,scarce,on_time,9,0.17769002961500494,0.5625,0.0,7,5,4,
+generalization,1.0,3461,scarce,critical_rate,-0.5417118093174409,-1.1600928074245893,-0.5655872964450812,0.0,3,7,6,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3461,scarce,high_rate,0.388457269700325,0.5057803468207989,0.3570425027970172,0.0,7,6,3,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3461,scarce,total_rate,0.1394484040904871,0.17769002961500566,0.13685045377009963,0.0,7,5,4,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3461,scarce,reward,-22.321580858919447,-0.1382655226385903,-1.3950988036824654,0.0,7,3,6,
+generalization,1.0,3461,scarce,overtime_seconds,-12084.617815777909,-3.2907791794727794,-755.2886134861193,-1130.3006155733128,10,3,3,
+generalization,1.0,3461,scarce,incident_seconds,-24363.055485427845,-0.31510755978339466,-1522.6909678392403,25.834199311415432,6,2,8,
+generalization,1.0,3461,spatial,critical_on_time,-7,-1.6166281755196306,-0.4375,0.0,2,8,6,
+generalization,1.0,3461,spatial,high_on_time,11,0.7971014492753623,0.6875,0.0,4,12,0,
+generalization,1.0,3461,spatial,on_time,2,0.03943217665615142,0.125,0.0,1,13,2,
+generalization,1.0,3461,spatial,critical_rate,-0.7583965330444187,-1.616628175519627,-0.5944162737139553,0.0,2,8,6,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3461,spatial,high_rate,0.6104328523862392,0.7971014492753646,0.592143924827301,0.0,4,12,0,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3461,spatial,total_rate,0.030988534242325727,0.039432176656145554,0.022594195149134855,0.0,1,13,2,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3461,spatial,reward,-39.503897628992945,-0.24443698424355095,-2.468993601812059,0.0,3,8,5,
+generalization,1.0,3461,spatial,overtime_seconds,-10771.93707124997,-2.943844254680368,-673.2460669531231,0.0,5,8,3,
+generalization,1.0,3461,spatial,incident_seconds,-19297.55191371159,-0.24975484006701587,-1206.0969946069745,0.0,5,7,4,
+generalization,1.0,3491,strict,critical_on_time,35,7.6923076923076925,2.1875,2.0,12,1,3,
+generalization,1.0,3491,strict,high_on_time,7,0.5192878338278932,0.4375,-0.5,7,1,8,
+generalization,1.0,3491,strict,on_time,20,0.3995205753096284,1.25,1.0,11,1,4,
+generalization,1.0,3491,strict,critical_rate,3.699788583509509,7.692307692307682,3.4216571400631604,3.449301219149568,12,1,3,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3491,strict,high_rate,0.3988603988603927,0.5192878338278851,0.35179750406546173,-0.390625,7,1,8,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3491,strict,total_rate,0.3104144032283074,0.3995205753096253,0.30404833271150444,0.2572394045800479,11,1,4,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3491,strict,reward,409.1752803045473,2.520108839628652,25.573455019034206,24.142619711745226,11,0,5,
+generalization,1.0,3491,strict,overtime_seconds,13137.98180726151,3.8344953402213173,821.1238629538444,1518.9020075367134,6,0,10,
+generalization,1.0,3491,strict,incident_seconds,-54554.62741327105,-0.7078889448701164,-3409.664213329441,-2285.6260120979277,10,0,6,
+generalization,1.0,3491,scarce,critical_on_time,8,1.6597510373443984,0.5,0.0,5,9,2,
+generalization,1.0,3491,scarce,high_on_time,-8,-0.586940572267058,-0.5,0.0,1,9,6,
+generalization,1.0,3491,scarce,on_time,-9,-0.17874875868917578,-0.5625,0.0,4,7,5,
+generalization,1.0,3491,scarce,critical_rate,0.8456659619450306,1.6597510373443962,0.8708195782912851,0.0,5,9,2,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3491,scarce,high_rate,-0.45584045584045896,-0.586940572267062,-0.48438155301779684,0.0,1,9,6,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3491,scarce,total_rate,-0.13968648145274187,-0.17874875868917892,-0.13829530169904913,0.0,4,7,5,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3491,scarce,reward,39.99148079311158,0.24083133641824891,2.4994675495694736,0.007008218510122788,8,4,4,
+generalization,1.0,3491,scarce,overtime_seconds,14461.33828959763,4.237099935233813,903.8336430998519,0.0,5,4,7,
+generalization,1.0,3491,scarce,incident_seconds,44992.823172033415,0.5914569436807529,2812.0514482520884,420.65642425761325,2,4,10,
+generalization,1.0,3491,spatial,critical_on_time,22,4.700854700854701,1.375,0.0,7,6,3,
+generalization,1.0,3491,spatial,high_on_time,-5,-0.36764705882352944,-0.3125,0.0,3,10,3,
+generalization,1.0,3491,spatial,on_time,25,0.4999000199960008,1.5625,0.0,6,8,2,
+generalization,1.0,3491,spatial,critical_rate,2.3255813953488342,4.700854700854695,2.2338495175240234,0.0,7,6,3,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3491,spatial,high_rate,-0.2849002849002886,-0.3676470588235342,-0.2868379314071845,0.0,3,10,3,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3491,spatial,total_rate,0.3880180040353878,0.49990001999600153,0.37890364690032463,0.0,6,8,2,pooled percentage-point change; daily difference unweighted
+generalization,1.0,3491,spatial,reward,249.8627247338094,1.523950393352305,15.616420295863087,0.0,6,6,4,
+generalization,1.0,3491,spatial,overtime_seconds,15388.381916573528,4.520998989880059,961.7738697858455,0.0,4,6,6,
+generalization,1.0,3491,spatial,incident_seconds,65762.38211054413,0.8668516763736552,4110.148881909008,651.3928586463444,2,6,8,
+robustness,1.25,all,strict,critical_on_time,-7,-1.3307984790874525,-0.4375,0.0,7,4,5,
+robustness,1.25,all,strict,high_on_time,25,1.525320317266626,1.5625,2.0,9,3,4,
+robustness,1.25,all,strict,on_time,33,0.5719237435008665,2.0625,2.5,9,1,6,
+robustness,1.25,all,strict,critical_rate,-0.6018916595012911,-1.3307984790874554,-0.837166388435949,0.0,7,4,5,pooled percentage-point change; daily difference unweighted
+robustness,1.25,all,strict,high_rate,1.1076650420912841,1.5253203172666434,1.123866578501965,1.2481530445602331,9,3,4,pooled percentage-point change; daily difference unweighted
+robustness,1.25,all,strict,total_rate,0.4088712675009276,0.5719237435008642,0.40181757358603054,0.5118679050567536,9,1,6,pooled percentage-point change; daily difference unweighted
+robustness,1.25,all,strict,reward,32.736496875839975,0.17236713821279995,2.0460310547399985,1.1841473028504197,8,0,8,
+robustness,1.25,all,strict,overtime_seconds,23497.22249395314,5.656717476091912,1468.5764058720713,2218.4960902386265,5,0,11,
+robustness,1.25,all,strict,incident_seconds,-63356.710312336916,-0.7251886608783197,-3959.7943945210573,-3211.2633319055312,11,0,5,
+robustness,1.25,3407,strict,critical_on_time,2,1.680672268907563,0.5,0.5,2,1,1,
+robustness,1.25,3407,strict,high_on_time,10,2.288329519450801,2.5,2.0,3,1,0,
+robustness,1.25,3407,strict,on_time,11,0.7596685082872928,2.75,2.5,2,1,1,
+robustness,1.25,3407,strict,critical_rate,0.7194244604316538,1.6806722689075608,0.5297717089067184,0.7575757575757578,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3407,strict,high_rate,1.6103059581320451,2.288329519450801,1.5631649613685568,1.2744780708852588,3,1,0,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3407,strict,total_rate,0.5386875612145019,0.7596685082873017,0.549871046771468,0.47892720306513326,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3407,strict,reward,63.01790538113778,1.3454419599896443,15.754476345284445,18.738421108727152,3,0,1,
+robustness,1.25,3407,strict,overtime_seconds,-128.9187441923532,-0.12615687120789293,-32.2296860480883,945.4517264688602,2,0,2,
+robustness,1.25,3407,strict,incident_seconds,-31289.071310948,-1.4229206488468582,-7822.267827737,-5773.372232216236,4,0,0,
+robustness,1.25,all,scarce,critical_on_time,3,0.5813953488372093,0.1875,0.0,4,7,5,
+robustness,1.25,all,scarce,high_on_time,23,1.4015843997562463,1.4375,1.0,9,5,2,
+robustness,1.25,all,scarce,on_time,26,0.4500605850787606,1.625,1.0,9,5,2,
+robustness,1.25,all,scarce,critical_rate,0.2579535683576921,0.5813953488372013,0.09629125375491743,0.0,4,7,5,pooled percentage-point change; daily difference unweighted
+robustness,1.25,all,scarce,high_rate,1.019051838723982,1.401584399756263,1.0701288338254864,0.6869941652550366,9,5,2,pooled percentage-point change; daily difference unweighted
+robustness,1.25,all,scarce,total_rate,0.3221409986370958,0.45006058507876057,0.3175516429439442,0.19326720544957965,9,5,2,pooled percentage-point change; daily difference unweighted
+robustness,1.25,all,scarce,reward,131.55777010752104,0.6963128387219334,8.222360631720065,3.266651564868539,9,3,4,
+robustness,1.25,all,scarce,overtime_seconds,3184.055225847187,0.730791832564036,199.0034516154492,0.0,6,3,7,
+robustness,1.25,all,scarce,incident_seconds,-6876.030265031848,-0.07921600341893852,-429.7518915644905,0.0,7,3,6,
+robustness,1.25,3407,scarce,critical_on_time,-3,-2.4193548387096775,-0.75,-0.5,1,1,2,
+robustness,1.25,3407,scarce,high_on_time,3,0.6756756756756757,0.75,1.0,2,1,1,
+robustness,1.25,3407,scarce,on_time,6,0.41293874741913283,1.5,0.0,1,2,1,
+robustness,1.25,3407,scarce,critical_rate,-1.0791366906474806,-2.4193548387096744,-1.0449320794148385,-0.5747126436781613,1,1,2,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3407,scarce,high_rate,0.483091787439605,0.6756756756756638,0.49751597905290623,0.5988023952095816,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3407,scarce,total_rate,0.2938295788442815,0.4129387474191486,0.28474399164054276,0.0,1,2,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3407,scarce,reward,-14.462315983942972,-0.3037480235583086,-3.615578995985743,5.054769920395074,2,1,1,
+robustness,1.25,3407,scarce,overtime_seconds,3328.6750843913032,3.371436932759716,832.1687710978258,341.6982847329,1,1,2,
+robustness,1.25,3407,scarce,incident_seconds,-2861.714620786428,-0.1318455294831317,-715.428655196607,967.4985758810944,1,1,2,
+robustness,1.25,all,spatial,critical_on_time,-8,-1.5180265654648957,-0.5,0.0,0,10,6,
+robustness,1.25,all,spatial,high_on_time,5,0.3013863773357444,0.3125,0.0,6,7,3,
+robustness,1.25,all,spatial,on_time,5,0.08623663332183512,0.3125,0.0,4,9,3,
+robustness,1.25,all,spatial,critical_rate,-0.6878761822871908,-1.5180265654649012,-0.724246408235814,0.0,0,10,6,pooled percentage-point change; daily difference unweighted
+robustness,1.25,all,spatial,high_rate,0.2215330084182625,0.3013863773357556,0.22468850741485458,0.0,6,7,3,pooled percentage-point change; daily difference unweighted
+robustness,1.25,all,spatial,total_rate,0.06195019204560026,0.08623663332184196,0.06297098062026674,0.0,4,9,3,pooled percentage-point change; daily difference unweighted
+robustness,1.25,all,spatial,reward,-67.68348350412089,-0.354498767455045,-4.230217719007555,0.0,4,5,7,
+robustness,1.25,all,spatial,overtime_seconds,-2278.918770330052,-0.516571491620671,-142.43242314562826,0.0,6,5,5,
+robustness,1.25,all,spatial,incident_seconds,317.29811804468045,0.0036584969710334327,19.831132377792528,0.0,5,5,6,
+robustness,1.25,3407,spatial,critical_on_time,-3,-2.4193548387096775,-0.75,-0.5,0,2,2,
+robustness,1.25,3407,spatial,high_on_time,2,0.449438202247191,0.5,0.5,2,1,1,
+robustness,1.25,3407,spatial,on_time,4,0.27491408934707906,1,0.5,2,1,1,
+robustness,1.25,3407,spatial,critical_rate,-1.0791366906474806,-2.4193548387096744,-1.2262455059065225,-0.7575757575757578,0,2,2,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3407,spatial,high_rate,0.32206119162640334,0.44943820224718306,0.31869132106158204,0.34722222222222143,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3407,spatial,total_rate,0.19588638589618768,0.2749140893470895,0.19750873803598168,0.09363295880149991,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3407,spatial,reward,-20.426045261515583,-0.4284659074383834,-5.106511315378896,-3.2525754823902844,1,1,2,
+robustness,1.25,3407,spatial,overtime_seconds,3067.5258829116574,3.0987365921996286,766.8814707279143,583.0683413583647,1,1,2,
+robustness,1.25,3407,spatial,incident_seconds,-1968.8110825836775,-0.09074481689867368,-492.2027706459194,-758.7893614554487,2,1,1,
+robustness,1.25,3433,strict,critical_on_time,-7,-4.929577464788732,-1.75,-2.5,1,1,2,
+robustness,1.25,3433,strict,high_on_time,5,1.2345679012345678,1.25,1.5,2,1,1,
+robustness,1.25,3433,strict,on_time,3,0.205761316872428,0.75,2.0,2,0,2,
+robustness,1.25,3433,strict,critical_rate,-2.2508038585209036,-4.929577464788739,-3.0570175438596507,-3.9473684210526336,1,1,2,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3433,strict,high_rate,0.9259259259259238,1.2345679012345652,0.8856728310053121,1.0869565217391326,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3433,strict,total_rate,0.1475651746187907,0.205761316872429,0.11794368726518911,0.349060222477938,2,0,2,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3433,strict,reward,-55.949230015954754,-1.1440492035028065,-13.987307503988688,-25.119173350843994,1,0,3,
+robustness,1.25,3433,strict,overtime_seconds,14034.456114875487,15.539911201601388,3508.614028718872,2218.4960902386265,1,0,3,
+robustness,1.25,3433,strict,incident_seconds,-10120.401482664165,-0.45951042645887286,-2530.1003706660413,-3446.791247221583,2,0,2,
+robustness,1.25,3433,scarce,critical_on_time,8,6.299212598425197,2,0.5,2,1,1,
+robustness,1.25,3433,scarce,high_on_time,5,1.2345679012345678,1.25,0.5,2,1,1,
+robustness,1.25,3433,scarce,on_time,8,0.5505849965588437,2,1.0,3,1,0,
+robustness,1.25,3433,scarce,critical_rate,2.5723472668810246,6.299212598425186,2.087719298245613,0.8333333333333321,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3433,scarce,high_rate,0.9259259259259238,1.2345679012345652,0.9164535379369134,0.36231884057971087,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3433,scarce,total_rate,0.3935071323167847,0.5505849965588598,0.3718517550007938,0.19824896454704088,3,1,0,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3433,scarce,reward,102.68258754310159,2.170042041211786,25.670646885775398,6.527759501671426,3,1,0,
+robustness,1.25,3433,scarce,overtime_seconds,-4914.630310333268,-4.498047348193813,-1228.657577583317,-1213.0098096775582,2,1,1,
+robustness,1.25,3433,scarce,incident_seconds,-8537.200359381968,-0.38790502369708063,-2134.300089845492,-2007.101589688682,2,1,1,
+robustness,1.25,3433,spatial,critical_on_time,-2,-1.4598540145985401,-0.5,-0.5,0,2,2,
+robustness,1.25,3433,spatial,high_on_time,2,0.49019607843137253,0.5,0.5,2,1,1,
+robustness,1.25,3433,spatial,on_time,0,0.0,0,0.0,1,2,1,
+robustness,1.25,3433,spatial,critical_rate,-0.6430868167202632,-1.4598540145985537,-0.5833333333333339,-0.5,0,2,2,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3433,spatial,high_rate,0.3703703703703667,0.49019607843136764,0.3787953308413634,0.3846153846153797,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3433,spatial,total_rate,0.0,0.0,0.009492515516612343,0.0,1,2,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3433,spatial,reward,-19.967343155994286,-0.4113183042667133,-4.991835788998571,-3.890644282858034,1,1,2,
+robustness,1.25,3433,spatial,overtime_seconds,-235.12927684209717,-0.22482785159508276,-58.78231921052429,-787.361163421836,2,1,1,
+robustness,1.25,3433,spatial,incident_seconds,4624.627739855088,0.2113935526673195,1156.156934963772,261.92248985212063,1,1,2,
+robustness,1.25,3461,strict,critical_on_time,-12,-8.633093525179856,-3,-1.5,0,2,2,
+robustness,1.25,3461,strict,high_on_time,-1,-0.24154589371980675,-0.25,-1.0,1,0,3,
+robustness,1.25,3461,strict,on_time,5,0.3506311360448808,1.25,2.5,3,0,1,
+robustness,1.25,3461,strict,critical_rate,-4.285714285714292,-8.633093525179868,-4.196411344781016,-2.0547945205479436,0,2,2,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3461,strict,high_rate,-0.17921146953403877,-0.2415458937197914,-0.2560687810633091,-0.6978893103783648,1,0,3,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3461,strict,total_rate,0.2523977788995495,0.3506311360448861,0.25754685575418534,0.5118679050567536,3,0,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3461,strict,reward,-118.27754825294892,-2.470883055323993,-29.56938706323723,-14.631352638480053,0,0,4,
+robustness,1.25,3461,strict,overtime_seconds,-5201.652578768037,-4.213369098719208,-1300.4131446920092,316.7673870855306,2,0,2,
+robustness,1.25,3461,strict,incident_seconds,-25787.030780806497,-1.1972002146046157,-6446.757695201624,-6114.289360992261,3,0,1,
+robustness,1.25,3461,scarce,critical_on_time,-1,-0.78125,-0.25,0.0,1,2,1,
+robustness,1.25,3461,scarce,high_on_time,11,2.736318407960199,2.75,2.5,3,1,0,
+robustness,1.25,3461,scarce,on_time,10,0.7037297677691766,2.5,3.0,3,1,0,
+robustness,1.25,3461,scarce,critical_rate,-0.3571428571428612,-0.7812500000000089,-0.30550952775476503,0.0,1,2,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3461,scarce,high_rate,1.9713261648745544,2.7363184079602023,1.9830543098206164,1.8682065217391326,3,1,0,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3461,scarce,total_rate,0.504795557799099,0.7037297677691873,0.5091044142614578,0.618208828522917,3,1,0,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3461,scarce,reward,38.90981201934119,0.8404453393510745,9.727453004835297,7.7845352432137815,2,1,1,
+robustness,1.25,3461,scarce,overtime_seconds,7849.353460742197,7.109606696915104,1962.3383651855493,2123.2021052643177,0,1,3,
+robustness,1.25,3461,scarce,incident_seconds,-1729.1081315737683,-0.08118310023447257,-432.2770328934421,-1064.5062995745102,2,1,1,
+robustness,1.25,3461,spatial,critical_on_time,-2,-1.550387596899225,-0.5,0.0,0,3,1,
+robustness,1.25,3461,spatial,high_on_time,3,0.7317073170731707,0.75,0.5,2,2,0,
+robustness,1.25,3461,spatial,on_time,0,0.0,0,0.0,0,4,0,
+robustness,1.25,3461,spatial,critical_rate,-0.7142857142857153,-1.5503875968992271,-0.7352941176470598,0.0,0,3,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3461,spatial,high_rate,0.5376344086021589,0.7317073170731822,0.5584102348993305,0.335570469798661,2,2,0,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3461,spatial,total_rate,0.0,0.0,0.0,0.0,0,4,0,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3461,spatial,reward,-15.402045663212675,-0.3288240502482797,-3.850511415803169,-0.008905381018053049,1,1,2,
+robustness,1.25,3461,spatial,overtime_seconds,-4305.271224868582,-3.5128004807843856,-1076.3178062171455,64.11874333002561,1,1,2,
+robustness,1.25,3461,spatial,incident_seconds,-2445.2639596699737,-0.11476863668331377,-611.3159899174934,64.11874333006563,1,1,2,
+robustness,1.25,3491,strict,critical_on_time,10,7.936507936507937,2.5,2.5,4,0,0,
+robustness,1.25,3491,strict,high_on_time,11,2.8720626631853787,2.75,2.5,3,1,0,
+robustness,1.25,3491,strict,on_time,14,0.9735744089012517,3.5,2.0,2,0,2,
+robustness,1.25,3491,strict,critical_rate,3.401360544217688,7.936507936507939,3.374991625990152,3.1868131868131826,4,0,0,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3491,strict,high_rate,2.044609665427515,2.872062663185387,2.3026973026973003,1.720779220779221,3,1,0,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3491,strict,total_rate,0.6947890818858582,0.9735744089012548,0.6819087045532797,0.4333715158457423,2,0,2,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3491,strict,reward,143.94536976360587,3.1081721020514403,35.98634244090147,38.49722146523982,4,0,0,
+robustness,1.25,3491,strict,overtime_seconds,14793.337702038043,14.878335732315733,3698.3344255095108,3776.663400745083,0,0,4,
+robustness,1.25,3491,strict,incident_seconds,3839.7932620817446,0.17603441832748892,959.9483155204362,651.7380192684359,2,0,2,
+robustness,1.25,3491,scarce,critical_on_time,-1,-0.7299270072992701,-0.25,0.0,0,3,1,
+robustness,1.25,3491,scarce,high_on_time,4,1.0256410256410255,1,0.5,2,2,0,
+robustness,1.25,3491,scarce,on_time,2,0.13793103448275862,0.5,0.5,2,1,1,
+robustness,1.25,3491,scarce,critical_rate,-0.34013605442176953,-0.7299270072992718,-0.3521126760563398,0.0,0,3,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3491,scarce,high_rate,0.7434944237918302,1.0256410256410375,0.8834915084915096,0.3246753246753258,2,2,0,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3491,scarce,total_rate,0.09925558312654914,0.13793103448275623,0.10450641087298251,0.0954198473282446,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3491,scarce,reward,4.42768652902123,0.0928098386922846,1.1069216322553075,-0.8243004130445115,2,0,2,
+robustness,1.25,3491,scarce,overtime_seconds,-3079.343008953045,-2.6251546697396178,-769.8357522382612,-1265.0370260793607,3,0,1,
+robustness,1.25,3491,scarce,incident_seconds,6251.992846710316,0.28693845635866144,1562.998211677579,1007.1551194615022,2,0,2,
+robustness,1.25,3491,spatial,critical_on_time,-1,-0.7299270072992701,-0.25,0.0,0,3,1,
+robustness,1.25,3491,spatial,high_on_time,-2,-0.5050505050505051,-0.5,0.0,0,3,1,
+robustness,1.25,3491,spatial,on_time,1,0.06891798759476224,0.25,0.0,1,2,1,
+robustness,1.25,3491,spatial,critical_rate,-0.34013605442176953,-0.7299270072992718,-0.3521126760563398,0.0,0,3,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3491,spatial,high_rate,-0.371747211895908,-0.5050505050505012,-0.35714285714285765,0.0,0,3,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3491,spatial,total_rate,0.049627791563267465,0.06891798759475116,0.044882668928472924,0.0,1,2,1,pooled percentage-point change; daily difference unweighted
+robustness,1.25,3491,spatial,reward,-11.888049423398343,-0.24833904597035455,-2.9720123558495857,0.0,1,2,1,
+robustness,1.25,3491,spatial,overtime_seconds,-806.0441515310304,-0.700736767034314,-201.5110378827576,-187.87203786482132,2,2,0,
+robustness,1.25,3491,spatial,incident_seconds,106.74542044324335,0.004885357839948954,26.686355110810837,0.0,1,2,1,
+robustness,1.5,all,strict,critical_on_time,-23,-3.9115646258503403,-1.4375,-2.0,4,2,10,
+robustness,1.5,all,strict,high_on_time,10,0.5216484089723527,0.625,1.5,9,1,6,
+robustness,1.5,all,strict,on_time,5,0.07754342431761786,0.3125,0.0,7,2,7,
+robustness,1.5,all,strict,critical_rate,-1.7202692595362805,-3.911564625850352,-1.4889252851625516,-2.2246941045606263,4,2,10,pooled percentage-point change; daily difference unweighted
+robustness,1.5,all,strict,high_rate,0.3705075954057122,0.5216484089723616,0.30792593210368224,0.9336419753086389,9,1,6,pooled percentage-point change; daily difference unweighted
+robustness,1.5,all,strict,total_rate,0.0522247754334586,0.07754342431760743,0.05265702267315486,0.0,7,2,7,pooled percentage-point change; daily difference unweighted
+robustness,1.5,all,strict,reward,-204.99714964371924,-0.9587537622191018,-12.812321852732452,-19.520434579089965,4,0,12,
+robustness,1.5,all,strict,overtime_seconds,-21620.522565224306,-4.892757023497856,-1351.2826603265191,-202.75098438067653,9,0,7,
+robustness,1.5,all,strict,incident_seconds,-98808.94357990345,-1.030969703761302,-6175.558973743966,-6728.923611279752,10,0,6,
+robustness,1.5,3407,strict,critical_on_time,-4,-2.9197080291970803,-1,0.0,2,0,2,
+robustness,1.5,3407,strict,high_on_time,9,1.7751479289940828,2.25,2.5,3,0,1,
+robustness,1.5,3407,strict,on_time,4,0.24242424242424243,1,-1.0,1,1,2,
+robustness,1.5,3407,strict,critical_rate,-1.2578616352201237,-2.919708029197076,-0.37057094492184994,0.7390983000739055,2,0,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3407,strict,high_rate,1.2465373961218944,1.7751479289940983,1.259565202959994,1.3955984970477715,3,0,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3407,strict,total_rate,0.1654259718775819,0.2424242424242382,0.16796006473865077,-0.15948963317384113,1,1,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3407,strict,reward,-13.9243540123814,-0.25827949063842365,-3.48108850309535,7.740906786953701,2,0,2,
+robustness,1.5,3407,strict,overtime_seconds,-544.6511108563755,-0.5109893715442176,-136.16277771409386,-202.75098438067653,3,0,1,
+robustness,1.5,3407,strict,incident_seconds,-63160.666631407454,-2.5625665041772696,-15790.166657851863,-9357.875603667635,4,0,0,
+robustness,1.5,all,scarce,critical_on_time,-9,-1.5679442508710801,-0.5625,0.0,5,4,7,
+robustness,1.5,all,scarce,high_on_time,16,0.837257980115123,1,0.0,7,7,2,
+robustness,1.5,all,scarce,on_time,-15,-0.23191094619666047,-0.9375,-1.0,3,4,9,
+robustness,1.5,all,scarce,critical_rate,-0.673148840688107,-1.5679442508710786,-0.6192306673869941,0.0,5,4,7,pooled percentage-point change; daily difference unweighted
+robustness,1.5,all,scarce,high_rate,0.592812152649131,0.8372579801151253,0.5906687305262341,0.0,7,7,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,all,scarce,total_rate,-0.15667432630040423,-0.23191094619667132,-0.15101697738423958,-0.16736694677871355,3,4,9,pooled percentage-point change; daily difference unweighted
+robustness,1.5,all,scarce,reward,-80.7840965111152,-0.380027872425176,-5.0490060319447,-4.630523001658958,5,2,9,
+robustness,1.5,all,scarce,overtime_seconds,-15954.505119973688,-3.657425231148705,-997.1565699983555,-490.3630930816689,11,2,3,
+robustness,1.5,all,scarce,incident_seconds,-35793.968609399744,-0.3759450747869051,-2237.123038087484,-262.2536038524704,10,1,5,
+robustness,1.5,3407,scarce,critical_on_time,-3,-2.2058823529411766,-0.75,-0.5,1,1,2,
+robustness,1.5,3407,scarce,high_on_time,3,0.5847953216374269,0.75,0.0,1,2,1,
+robustness,1.5,3407,scarce,on_time,-5,-0.3013863773357444,-1.25,-1.0,0,2,2,
+robustness,1.5,3407,scarce,critical_rate,-0.9433962264150964,-2.205882352941181,-0.730796216634138,-0.6097560975609753,1,1,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3407,scarce,high_rate,0.4155124653739648,0.584795321637432,0.38621955288621734,0.0,1,2,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3407,scarce,total_rate,-0.20678246484698093,-0.30138637733574436,-0.20795644749522424,-0.17667844522968323,0,2,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3407,scarce,reward,-38.34224358272445,-0.7079943870953627,-9.585560895681112,-7.526501486403276,1,1,2,
+robustness,1.5,3407,scarce,overtime_seconds,2464.1537956132306,2.3790146509839607,616.0384489033077,417.3826738079115,0,1,3,
+robustness,1.5,3407,scarce,incident_seconds,-11542.230211841874,-0.4783106768432799,-2885.5575529604685,-197.11482842027908,2,1,1,
+robustness,1.5,all,spatial,critical_on_time,-3,-0.528169014084507,-0.1875,0.0,3,10,3,
+robustness,1.5,all,spatial,high_on_time,-5,-0.2587991718426501,-0.3125,0.0,3,11,2,
+robustness,1.5,all,spatial,on_time,-5,-0.0774233508826262,-0.3125,0.0,3,10,3,
+robustness,1.5,all,spatial,critical_rate,-0.22438294689603566,-0.5281690140845066,-0.358781221872722,0.0,3,10,3,pooled percentage-point change; daily difference unweighted
+robustness,1.5,all,spatial,high_rate,-0.1852537977028419,-0.25879917184263473,-0.14849094695915532,0.0,3,11,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,all,spatial,total_rate,-0.052224775433472814,-0.07742335088263684,-0.050162892506126155,0.0,3,10,3,pooled percentage-point change; daily difference unweighted
+robustness,1.5,all,spatial,reward,-51.63287008814632,-0.24322702093974227,-3.227054380509145,0.0,2,10,4,
+robustness,1.5,all,spatial,overtime_seconds,-17043.335365347542,-3.8973018264803025,-1065.2084603342214,0.0,4,10,2,
+robustness,1.5,all,spatial,incident_seconds,-21049.96015110542,-0.22143123397016407,-1315.6225094440888,0.0,4,10,2,
+robustness,1.5,3407,spatial,critical_on_time,-5,-3.6231884057971016,-1.25,0.0,0,3,1,
+robustness,1.5,3407,spatial,high_on_time,-9,-1.7142857142857142,-2.25,0.0,0,3,1,
+robustness,1.5,3407,spatial,on_time,-6,-0.3614457831325301,-1.5,0.0,0,3,1,
+robustness,1.5,3407,spatial,critical_rate,-1.5723270440251582,-3.6231884057971038,-1.8939393939393945,0.0,0,3,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3407,spatial,high_rate,-1.2465373961218802,-1.7142857142857095,-1.178010471204189,0.0,0,3,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3407,spatial,total_rate,-0.24813895781637996,-0.36144578313253417,-0.24630541871920997,0.0,0,3,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3407,spatial,reward,-84.7766349308954,-1.5521033118164158,-21.19415873272385,0.0,0,3,1,
+robustness,1.5,3407,spatial,overtime_seconds,-1608.228497554097,-1.4939261336125942,-402.05712438852424,0.0,1,3,0,
+robustness,1.5,3407,spatial,incident_seconds,-16921.225982477772,-0.6996569910465236,-4230.306495619443,0.0,1,3,0,
+robustness,1.5,3433,strict,critical_on_time,-13,-8.024691358024691,-3.25,-3.5,0,1,3,
+robustness,1.5,3433,strict,high_on_time,-10,-2.0833333333333335,-2.5,0.5,2,0,2,
+robustness,1.5,3433,strict,on_time,5,0.3142677561282212,1.25,1.0,2,1,1,
+robustness,1.5,3433,strict,critical_rate,-3.735632183908045,-8.02469135802469,-3.8405400474365994,-4.232804232804234,0,1,3,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3433,strict,high_rate,-1.5128593040847136,-2.083333333333324,-1.5407188000834964,0.3044871794871824,2,0,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3433,strict,total_rate,0.21061499578770793,0.314267756128233,0.22811738708008633,0.16977928692699606,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3433,strict,reward,-151.03640902443362,-2.767999731390819,-37.759102256108406,-40.84167972255614,0,0,4,
+robustness,1.5,3433,strict,overtime_seconds,-6937.8550240770965,-6.224022802730533,-1734.4637560192741,-1139.9059975956898,2,0,2,
+robustness,1.5,3433,strict,incident_seconds,-39864.276550908806,-1.6686715883064251,-9966.069137727201,-16035.783672925376,3,0,1,
+robustness,1.5,3433,scarce,critical_on_time,-8,-5.095541401273885,-2,-0.5,0,2,2,
+robustness,1.5,3433,scarce,high_on_time,4,0.8583690987124464,1,0.5,2,1,1,
+robustness,1.5,3433,scarce,on_time,-3,-0.18761726078799248,-0.75,-0.5,1,1,2,
+robustness,1.5,3433,scarce,critical_rate,-2.2988505747126453,-5.095541401273889,-2.4478501489995743,-0.5747126436781613,0,2,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3433,scarce,high_rate,0.605143721633894,0.8583690987124547,0.6051930279458375,0.2808988764044926,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3433,scarce,total_rate,-0.12636899747262476,-0.18761726078799945,-0.11377108762916421,-0.08488964346349803,1,1,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3433,scarce,reward,-78.14846945385216,-1.451594290900726,-19.53711736346304,-6.707265844810763,0,0,4,
+robustness,1.5,3433,scarce,overtime_seconds,-6131.019932262167,-5.540304390809973,-1532.7549830655416,-986.6230400951281,4,0,0,
+robustness,1.5,3433,scarce,incident_seconds,-9424.36044742784,-0.3995840260162504,-2356.09011185696,-2705.4971426298725,3,0,1,
+robustness,1.5,3433,spatial,critical_on_time,0,0.0,0,0.0,0,4,0,
+robustness,1.5,3433,spatial,high_on_time,0,0.0,0,0.0,0,4,0,
+robustness,1.5,3433,spatial,on_time,0,0.0,0,0.0,0,4,0,
+robustness,1.5,3433,spatial,critical_rate,0.0,0.0,0.0,0.0,0,4,0,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3433,spatial,high_rate,0.0,0.0,0.0,0.0,0,4,0,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3433,spatial,total_rate,0.0,0.0,0.0,0.0,0,4,0,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3433,spatial,reward,0.0,0.0,0.0,0.0,0,4,0,
+robustness,1.5,3433,spatial,overtime_seconds,0.0,0.0,0.0,0.0,0,4,0,
+robustness,1.5,3433,spatial,incident_seconds,0.0,0.0,0.0,0.0,0,4,0,
+robustness,1.5,3461,strict,critical_on_time,-2,-1.3513513513513513,-0.5,-0.5,1,1,2,
+robustness,1.5,3461,strict,high_on_time,-1,-0.21052631578947367,-0.25,-1.0,1,1,2,
+robustness,1.5,3461,strict,on_time,-8,-0.5034612964128382,-2,-2.0,1,0,3,
+robustness,1.5,3461,strict,critical_rate,-0.6006006006006004,-1.3513513513513509,-0.6143265877864881,-0.6410256410256423,1,1,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3461,strict,high_rate,-0.15151515151515582,-0.21052631578947967,-0.24647982853577233,-0.6097560975609753,1,1,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3461,strict,total_rate,-0.3364171572750223,-0.5034612964128401,-0.35384859694556425,-0.32706656326050165,1,0,3,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3461,strict,reward,-33.05075801557791,-0.6229958407746692,-8.262689503894478,-8.086959349834615,1,0,3,
+robustness,1.5,3461,strict,overtime_seconds,-14034.542287840013,-13.111210239112939,-3508.6355719600033,-1475.6082651543456,2,0,2,
+robustness,1.5,3461,strict,incident_seconds,7555.841020903201,0.3233167633756078,1888.9602552258002,3228.6329312968883,1,0,3,
+robustness,1.5,3461,scarce,critical_on_time,3,2.097902097902098,0.75,1.0,2,1,1,
+robustness,1.5,3461,scarce,high_on_time,2,0.423728813559322,0.5,0.5,2,2,0,
+robustness,1.5,3461,scarce,on_time,-5,-0.31525851197982346,-1.25,-1.0,0,1,3,
+robustness,1.5,3461,scarce,critical_rate,0.9009009009009006,2.097902097902097,0.8992825885012703,1.1494252873563227,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3461,scarce,high_rate,0.30303030303029743,0.4237288135593142,0.3068223952539846,0.26881720430107237,2,2,0,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3461,scarce,total_rate,-0.2102607232968836,-0.31525851197981664,-0.20906081448495684,-0.1734234234234222,0,1,3,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3461,scarce,reward,30.373908594591967,0.579465826599828,7.593477148647992,9.026252362264586,2,1,1,
+robustness,1.5,3461,scarce,overtime_seconds,-2692.1418810640607,-2.813108076095716,-673.0354702660152,-721.9766136073522,3,1,0,
+robustness,1.5,3461,scarce,incident_seconds,-8365.427333830274,-0.3555370226246982,-2091.3568334575684,-211.04330075974576,3,0,1,
+robustness,1.5,3461,spatial,critical_on_time,3,2.097902097902098,0.75,0.5,2,2,0,
+robustness,1.5,3461,spatial,high_on_time,-2,-0.42016806722689076,-0.5,0.0,1,2,1,
+robustness,1.5,3461,spatial,on_time,-4,-0.25236593059936907,-1,0.0,1,2,1,
+robustness,1.5,3461,spatial,critical_rate,0.9009009009009006,2.097902097902097,0.8556115200826557,0.5617977528089888,2,2,0,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3461,spatial,high_rate,-0.30303030303031164,-0.4201680672269027,-0.32013685239491707,0.0,1,2,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3461,spatial,total_rate,-0.16820857863750405,-0.2523659305993594,-0.1641349985291356,0.0,1,2,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3461,spatial,reward,21.558568125866486,0.41059843576720606,5.389642031466622,0.0,1,2,1,
+robustness,1.5,3461,spatial,overtime_seconds,-11221.690506238774,-10.766332968958947,-2805.4226265596935,0.0,1,2,1,
+robustness,1.5,3461,spatial,incident_seconds,-836.5559538571397,-0.03566839686286033,-209.13898846428492,0.0,1,2,1,
+robustness,1.5,3491,strict,critical_on_time,-4,-2.8368794326241136,-1,-2.0,1,0,3,
+robustness,1.5,3491,strict,high_on_time,12,2.6373626373626373,3,3.5,3,0,1,
+robustness,1.5,3491,strict,on_time,4,0.24721878862793573,1,1.0,3,0,1,
+robustness,1.5,3491,strict,critical_rate,-1.1834319526627226,-2.836879432624115,-1.130263560505269,-2.3739701159056033,1,0,3,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3491,strict,high_rate,1.8292682926829258,2.637362637362636,1.7593371540740037,2.26023976023977,3,0,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3491,strict,total_rate,0.1663893510815342,0.24721878862794078,0.1683992358194466,0.17331932773109315,3,0,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3491,strict,reward,-6.985628591326304,-0.13359960847544758,-1.746407147831576,-15.972932287898857,1,0,3,
+robustness,1.5,3491,strict,overtime_seconds,-103.47414245082109,-0.08859885586348284,-25.868535612705273,143.15045590267982,2,0,2,
+robustness,1.5,3491,strict,incident_seconds,-3339.841418490396,-0.1395452513119911,-834.960354622599,-1287.2424074351438,2,0,2,
+robustness,1.5,3491,scarce,critical_on_time,-1,-0.7246376811594203,-0.25,-0.5,2,0,2,
+robustness,1.5,3491,scarce,high_on_time,7,1.5217391304347827,1.75,1.0,2,2,0,
+robustness,1.5,3491,scarce,on_time,-2,-0.12315270935960591,-0.5,0.0,2,0,2,
+robustness,1.5,3491,scarce,critical_rate,-0.2958579881656789,-0.7246376811594164,-0.19755889241553426,-0.5701615457713025,2,0,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3491,scarce,high_rate,1.0670731707317032,1.5217391304347767,1.0644399460188971,0.526315789473685,2,2,0,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3491,scarce,total_rate,-0.0831946755407671,-0.12315270935960843,-0.07327955992761304,0.005252100840337448,2,0,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3491,scarce,reward,5.3327079308694465,0.10222846544012562,1.3331769827173616,-3.7784210324062997,2,0,2,
+robustness,1.5,3491,scarce,overtime_seconds,-9595.497102260691,-7.598497744050839,-2398.874275565173,-2069.727637549913,4,0,0,
+robustness,1.5,3491,scarce,incident_seconds,-6461.950616299757,-0.26964147335264205,-1615.4876540749392,-1758.956116675341,2,0,2,
+robustness,1.5,3491,spatial,critical_on_time,-1,-0.7246376811594203,-0.25,-0.5,1,1,2,
+robustness,1.5,3491,spatial,high_on_time,6,1.3015184381778742,1.5,1.0,2,2,0,
+robustness,1.5,3491,spatial,on_time,5,0.30921459492888065,1.25,0.5,2,1,1,
+robustness,1.5,3491,spatial,critical_rate,-0.2958579881656789,-0.7246376811594164,-0.3967970136341492,-0.649350649350648,1,1,2,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3491,spatial,high_rate,0.9146341463414558,1.3015184381778633,0.9041835357624848,0.526315789473685,2,2,0,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3491,spatial,total_rate,0.20798668885191773,0.309214594928887,0.20978884722384095,0.0892857142857153,2,1,1,pooled percentage-point change; daily difference unweighted
+robustness,1.5,3491,spatial,reward,11.585196716882592,0.222355725473029,2.896299179220648,-4.137197075864719,1,1,2,
+robustness,1.5,3491,spatial,overtime_seconds,-4213.416361554671,-3.4850591572264094,-1053.3540903886678,-1256.9200941278614,2,1,1,
+robustness,1.5,3491,spatial,incident_seconds,-3292.178214770509,-0.13755652676325467,-823.0445536926272,-789.1338805842097,2,1,1,
+held-out,1.0,all,strict,critical_on_time,9,4.186046511627907,1.125,1.5,6,1,1,
+held-out,1.0,all,strict,high_on_time,24,3.582089552238806,3,1.5,6,2,0,
+held-out,1.0,all,strict,on_time,22,0.8954008954008954,2.75,3.5,5,1,2,
+held-out,1.0,all,strict,critical_rate,1.9313304721029994,4.186046511627896,2.24028447894817,2.5013668671405185,6,1,1,pooled percentage-point change; daily difference unweighted
+held-out,1.0,all,strict,high_rate,2.608695652173921,3.582089552238817,2.5034280355391143,1.5211239134829242,6,2,0,pooled percentage-point change; daily difference unweighted
+held-out,1.0,all,strict,total_rate,0.6804825239715484,0.895400895400902,0.7016282194469436,0.8400190170559156,5,1,2,pooled percentage-point change; daily difference unweighted
+held-out,1.0,all,strict,reward,188.35488766190895,2.3900160280079343,23.54436095773862,22.75246346262736,7,0,1,
+held-out,1.0,all,strict,overtime_seconds,26244.808834253497,15.782980664387624,3280.601104281687,2487.4060073970813,0,0,8,
+held-out,1.0,all,strict,incident_seconds,-5322.703778215626,-0.13891771909263104,-665.3379722769532,694.303940675687,4,0,4,
+held-out,1.0,73,strict,critical_on_time,9,4.186046511627907,1.125,1.5,6,1,1,
+held-out,1.0,73,strict,high_on_time,24,3.582089552238806,3,1.5,6,2,0,
+held-out,1.0,73,strict,on_time,22,0.8954008954008954,2.75,3.5,5,1,2,
+held-out,1.0,73,strict,critical_rate,1.9313304721029994,4.186046511627896,2.24028447894817,2.5013668671405185,6,1,1,pooled percentage-point change; daily difference unweighted
+held-out,1.0,73,strict,high_rate,2.608695652173921,3.582089552238817,2.5034280355391143,1.5211239134829242,6,2,0,pooled percentage-point change; daily difference unweighted
+held-out,1.0,73,strict,total_rate,0.6804825239715484,0.895400895400902,0.7016282194469436,0.8400190170559156,5,1,2,pooled percentage-point change; daily difference unweighted
+held-out,1.0,73,strict,reward,188.35488766190895,2.3900160280079343,23.54436095773862,22.75246346262736,7,0,1,
+held-out,1.0,73,strict,overtime_seconds,26244.808834253497,15.782980664387624,3280.601104281687,2487.4060073970813,0,0,8,
+held-out,1.0,73,strict,incident_seconds,-5322.703778215626,-0.13891771909263104,-665.3379722769532,694.303940675687,4,0,4,
+held-out,1.0,all,scarce,critical_on_time,9,4.186046511627907,1.125,1.0,5,2,1,
+held-out,1.0,all,scarce,high_on_time,-9,-1.2802275960170697,-1.125,-0.5,0,4,4,
+held-out,1.0,all,scarce,on_time,-4,-0.16109544905356424,-0.5,0.0,1,4,3,
+held-out,1.0,all,scarce,critical_rate,1.9313304721029994,4.186046511627896,2.087194004876114,1.4288630332720977,5,2,1,pooled percentage-point change; daily difference unweighted
+held-out,1.0,all,scarce,high_rate,-0.9782608695652186,-1.2802275960170713,-1.0109852228784497,-0.41322314049586595,0,4,4,pooled percentage-point change; daily difference unweighted
+held-out,1.0,all,scarce,total_rate,-0.1237240952675478,-0.161095449053557,-0.1383866808158558,0.0,1,4,3,pooled percentage-point change; daily difference unweighted
+held-out,1.0,all,scarce,reward,65.98810482990086,0.8245141279966962,8.248513103737608,9.128694161995895,5,1,2,
+held-out,1.0,all,scarce,overtime_seconds,7285.645224712021,3.9329851412600303,910.7056530890027,-328.04247147452406,4,1,3,
+held-out,1.0,all,scarce,incident_seconds,19469.055133004615,0.5114337937864434,2433.631891625577,1497.429333939479,2,1,5,
+held-out,1.0,73,scarce,critical_on_time,9,4.186046511627907,1.125,1.0,5,2,1,
+held-out,1.0,73,scarce,high_on_time,-9,-1.2802275960170697,-1.125,-0.5,0,4,4,
+held-out,1.0,73,scarce,on_time,-4,-0.16109544905356424,-0.5,0.0,1,4,3,
+held-out,1.0,73,scarce,critical_rate,1.9313304721029994,4.186046511627896,2.087194004876114,1.4288630332720977,5,2,1,pooled percentage-point change; daily difference unweighted
+held-out,1.0,73,scarce,high_rate,-0.9782608695652186,-1.2802275960170713,-1.0109852228784497,-0.41322314049586595,0,4,4,pooled percentage-point change; daily difference unweighted
+held-out,1.0,73,scarce,total_rate,-0.1237240952675478,-0.161095449053557,-0.1383866808158558,0.0,1,4,3,pooled percentage-point change; daily difference unweighted
+held-out,1.0,73,scarce,reward,65.98810482990086,0.8245141279966962,8.248513103737608,9.128694161995895,5,1,2,
+held-out,1.0,73,scarce,overtime_seconds,7285.645224712021,3.9329851412600303,910.7056530890027,-328.04247147452406,4,1,3,
+held-out,1.0,73,scarce,incident_seconds,19469.055133004615,0.5114337937864434,2433.631891625577,1497.429333939479,2,1,5,
+held-out,1.0,all,spatial,critical_on_time,5,2.2831050228310503,0.625,0.0,2,5,1,
+held-out,1.0,all,spatial,high_on_time,-3,-0.430416068866571,-0.375,0.0,0,7,1,
+held-out,1.0,all,spatial,on_time,-2,-0.08061265618702136,-0.25,0.0,1,6,1,
+held-out,1.0,all,spatial,critical_rate,1.0729613733905552,2.2831050228310446,1.3279906656841076,0.0,2,5,1,pooled percentage-point change; daily difference unweighted
+held-out,1.0,all,spatial,high_rate,-0.3260869565217348,-0.4304160688665653,-0.3865979381443303,0.0,0,7,1,pooled percentage-point change; daily difference unweighted
+held-out,1.0,all,spatial,total_rate,-0.06186204763376679,-0.08061265618700848,-0.06782392640096724,0.0,1,6,1,pooled percentage-point change; daily difference unweighted
+held-out,1.0,all,spatial,reward,44.31118064786506,0.5521677884622448,5.538897580983132,0.0,1,5,2,
+held-out,1.0,all,spatial,overtime_seconds,-2240.500664627565,-1.1503267005860527,-280.06258307844564,0.0,1,5,2,
+held-out,1.0,all,spatial,incident_seconds,11075.155577549769,0.2902938381779752,1384.3944471937211,0.0,1,5,2,
+held-out,1.0,73,spatial,critical_on_time,5,2.2831050228310503,0.625,0.0,2,5,1,
+held-out,1.0,73,spatial,high_on_time,-3,-0.430416068866571,-0.375,0.0,0,7,1,
+held-out,1.0,73,spatial,on_time,-2,-0.08061265618702136,-0.25,0.0,1,6,1,
+held-out,1.0,73,spatial,critical_rate,1.0729613733905552,2.2831050228310446,1.3279906656841076,0.0,2,5,1,pooled percentage-point change; daily difference unweighted
+held-out,1.0,73,spatial,high_rate,-0.3260869565217348,-0.4304160688665653,-0.3865979381443303,0.0,0,7,1,pooled percentage-point change; daily difference unweighted
+held-out,1.0,73,spatial,total_rate,-0.06186204763376679,-0.08061265618700848,-0.06782392640096724,0.0,1,6,1,pooled percentage-point change; daily difference unweighted
+held-out,1.0,73,spatial,reward,44.31118064786506,0.5521677884622448,5.538897580983132,0.0,1,5,2,
+held-out,1.0,73,spatial,overtime_seconds,-2240.500664627565,-1.1503267005860527,-280.06258307844564,0.0,1,5,2,
+held-out,1.0,73,spatial,incident_seconds,11075.155577549769,0.2902938381779752,1384.3944471937211,0.0,1,5,2,

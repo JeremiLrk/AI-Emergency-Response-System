@@ -1,0 +1,17 @@
+{
+  "key": "34f23f42dc16f6db913a2311a69e55df40c9ed76164385c7dc60466d87356c6d",
+  "files": {
+    "summaries/experiment6_feature_representation.csv": "b590314e2c838937f2df43db6441560ae831797e03c79622c0060fbade41e7cb",
+    "details/experiment6_feature_representation/weights-and-rankings.json": "e31f6c1cedd35ea1e50682dcdee91d1f149e12c1b850fa782c91a31ceef80a1f",
+    "models/experiment6_feature_representation-v2-gamma-1.00-round-1.json": "c05106a952c7218b5231cc636af064f1ccc05c881a419d846e03261aad12b59f",
+    "models/experiment6_feature_representation-v2-gamma-1.00-round-2.json": "c4b46defc7b5252697d79687958251a30120b131e9d6f4d70224d405a7a9bdd9",
+    "details/experiment6_feature_representation/v2-gamma-1.00/history.json": "1cd6ca61c5b570f282e989766b8cb85400dbb8c9c836b6edfc263172978e395f",
+    "details/experiment6_feature_representation/v2-gamma-1.00/selection.json": "c9bc218ea7e44e15cb00d0940b2ad42e544e472b9eec54e2d4ed8626eb5aa20d",
+    "details/experiment6_feature_representation/v2-gamma-1.00/run.json": "83b9c248484e3bb2a29189781e6c97e0030f6dd9ec3458fa8eea9021557b75e0",
+    "models/experiment6_feature_representation-v2-gamma-0.50-round-1.json": "aaa8103904ad2aab87a9f33928777ec79c8fa59e614d3e2a107bdaad9fd90e3e",
+    "models/experiment6_feature_representation-v2-gamma-0.50-round-2.json": "598b9c7520d193de348b225bc4fdd5242c366e30c2d8bac0f353942db10bbd0d",
+    "details/experiment6_feature_representation/v2-gamma-0.50/history.json": "b1e63dceedb909af6f608a5eef7a383b35bf143163f3bfd18cb1c38fa5b2b396",
+    "details/experiment6_feature_representation/v2-gamma-0.50/selection.json": "c9bc218ea7e44e15cb00d0940b2ad42e544e472b9eec54e2d4ed8626eb5aa20d",
+    "details/experiment6_feature_representation/v2-gamma-0.50/run.json": "86570a8d9d0e518cbc7f50b79bee5f5d1c5f6ca9bc536e010759498bac9d2a04"
+  }
+}

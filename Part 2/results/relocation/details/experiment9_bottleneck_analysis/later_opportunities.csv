@@ -1,0 +1,4 @@
+seed,day_index,policy,incident,priority,released,decision_time,at_release,relevant,on_time,earlier_responder,no_diversion_team,diversion_team,new_timely_team,saved_seconds
+1993,2,original,I275,Low,28854.0,28882.746850620024,False,True,True,True,False,True,True,3.637978807091713e-12
+1993,2,recent_district,I275,Low,28854.0,28882.746850620024,False,True,True,True,False,True,True,3.637978807091713e-12
+2081,0,uniform_grid_3x3,I225,Medium,22322.0,22325.048826038677,False,True,True,True,False,True,True,73.76901429633654

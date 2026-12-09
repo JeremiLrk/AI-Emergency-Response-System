@@ -1,0 +1,62 @@
+{
+  "choice": "scarce-guarded",
+  "days": [
+    {
+      "path": "Part 2/Generated/Relocation/seed-2437-validation/Scenario1",
+      "seed": 2437,
+      "day": 0,
+      "split": "validation",
+      "fingerprint": "71d9f9814226d49cf02acd8a973fe0a1caabcad53ea0684ff0c6e3a7c2ba693e"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2437-validation/Scenario2",
+      "seed": 2437,
+      "day": 1,
+      "split": "validation",
+      "fingerprint": "b291127f2f1033b9909b5e0417d0520601a1d8d0ebefacea57c500de5c9f15a3"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2437-validation/Scenario3",
+      "seed": 2437,
+      "day": 2,
+      "split": "validation",
+      "fingerprint": "90179afeb9060c17346bae20ee853df0dbabda84b62ac39fd1bec5875d0dc614"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2437-validation/Scenario4",
+      "seed": 2437,
+      "day": 3,
+      "split": "validation",
+      "fingerprint": "9a47e0c18ee4b3c52cf01723a83783f34947aa5bc2dcbe3883e53250de5c382e"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2441-validation/Scenario1",
+      "seed": 2441,
+      "day": 0,
+      "split": "validation",
+      "fingerprint": "2c48dc96c2fdb39857f4986ac1fbae57ba9310bb507221523f2e30b162eb24c9"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2441-validation/Scenario2",
+      "seed": 2441,
+      "day": 1,
+      "split": "validation",
+      "fingerprint": "c74f4e19c53d61e748518b8b42dd8e08208f2fdf80bff0e05717593973cd5493"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2441-validation/Scenario3",
+      "seed": 2441,
+      "day": 2,
+      "split": "validation",
+      "fingerprint": "7a1d039302c040709c459d9781c53cbcad6a198b4f281cae185082ce841f1871"
+    },
+    {
+      "path": "Part 2/Generated/Relocation/seed-2441-validation/Scenario4",
+      "seed": 2441,
+      "day": 3,
+      "split": "validation",
+      "fingerprint": "6f511cfae3228507c1cc474758c4f003d4da6f4772dbf4e4992babb0a9013082"
+    }
+  ],
+  "checkpoint_sha256": null
+}

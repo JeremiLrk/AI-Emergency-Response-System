@@ -21,7 +21,7 @@ from ...statistics import summarize, summarize_relocation
 from ..late_admission.training import Day, ROUTING, SOLVER, load_splits, write_json
 from .coverage import Coverage, HistoricalDemand, THRESHOLDS
 from .learner import LearningDay, LinearQ, Rewards
-from .policy import FEATURE_NAMES, FEATURE_VERSION, heuristic
+from .policy import FEATURE_VERSION, feature_names, heuristic
 
 ROAD_CONFIG = {key: ROUTING[key] for key in ("routing_policy", "blocked_threshold")}
 _CITIES = {}
@@ -37,6 +37,7 @@ class Pilot:
     epsilon_start: float = 0.30
     epsilon_end: float = 0.10
     exploration: str = "ordinary"
+    feature_version: int = FEATURE_VERSION
 
 
 class AuditedCoverage(Coverage):
@@ -146,9 +147,9 @@ def run_day(day, name, demand, settings, rewards, *, model=None, training=False,
 
 
 def _frozen_day(task):
-    path, policies, demand, settings, rewards, weights, threshold, output, audit_moves, saved = task
+    path, policies, demand, settings, rewards, weights, version, threshold, output, audit_moves, saved = task
     day = Day.load(path, cities=_CITIES)
-    learner = None if weights is None else LinearQ(weights=weights)
+    learner = None if weights is None else LinearQ(weights=weights, feature_version=version)
     return [run_day(day, name, demand, settings, rewards, model=learner, threshold=threshold,
                     output=output / f"{index}-{name}" if output else None, audit_moves=audit_moves,
                     saved_plan=saved)
@@ -156,13 +157,13 @@ def _frozen_day(task):
 
 
 def frozen(paths, policies, demand, settings, rewards, *, weights=None, threshold=0.02, workers=1,
-           output=None, audit_moves=False, saved_plans=None):
+           output=None, audit_moves=False, saved_plans=None, feature_version=FEATURE_VERSION):
     """Evaluate immutable weights. Worker completion order cannot change report order."""
     if type(workers) is not int or workers < 1:
         raise ValueError("Use at least one frozen evaluation worker")
     if saved_plans is not None and (len(policies) != 1 or len(saved_plans) != len(paths) or output is not None):
         raise ValueError("Verify one frozen policy against one saved plan directory per day")
-    tasks = [(path, policies, demand, settings, rewards, weights, threshold,
+    tasks = [(path, policies, demand, settings, rewards, weights, feature_version, threshold,
               output / f"day-{i+1:02d}" if output else None, audit_moves,
               saved_plans[i] if saved_plans is not None else None) for i, path in enumerate(paths)]
     if not tasks:
@@ -211,7 +212,8 @@ def fit(training, validation, demand, settings, rewards, configuration, *, thres
         raise ValueError("Use 0 <= epsilon end <= epsilon start <= 1")
     output.mkdir(parents=True, exist_ok=True)
     threshold = float(threshold)
-    learner = LinearQ(alpha=configuration.alpha, gamma=configuration.gamma)
+    learner = LinearQ(alpha=configuration.alpha, gamma=configuration.gamma,
+                      feature_version=configuration.feature_version)
     order_rng, exploration_rng = Random(configuration.seed), Random(configuration.seed + 1)
     if reference is None:
         reference = frozen(validation, ("strict", "heuristic"), demand, settings, rewards, threshold=threshold,
@@ -221,11 +223,13 @@ def fit(training, validation, demand, settings, rewards, configuration, *, thres
     floor = max(row["critical_on_time"] for row in baselines)
     winner = max(baselines, key=rank)
     metadata = {
-        "strategy": "relocation", "feature_version": FEATURE_VERSION, "features": FEATURE_NAMES,
+        "strategy": "relocation", "feature_version": learner.feature_version, "features": learner.feature_names,
+        "feature_count": len(learner.feature_names),
         "coverage_thresholds": THRESHOLDS, "demand": demand.blocks, "settings": asdict(settings),
         "rewards": asdict(rewards), "training": asdict(configuration), "threshold": threshold,
         "routing": ROUTING, "solver": SOLVER, "training_inputs": [portable_path(p) for p in training],
         "validation_inputs": [portable_path(p) for p in validation], "critical_floor": floor,
+        "training_day_order": [],
     }
     rounds, history = [], []
     days = [Day.load(path, cities=_CITIES) for path in training]
@@ -233,6 +237,7 @@ def fit(training, validation, demand, settings, rewards, configuration, *, thres
     for training_round in range(1, configuration.rounds + 1):
         order = days.copy()
         order_rng.shuffle(order)
+        metadata["training_day_order"].append([portable_path(day.scenario.directory) for day in order])
         train_rows = []
         for i, day in enumerate(order):
             step = (training_round - 1) * len(days) + i
@@ -245,7 +250,7 @@ def fit(training, validation, demand, settings, rewards, configuration, *, thres
             print(f"Training round {training_round} | {i+1}/{len(days)} | {row['scenario']}", flush=True)
         validated = frozen(validation, ("learned",), demand, settings, rewards, weights=learner.weights,
                            threshold=threshold, workers=workers, output=output / f"round-{training_round}-plans",
-                           audit_moves=audit_moves)
+                           audit_moves=audit_moves, feature_version=learner.feature_version)
         row = {"policy": "learned", "training_round": training_round, **aggregate(validated)}
         row["eligible"] = row["critical_on_time"] >= floor
         row.update(training_reward=fsum(item["reward"] for item in train_rows),
@@ -266,15 +271,28 @@ def fit(training, validation, demand, settings, rewards, configuration, *, thres
     return baselines, rounds, winner, metadata
 
 
-def load_model(path):
+def load_checkpoint(path):
     model = json.loads(path.read_text(encoding="utf-8"))
-    if (model.get("strategy") != "relocation" or model.get("feature_version") != FEATURE_VERSION
-            or tuple(model.get("features", ())) != FEATURE_NAMES or model["routing"] != ROUTING
+    version = model.get("feature_version")
+    names = feature_names(version)
+    training = model.get("training", {})
+    if (model.get("strategy") != "relocation"
+            or tuple(model.get("features", ())) != names
+            or model.get("feature_count", len(names) if version == FEATURE_VERSION else None) != len(names)
+            or (version != FEATURE_VERSION and "gamma" not in training)
+            or training.get("feature_version", version) != version or model["routing"] != ROUTING
             or model["solver"] != SOLVER or model["coverage_thresholds"] != THRESHOLDS):
         raise ValueError("Incompatible relocation checkpoint feature or runtime configuration")
-    weights = LinearQ(weights=model["weights"]).weights
+    learner = LinearQ(weights=model["weights"], feature_version=version,
+                      alpha=training.get("alpha", .003), gamma=training.get("gamma", 1.0))
     return (HistoricalDemand(model["demand"]), RelocationSettings(**model["settings"]),
-            Rewards(**model["rewards"]), weights, model["threshold"])
+            Rewards(**model["rewards"]), learner, model["threshold"])
+
+
+def load_model(path):
+    """Keep the original weights-only reader for historical callers."""
+    demand, settings, rewards, learner, threshold = load_checkpoint(path)
+    return demand, settings, rewards, learner.weights, threshold
 
 
 def main():
@@ -286,13 +304,14 @@ def main():
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     try:
-        demand, settings, rewards, weights, threshold = load_model(args.model)
+        demand, settings, rewards, learner, threshold = load_checkpoint(args.model)
         days = load_splits(args.days)["validation"]
         if not days:
             raise ValueError("Use a manifest containing validation days")
         args.output.mkdir(parents=True, exist_ok=False)
         rows = frozen(days, ("strict", "static", "heuristic", "learned"), demand, settings, rewards,
-                      weights=weights, threshold=threshold, workers=args.workers, output=args.output / "plans")
+                      weights=learner.weights, feature_version=learner.feature_version, threshold=threshold,
+                      workers=args.workers, output=args.output / "plans")
         totals = {name: aggregate([row for row in rows if row["policy"] == name])
                   for name in ("strict", "static", "heuristic", "learned")}
         write_json(args.output / "comparison.json", {"days": rows, "totals": totals})

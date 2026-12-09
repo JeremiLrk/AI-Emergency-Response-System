@@ -1,0 +1,1893 @@
+[
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-311-training/Scenario1",
+    "fingerprint": "cfcb42b1e1913d5761d03f7268561be93a7b79ddf0dc244d0b0f2e819b11efe7",
+    "seed": 311,
+    "day": 0,
+    "split": "training",
+    "policy": "learned",
+    "released": 396,
+    "critical_on_time": 24,
+    "high_on_time": 85,
+    "medium_on_time": 144,
+    "low_on_time": 63,
+    "on_time": 316,
+    "unhandled": 80,
+    "mean_response_seconds": 492.33782545733504,
+    "mean_critical_seconds": 267.64711980473265,
+    "incident_seconds": 485856.1763118383,
+    "overtime_seconds": 26649.772559339817,
+    "scheduled_seconds": 864000.0,
+    "utilized_seconds": 459206.4037524985,
+    "moves": 0,
+    "relocation_seconds": 0,
+    "reward": 975.2986427000917,
+    "validated": true,
+    "seconds": 2.8249332300001697,
+    "runtime": {
+      "candidate_batches": 1026,
+      "skipped_no_dispatchable": 0,
+      "allocation_calls": 313,
+      "proven_allocations": 313,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.6456988130103127,
+      "model_build_seconds": 0.20071439199637098,
+      "solver_seconds": 0.47121273999999974,
+      "simulation_seconds": 1.6772535009995408
+    },
+    "decisions": {
+      "batches": 313,
+      "selected_incidents": 316,
+      "substitution_batches": 58,
+      "feasible_substitutions": 100,
+      "chosen_strict": 55,
+      "forced": 255,
+      "genuine": 22,
+      "chosen_scarce": 3,
+      "changed": 3
+    },
+    "learning": {
+      "updates": 22,
+      "mean_abs_td": 3.5254215338154804,
+      "max_abs_td": 10.23498824533038,
+      "terminal_td": 6.254191745185799,
+      "weight_norm": 0.2377090298497542,
+      "explore_strict": 7,
+      "greedy_strict": 12,
+      "explore_scarce": 3,
+      "mean_signed_td": 3.5254215338154804,
+      "feature_ranges": {
+        "strict_bias": [
+          0.0,
+          1.0
+        ],
+        "strict_free_fraction": [
+          0.0,
+          0.5333333333333333
+        ],
+        "strict_urgent_pending": [
+          0.0,
+          0.8
+        ],
+        "strict_last_provider_fraction": [
+          0.0,
+          0.4444444444444444
+        ],
+        "strict_response_extra": [
+          0.0,
+          0.0
+        ],
+        "strict_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "strict_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "strict_spatial_gain": [
+          0.0,
+          0.0
+        ],
+        "scarce_bias": [
+          0.0,
+          1.0
+        ],
+        "scarce_free_fraction": [
+          0.0,
+          0.5333333333333333
+        ],
+        "scarce_urgent_pending": [
+          0.0,
+          0.8
+        ],
+        "scarce_last_provider_fraction": [
+          0.0,
+          0.4444444444444444
+        ],
+        "scarce_response_extra": [
+          0.0,
+          0.7464433637088101
+        ],
+        "scarce_workload_delta": [
+          -1.1646373435699935,
+          0.02488144545696034
+        ],
+        "scarce_scarcity_gain": [
+          -0.03333333333333335,
+          0.44000000000000006
+        ],
+        "scarce_spatial_gain": [
+          -0.13700677737562983,
+          0.15744880498978858
+        ],
+        "spatial_bias": [
+          0.0,
+          1.0
+        ],
+        "spatial_free_fraction": [
+          0.0,
+          0.43333333333333335
+        ],
+        "spatial_urgent_pending": [
+          0.0,
+          0.4
+        ],
+        "spatial_last_provider_fraction": [
+          0.0,
+          0.3333333333333333
+        ],
+        "spatial_response_extra": [
+          0.0,
+          0.2471698359421983
+        ],
+        "spatial_workload_delta": [
+          0.0,
+          0.008238994531406611
+        ],
+        "spatial_scarcity_gain": [
+          0.0,
+          0.0666666666666667
+        ],
+        "spatial_spatial_gain": [
+          0.0,
+          0.19037713197549266
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-311-training/Scenario2",
+    "fingerprint": "10ee59e38077d48513bb71faab94454397e029f8365f83bc187f0e961da4511c",
+    "seed": 311,
+    "day": 1,
+    "split": "training",
+    "policy": "learned",
+    "released": 363,
+    "critical_on_time": 15,
+    "high_on_time": 83,
+    "medium_on_time": 138,
+    "low_on_time": 53,
+    "on_time": 289,
+    "unhandled": 74,
+    "mean_response_seconds": 433.15398044474745,
+    "mean_critical_seconds": 204.9867232970297,
+    "incident_seconds": 456903.29073065164,
+    "overtime_seconds": 31380.953476558163,
+    "scheduled_seconds": 864000.0,
+    "utilized_seconds": 425522.3372540935,
+    "moves": 0,
+    "relocation_seconds": 0,
+    "reward": 836.6415342393669,
+    "validated": true,
+    "seconds": 1.4431060980004986,
+    "runtime": {
+      "candidate_batches": 837,
+      "skipped_no_dispatchable": 0,
+      "allocation_calls": 284,
+      "proven_allocations": 284,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.4318323650095408,
+      "model_build_seconds": 0.18902655699275783,
+      "solver_seconds": 0.3970443550000002,
+      "simulation_seconds": 1.3450525540001763
+    },
+    "decisions": {
+      "batches": 284,
+      "selected_incidents": 289,
+      "forced": 234,
+      "substitution_batches": 50,
+      "feasible_substitutions": 82,
+      "genuine": 23,
+      "chosen_scarce": 6,
+      "changed": 8,
+      "chosen_strict": 42,
+      "chosen_spatial": 2
+    },
+    "learning": {
+      "updates": 23,
+      "mean_abs_td": 2.934134908025293,
+      "max_abs_td": 8.501363098302635,
+      "terminal_td": 0.05392659282930615,
+      "weight_norm": 0.38988952796484116,
+      "explore_scarce": 6,
+      "greedy_strict": 14,
+      "explore_spatial": 2,
+      "explore_strict": 1,
+      "mean_signed_td": 2.934134908025293,
+      "feature_ranges": {
+        "strict_bias": [
+          0.0,
+          1.0
+        ],
+        "strict_free_fraction": [
+          0.0,
+          0.6333333333333333
+        ],
+        "strict_urgent_pending": [
+          0.0,
+          1.0
+        ],
+        "strict_last_provider_fraction": [
+          0.0,
+          0.5454545454545454
+        ],
+        "strict_response_extra": [
+          0.0,
+          0.0
+        ],
+        "strict_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "strict_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "strict_spatial_gain": [
+          0.0,
+          0.0
+        ],
+        "scarce_bias": [
+          0.0,
+          1.0
+        ],
+        "scarce_free_fraction": [
+          0.0,
+          0.6333333333333333
+        ],
+        "scarce_urgent_pending": [
+          0.0,
+          0.8
+        ],
+        "scarce_last_provider_fraction": [
+          0.0,
+          0.5454545454545454
+        ],
+        "scarce_response_extra": [
+          0.0,
+          0.6144195780080433
+        ],
+        "scarce_workload_delta": [
+          -1.2717586016572568,
+          0.005732625838964951
+        ],
+        "scarce_scarcity_gain": [
+          0.0,
+          0.3
+        ],
+        "scarce_spatial_gain": [
+          -0.46669616244411327,
+          0.24766517635370094
+        ],
+        "spatial_bias": [
+          0.0,
+          1.0
+        ],
+        "spatial_free_fraction": [
+          0.0,
+          0.6333333333333333
+        ],
+        "spatial_urgent_pending": [
+          0.0,
+          1.0
+        ],
+        "spatial_last_provider_fraction": [
+          0.0,
+          0.5
+        ],
+        "spatial_response_extra": [
+          0.0,
+          0.8521550290127077
+        ],
+        "spatial_workload_delta": [
+          0.0,
+          0.02840516763375692
+        ],
+        "spatial_scarcity_gain": [
+          0.0,
+          0.2
+        ],
+        "spatial_spatial_gain": [
+          0.0,
+          0.3834078489816195
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-311-training/Scenario3",
+    "fingerprint": "3b526b7c373341e300ef04aaf04e072e139710c6b6cae5fdf28f67daf0c4cd80",
+    "seed": 311,
+    "day": 2,
+    "split": "training",
+    "policy": "learned",
+    "released": 375,
+    "critical_on_time": 26,
+    "high_on_time": 79,
+    "medium_on_time": 131,
+    "low_on_time": 63,
+    "on_time": 299,
+    "unhandled": 76,
+    "mean_response_seconds": 437.5335859548462,
+    "mean_critical_seconds": 220.8835656383123,
+    "incident_seconds": 453113.2204096708,
+    "overtime_seconds": 18008.81032054982,
+    "scheduled_seconds": 864000.0,
+    "utilized_seconds": 435104.41008912097,
+    "moves": 0,
+    "relocation_seconds": 0,
+    "reward": 950.498776344368,
+    "validated": true,
+    "seconds": 1.5902368730003218,
+    "runtime": {
+      "candidate_batches": 900,
+      "skipped_no_dispatchable": 0,
+      "allocation_calls": 295,
+      "proven_allocations": 295,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.4702433110032871,
+      "model_build_seconds": 0.2537961320058457,
+      "solver_seconds": 0.4282113560000001,
+      "simulation_seconds": 1.5281577300002027
+    },
+    "decisions": {
+      "batches": 295,
+      "selected_incidents": 299,
+      "forced": 237,
+      "substitution_batches": 58,
+      "feasible_substitutions": 114,
+      "chosen_strict": 58,
+      "genuine": 20
+    },
+    "learning": {
+      "updates": 20,
+      "mean_abs_td": 3.651326348534842,
+      "max_abs_td": 11.60165387608252,
+      "terminal_td": 0.32783540597931804,
+      "weight_norm": 0.6306836402873371,
+      "greedy_strict": 17,
+      "explore_strict": 3,
+      "mean_signed_td": 3.651326348534842,
+      "feature_ranges": {
+        "strict_bias": [
+          0.0,
+          1.0
+        ],
+        "strict_free_fraction": [
+          0.0,
+          0.6333333333333333
+        ],
+        "strict_urgent_pending": [
+          0.0,
+          0.8
+        ],
+        "strict_last_provider_fraction": [
+          0.0,
+          0.5555555555555556
+        ],
+        "strict_response_extra": [
+          0.0,
+          0.0
+        ],
+        "strict_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "strict_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "strict_spatial_gain": [
+          0.0,
+          0.0
+        ],
+        "scarce_bias": [
+          0.0,
+          1.0
+        ],
+        "scarce_free_fraction": [
+          0.0,
+          0.6333333333333333
+        ],
+        "scarce_urgent_pending": [
+          0.0,
+          0.8
+        ],
+        "scarce_last_provider_fraction": [
+          0.0,
+          0.5555555555555556
+        ],
+        "scarce_response_extra": [
+          0.0,
+          0.7353787336047996
+        ],
+        "scarce_workload_delta": [
+          -0.7214937370129276,
+          0.04902524890698664
+        ],
+        "scarce_scarcity_gain": [
+          0.0,
+          0.6666666666666666
+        ],
+        "scarce_spatial_gain": [
+          -0.17566318926974667,
+          0.019249875807252854
+        ],
+        "spatial_bias": [
+          0.0,
+          1.0
+        ],
+        "spatial_free_fraction": [
+          0.0,
+          0.43333333333333335
+        ],
+        "spatial_urgent_pending": [
+          0.0,
+          0.0
+        ],
+        "spatial_last_provider_fraction": [
+          0.0,
+          0.2727272727272727
+        ],
+        "spatial_response_extra": [
+          0.0,
+          0.7353787336047996
+        ],
+        "spatial_workload_delta": [
+          0.0,
+          0.04902524890698664
+        ],
+        "spatial_scarcity_gain": [
+          0.0,
+          0.65
+        ],
+        "spatial_spatial_gain": [
+          -0.03278688524590164,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-311-training/Scenario4",
+    "fingerprint": "ee05e7addb89d1455ef653f9575bb1b4342b60950a62a28429b342fa28ccf54d",
+    "seed": 311,
+    "day": 3,
+    "split": "training",
+    "policy": "learned",
+    "released": 413,
+    "critical_on_time": 29,
+    "high_on_time": 89,
+    "medium_on_time": 139,
+    "low_on_time": 58,
+    "on_time": 315,
+    "unhandled": 98,
+    "mean_response_seconds": 460.0328743793772,
+    "mean_critical_seconds": 294.0231345745525,
+    "incident_seconds": 471627.90999334684,
+    "overtime_seconds": 20388.54444394233,
+    "scheduled_seconds": 864000.0,
+    "utilized_seconds": 451239.3655494045,
+    "moves": 0,
+    "relocation_seconds": 0,
+    "reward": 1037.1682577161191,
+    "validated": true,
+    "seconds": 1.7153869780004243,
+    "runtime": {
+      "candidate_batches": 1102,
+      "skipped_no_dispatchable": 0,
+      "allocation_calls": 307,
+      "proven_allocations": 307,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.5240503570003057,
+      "model_build_seconds": 0.2353106129939988,
+      "solver_seconds": 0.4884457690000001,
+      "simulation_seconds": 1.6504085729993676
+    },
+    "decisions": {
+      "batches": 307,
+      "selected_incidents": 315,
+      "substitution_batches": 48,
+      "feasible_substitutions": 71,
+      "chosen_strict": 46,
+      "genuine": 18,
+      "forced": 259,
+      "chosen_scarce": 2,
+      "changed": 2
+    },
+    "learning": {
+      "updates": 18,
+      "mean_abs_td": 4.444534950897758,
+      "max_abs_td": 23.564270756592986,
+      "terminal_td": 1.1396592312477343,
+      "weight_norm": 0.8669667783157174,
+      "greedy_strict": 14,
+      "explore_strict": 2,
+      "explore_scarce": 2,
+      "mean_signed_td": 4.444534950897758,
+      "feature_ranges": {
+        "strict_bias": [
+          0.0,
+          1.0
+        ],
+        "strict_free_fraction": [
+          0.0,
+          0.5333333333333333
+        ],
+        "strict_urgent_pending": [
+          0.0,
+          0.6
+        ],
+        "strict_last_provider_fraction": [
+          0.0,
+          0.6666666666666666
+        ],
+        "strict_response_extra": [
+          0.0,
+          0.0
+        ],
+        "strict_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "strict_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "strict_spatial_gain": [
+          0.0,
+          0.0
+        ],
+        "scarce_bias": [
+          0.0,
+          1.0
+        ],
+        "scarce_free_fraction": [
+          0.0,
+          0.5333333333333333
+        ],
+        "scarce_urgent_pending": [
+          0.0,
+          0.6
+        ],
+        "scarce_last_provider_fraction": [
+          0.0,
+          0.5
+        ],
+        "scarce_response_extra": [
+          0.0,
+          0.5557013525305441
+        ],
+        "scarce_workload_delta": [
+          -1.228990386446785,
+          0.0183118656971217
+        ],
+        "scarce_scarcity_gain": [
+          0.0,
+          0.35
+        ],
+        "scarce_spatial_gain": [
+          -0.1535661060251224,
+          0.236804520615996
+        ],
+        "spatial_bias": [
+          0.0,
+          1.0
+        ],
+        "spatial_free_fraction": [
+          0.0,
+          0.23333333333333334
+        ],
+        "spatial_urgent_pending": [
+          0.0,
+          0.2
+        ],
+        "spatial_last_provider_fraction": [
+          0.0,
+          0.6666666666666666
+        ],
+        "spatial_response_extra": [
+          0.0,
+          0.032310007241176206
+        ],
+        "spatial_workload_delta": [
+          0.0,
+          0.0010770002413725403
+        ],
+        "spatial_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "spatial_spatial_gain": [
+          0.0,
+          0.09862974002318264
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-521-training/Scenario1",
+    "fingerprint": "554d1f0df89f52a9c3ceb133bfe8b75c65088f7065aba46a6a52066fa51fcde2",
+    "seed": 521,
+    "day": 0,
+    "split": "training",
+    "policy": "learned",
+    "released": 439,
+    "critical_on_time": 35,
+    "high_on_time": 94,
+    "medium_on_time": 141,
+    "low_on_time": 57,
+    "on_time": 327,
+    "unhandled": 112,
+    "mean_response_seconds": 429.41484561830794,
+    "mean_critical_seconds": 307.03148914778467,
+    "incident_seconds": 504709.7535780683,
+    "overtime_seconds": 28328.974471607024,
+    "scheduled_seconds": 864000.0,
+    "utilized_seconds": 476380.77910646127,
+    "moves": 0,
+    "relocation_seconds": 0,
+    "reward": 1131.0654202122769,
+    "validated": true,
+    "seconds": 1.8101815039999565,
+    "runtime": {
+      "candidate_batches": 1147,
+      "skipped_no_dispatchable": 3,
+      "allocation_calls": 326,
+      "proven_allocations": 326,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.5402012309868951,
+      "model_build_seconds": 0.25180263899710553,
+      "solver_seconds": 0.5111140870000005,
+      "simulation_seconds": 1.7445216559999608
+    },
+    "decisions": {
+      "batches": 326,
+      "selected_incidents": 327,
+      "substitution_batches": 61,
+      "feasible_substitutions": 94,
+      "genuine": 26,
+      "chosen_strict": 60,
+      "forced": 265,
+      "chosen_scarce": 1,
+      "changed": 1
+    },
+    "learning": {
+      "updates": 26,
+      "mean_abs_td": 3.206559994444414,
+      "max_abs_td": 14.924908781099528,
+      "terminal_td": 2.0103531686166387,
+      "weight_norm": 1.1282994236117845,
+      "greedy_strict": 21,
+      "explore_strict": 4,
+      "explore_scarce": 1,
+      "mean_signed_td": 3.0943869974967697,
+      "feature_ranges": {
+        "strict_bias": [
+          0.0,
+          1.0
+        ],
+        "strict_free_fraction": [
+          0.0,
+          0.5666666666666667
+        ],
+        "strict_urgent_pending": [
+          0.0,
+          1.0
+        ],
+        "strict_last_provider_fraction": [
+          0.0,
+          0.7142857142857143
+        ],
+        "strict_response_extra": [
+          0.0,
+          0.0
+        ],
+        "strict_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "strict_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "strict_spatial_gain": [
+          0.0,
+          0.0
+        ],
+        "scarce_bias": [
+          0.0,
+          1.0
+        ],
+        "scarce_free_fraction": [
+          0.0,
+          0.5333333333333333
+        ],
+        "scarce_urgent_pending": [
+          0.0,
+          1.0
+        ],
+        "scarce_last_provider_fraction": [
+          0.0,
+          0.7142857142857143
+        ],
+        "scarce_response_extra": [
+          0.0,
+          0.24145750795323692
+        ],
+        "scarce_workload_delta": [
+          0.0,
+          0.009436747216859658
+        ],
+        "scarce_scarcity_gain": [
+          0.0,
+          0.3
+        ],
+        "scarce_spatial_gain": [
+          -0.34758790086658936,
+          0.16044047027653582
+        ],
+        "spatial_bias": [
+          0.0,
+          1.0
+        ],
+        "spatial_free_fraction": [
+          0.0,
+          0.5666666666666667
+        ],
+        "spatial_urgent_pending": [
+          0.0,
+          0.2
+        ],
+        "spatial_last_provider_fraction": [
+          0.0,
+          0.2727272727272727
+        ],
+        "spatial_response_extra": [
+          0.0,
+          0.9269283664543764
+        ],
+        "spatial_workload_delta": [
+          0.0,
+          0.030897612215145878
+        ],
+        "spatial_scarcity_gain": [
+          0.0,
+          0.27142857142857146
+        ],
+        "spatial_spatial_gain": [
+          0.0,
+          0.13267438122790098
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-521-training/Scenario2",
+    "fingerprint": "d93956904ab9e5b2dda385e789b94f9af6c84a3c898c029b2f1ef251aa0914e8",
+    "seed": 521,
+    "day": 1,
+    "split": "training",
+    "policy": "learned",
+    "released": 402,
+    "critical_on_time": 27,
+    "high_on_time": 93,
+    "medium_on_time": 135,
+    "low_on_time": 63,
+    "on_time": 318,
+    "unhandled": 84,
+    "mean_response_seconds": 428.6309467402782,
+    "mean_critical_seconds": 252.1645341082806,
+    "incident_seconds": 497922.3920701342,
+    "overtime_seconds": 16836.41594933617,
+    "scheduled_seconds": 864000.0,
+    "utilized_seconds": 481085.9761207981,
+    "moves": 0,
+    "relocation_seconds": 0,
+    "reward": 1026.6616088959256,
+    "validated": true,
+    "seconds": 1.7182843520004099,
+    "runtime": {
+      "candidate_batches": 1009,
+      "skipped_no_dispatchable": 8,
+      "allocation_calls": 315,
+      "proven_allocations": 315,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.5112144400181933,
+      "model_build_seconds": 0.2079066589994909,
+      "solver_seconds": 0.4951992239999997,
+      "simulation_seconds": 1.6524865660003343
+    },
+    "decisions": {
+      "batches": 315,
+      "selected_incidents": 318,
+      "substitution_batches": 59,
+      "feasible_substitutions": 92,
+      "chosen_strict": 56,
+      "forced": 256,
+      "genuine": 21,
+      "chosen_scarce": 3,
+      "changed": 3
+    },
+    "learning": {
+      "updates": 21,
+      "mean_abs_td": 3.5898266458094668,
+      "max_abs_td": 11.076950308966332,
+      "terminal_td": 7.897771972915637,
+      "weight_norm": 1.3206878022444482,
+      "greedy_strict": 15,
+      "explore_scarce": 3,
+      "explore_strict": 3,
+      "mean_signed_td": 3.5098188673623127,
+      "feature_ranges": {
+        "strict_bias": [
+          0.0,
+          1.0
+        ],
+        "strict_free_fraction": [
+          0.0,
+          0.5
+        ],
+        "strict_urgent_pending": [
+          0.0,
+          1.0
+        ],
+        "strict_last_provider_fraction": [
+          0.0,
+          0.4
+        ],
+        "strict_response_extra": [
+          0.0,
+          0.0
+        ],
+        "strict_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "strict_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "strict_spatial_gain": [
+          0.0,
+          0.0
+        ],
+        "scarce_bias": [
+          0.0,
+          1.0
+        ],
+        "scarce_free_fraction": [
+          0.0,
+          0.4666666666666667
+        ],
+        "scarce_urgent_pending": [
+          0.0,
+          1.0
+        ],
+        "scarce_last_provider_fraction": [
+          0.0,
+          0.375
+        ],
+        "scarce_response_extra": [
+          0.0,
+          0.7153185195586654
+        ],
+        "scarce_workload_delta": [
+          -1.221782733254311,
+          0.012977362413326369
+        ],
+        "scarce_scarcity_gain": [
+          0.0,
+          0.5333333333333333
+        ],
+        "scarce_spatial_gain": [
+          -0.21404176424668225,
+          0.0808287795992714
+        ],
+        "spatial_bias": [
+          0.0,
+          1.0
+        ],
+        "spatial_free_fraction": [
+          0.0,
+          0.5
+        ],
+        "spatial_urgent_pending": [
+          0.0,
+          0.2
+        ],
+        "spatial_last_provider_fraction": [
+          0.0,
+          0.4
+        ],
+        "spatial_response_extra": [
+          0.0,
+          0.32279088978636233
+        ],
+        "spatial_workload_delta": [
+          0.0,
+          0.010759696326212077
+        ],
+        "spatial_scarcity_gain": [
+          0.0,
+          0.1
+        ],
+        "spatial_spatial_gain": [
+          0.0,
+          0.5711313959264779
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-521-training/Scenario3",
+    "fingerprint": "0958216d95faa57b3b324f76036d4c6bb072f499771b121a974aaabebae84b5e",
+    "seed": 521,
+    "day": 2,
+    "split": "training",
+    "policy": "learned",
+    "released": 411,
+    "critical_on_time": 29,
+    "high_on_time": 82,
+    "medium_on_time": 117,
+    "low_on_time": 75,
+    "on_time": 303,
+    "unhandled": 108,
+    "mean_response_seconds": 442.85235830990143,
+    "mean_critical_seconds": 282.3121649765199,
+    "incident_seconds": 467374.33155943075,
+    "overtime_seconds": 27622.773371647534,
+    "scheduled_seconds": 864000.0,
+    "utilized_seconds": 439751.55818778323,
+    "moves": 0,
+    "relocation_seconds": 0,
+    "reward": 981.1635036983823,
+    "validated": true,
+    "seconds": 1.5604470759999458,
+    "runtime": {
+      "candidate_batches": 1017,
+      "skipped_no_dispatchable": 0,
+      "allocation_calls": 298,
+      "proven_allocations": 298,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.4406483209859289,
+      "model_build_seconds": 0.18558734901216667,
+      "solver_seconds": 0.48186759499999987,
+      "simulation_seconds": 1.4949268399996072
+    },
+    "decisions": {
+      "batches": 298,
+      "selected_incidents": 303,
+      "forced": 240,
+      "substitution_batches": 58,
+      "feasible_substitutions": 92,
+      "genuine": 21,
+      "chosen_strict": 57,
+      "chosen_scarce": 1,
+      "changed": 1
+    },
+    "learning": {
+      "updates": 21,
+      "mean_abs_td": 3.2627901598462765,
+      "max_abs_td": 8.950800840544813,
+      "terminal_td": 4.22538044125937,
+      "weight_norm": 1.5196134188141845,
+      "greedy_strict": 18,
+      "explore_strict": 2,
+      "explore_scarce": 1,
+      "mean_signed_td": 3.1413135177092872,
+      "feature_ranges": {
+        "strict_bias": [
+          0.0,
+          1.0
+        ],
+        "strict_free_fraction": [
+          0.0,
+          0.5666666666666667
+        ],
+        "strict_urgent_pending": [
+          0.0,
+          0.6
+        ],
+        "strict_last_provider_fraction": [
+          0.0,
+          0.4444444444444444
+        ],
+        "strict_response_extra": [
+          0.0,
+          0.0
+        ],
+        "strict_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "strict_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "strict_spatial_gain": [
+          0.0,
+          0.0
+        ],
+        "scarce_bias": [
+          0.0,
+          1.0
+        ],
+        "scarce_free_fraction": [
+          0.0,
+          0.5666666666666667
+        ],
+        "scarce_urgent_pending": [
+          0.0,
+          0.6
+        ],
+        "scarce_last_provider_fraction": [
+          0.0,
+          0.4444444444444444
+        ],
+        "scarce_response_extra": [
+          0.0,
+          0.3605884130565149
+        ],
+        "scarce_workload_delta": [
+          -1.0792896957343692,
+          0.012019613768550496
+        ],
+        "scarce_scarcity_gain": [
+          0.0,
+          0.33333333333333337
+        ],
+        "scarce_spatial_gain": [
+          -0.19610862725616826,
+          0.24683480984710493
+        ],
+        "spatial_bias": [
+          0.0,
+          1.0
+        ],
+        "spatial_free_fraction": [
+          0.0,
+          0.3333333333333333
+        ],
+        "spatial_urgent_pending": [
+          0.0,
+          0.2
+        ],
+        "spatial_last_provider_fraction": [
+          0.0,
+          0.2222222222222222
+        ],
+        "spatial_response_extra": [
+          0.0,
+          0.2092774114319885
+        ],
+        "spatial_workload_delta": [
+          0.0,
+          0.006975913714399616
+        ],
+        "spatial_scarcity_gain": [
+          -0.11666666666666665,
+          0.0
+        ],
+        "spatial_spatial_gain": [
+          0.0,
+          0.32386984600099356
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-521-training/Scenario4",
+    "fingerprint": "da09ed3cf1c9ca6c889c6b9c3b6418257180b077a01e03db50de8baa0e4fced9",
+    "seed": 521,
+    "day": 3,
+    "split": "training",
+    "policy": "learned",
+    "released": 418,
+    "critical_on_time": 28,
+    "high_on_time": 99,
+    "medium_on_time": 139,
+    "low_on_time": 64,
+    "on_time": 330,
+    "unhandled": 88,
+    "mean_response_seconds": 438.2680049849348,
+    "mean_critical_seconds": 297.30298094236343,
+    "incident_seconds": 499151.7314695499,
+    "overtime_seconds": 19133.302208874404,
+    "scheduled_seconds": 864000.0,
+    "utilized_seconds": 480018.42926067545,
+    "moves": 0,
+    "relocation_seconds": 0,
+    "reward": 1071.3425969154341,
+    "validated": true,
+    "seconds": 1.5880075949999082,
+    "runtime": {
+      "candidate_batches": 1044,
+      "skipped_no_dispatchable": 4,
+      "allocation_calls": 324,
+      "proven_allocations": 324,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.4169527280027978,
+      "model_build_seconds": 0.19489393400453991,
+      "solver_seconds": 0.4548831259999998,
+      "simulation_seconds": 1.4695211400003245
+    },
+    "decisions": {
+      "batches": 324,
+      "selected_incidents": 330,
+      "substitution_batches": 66,
+      "feasible_substitutions": 104,
+      "chosen_strict": 64,
+      "genuine": 27,
+      "forced": 258,
+      "chosen_scarce": 1,
+      "changed": 2,
+      "chosen_spatial": 1
+    },
+    "learning": {
+      "updates": 27,
+      "mean_abs_td": 2.6987491057615576,
+      "max_abs_td": 11.089700309233697,
+      "terminal_td": 0.4959714215029323,
+      "weight_norm": 1.716542196456876,
+      "greedy_strict": 24,
+      "explore_scarce": 1,
+      "explore_spatial": 1,
+      "explore_strict": 1,
+      "mean_signed_td": 2.504354403296502,
+      "feature_ranges": {
+        "strict_bias": [
+          0.0,
+          1.0
+        ],
+        "strict_free_fraction": [
+          0.0,
+          0.5
+        ],
+        "strict_urgent_pending": [
+          0.0,
+          1.0
+        ],
+        "strict_last_provider_fraction": [
+          0.0,
+          0.4
+        ],
+        "strict_response_extra": [
+          0.0,
+          0.0
+        ],
+        "strict_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "strict_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "strict_spatial_gain": [
+          0.0,
+          0.0
+        ],
+        "scarce_bias": [
+          0.0,
+          1.0
+        ],
+        "scarce_free_fraction": [
+          0.0,
+          0.5
+        ],
+        "scarce_urgent_pending": [
+          0.0,
+          0.8
+        ],
+        "scarce_last_provider_fraction": [
+          0.0,
+          0.4
+        ],
+        "scarce_response_extra": [
+          0.0,
+          0.7768299571683428
+        ],
+        "scarce_workload_delta": [
+          -1.1666257818346968,
+          0.02052834290345345
+        ],
+        "scarce_scarcity_gain": [
+          0.0,
+          0.41000000000000003
+        ],
+        "scarce_spatial_gain": [
+          -0.07490478556052327,
+          0.07892449080973671
+        ],
+        "spatial_bias": [
+          0.0,
+          1.0
+        ],
+        "spatial_free_fraction": [
+          0.0,
+          0.43333333333333335
+        ],
+        "spatial_urgent_pending": [
+          0.0,
+          1.0
+        ],
+        "spatial_last_provider_fraction": [
+          0.0,
+          0.2857142857142857
+        ],
+        "spatial_response_extra": [
+          0.0,
+          0.5302136714496858
+        ],
+        "spatial_workload_delta": [
+          0.0,
+          0.017673789048322862
+        ],
+        "spatial_scarcity_gain": [
+          0.0,
+          0.14523809523809525
+        ],
+        "spatial_spatial_gain": [
+          0.0,
+          0.19144932935916542
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-1301-training/Scenario1",
+    "fingerprint": "502dcad5930724adcc8751966f3a0ef82e4caec99714e988d13f3c8c06252dcf",
+    "seed": 1301,
+    "day": 0,
+    "split": "training",
+    "policy": "learned",
+    "released": 419,
+    "critical_on_time": 27,
+    "high_on_time": 95,
+    "medium_on_time": 142,
+    "low_on_time": 75,
+    "on_time": 339,
+    "unhandled": 80,
+    "mean_response_seconds": 425.0611411082169,
+    "mean_critical_seconds": 239.88136552218256,
+    "incident_seconds": 509708.7100372099,
+    "overtime_seconds": 24928.19987385827,
+    "scheduled_seconds": 864000.0,
+    "utilized_seconds": 484780.51016335166,
+    "moves": 0,
+    "relocation_seconds": 0,
+    "reward": 1059.5377500175198,
+    "validated": true,
+    "seconds": 1.7307635649995063,
+    "runtime": {
+      "candidate_batches": 1020,
+      "skipped_no_dispatchable": 0,
+      "allocation_calls": 336,
+      "proven_allocations": 336,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.4668410269823653,
+      "model_build_seconds": 0.20588699100335361,
+      "solver_seconds": 0.4959403149999999,
+      "simulation_seconds": 1.6053292730002795
+    },
+    "decisions": {
+      "batches": 336,
+      "selected_incidents": 339,
+      "substitution_batches": 62,
+      "feasible_substitutions": 87,
+      "genuine": 21,
+      "chosen_strict": 59,
+      "forced": 274,
+      "chosen_scarce": 3,
+      "changed": 3
+    },
+    "learning": {
+      "updates": 21,
+      "mean_abs_td": 3.549341342743057,
+      "max_abs_td": 15.154241243131612,
+      "terminal_td": 9.157750413914638,
+      "weight_norm": 1.9237523059372246,
+      "greedy_strict": 18,
+      "explore_scarce": 3,
+      "mean_signed_td": 3.4246609271523463,
+      "feature_ranges": {
+        "strict_bias": [
+          0.0,
+          1.0
+        ],
+        "strict_free_fraction": [
+          0.0,
+          0.6
+        ],
+        "strict_urgent_pending": [
+          0.0,
+          0.6
+        ],
+        "strict_last_provider_fraction": [
+          0.0,
+          0.6363636363636364
+        ],
+        "strict_response_extra": [
+          0.0,
+          0.0
+        ],
+        "strict_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "strict_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "strict_spatial_gain": [
+          0.0,
+          0.0
+        ],
+        "scarce_bias": [
+          0.0,
+          1.0
+        ],
+        "scarce_free_fraction": [
+          0.0,
+          0.6
+        ],
+        "scarce_urgent_pending": [
+          0.0,
+          0.6
+        ],
+        "scarce_last_provider_fraction": [
+          0.0,
+          0.6363636363636364
+        ],
+        "scarce_response_extra": [
+          0.0,
+          0.672991211550531
+        ],
+        "scarce_workload_delta": [
+          -1.1458578789339926,
+          0.0224330403850177
+        ],
+        "scarce_scarcity_gain": [
+          0.0,
+          0.3
+        ],
+        "scarce_spatial_gain": [
+          -0.26400894187779433,
+          0.2562315537243214
+        ],
+        "spatial_bias": [
+          0.0,
+          1.0
+        ],
+        "spatial_free_fraction": [
+          0.0,
+          0.23333333333333334
+        ],
+        "spatial_urgent_pending": [
+          0.0,
+          0.2
+        ],
+        "spatial_last_provider_fraction": [
+          0.0,
+          0.4444444444444444
+        ],
+        "spatial_response_extra": [
+          0.0,
+          0.0
+        ],
+        "spatial_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "spatial_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "spatial_spatial_gain": [
+          0.0,
+          0.04053651266766021
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-1301-training/Scenario2",
+    "fingerprint": "ad9739345a92c6ebcdefc15de34653bf08ee1ab9ba5443ef96d954b37de20760",
+    "seed": 1301,
+    "day": 1,
+    "split": "training",
+    "policy": "learned",
+    "released": 397,
+    "critical_on_time": 22,
+    "high_on_time": 83,
+    "medium_on_time": 143,
+    "low_on_time": 59,
+    "on_time": 307,
+    "unhandled": 90,
+    "mean_response_seconds": 484.3204813022838,
+    "mean_critical_seconds": 259.9073728241026,
+    "incident_seconds": 487351.49238989083,
+    "overtime_seconds": 27937.65843065855,
+    "scheduled_seconds": 864000.0,
+    "utilized_seconds": 459413.83395923226,
+    "moves": 0,
+    "relocation_seconds": 0,
+    "reward": 937.1197696624085,
+    "validated": true,
+    "seconds": 1.6098758870002712,
+    "runtime": {
+      "candidate_batches": 969,
+      "skipped_no_dispatchable": 22,
+      "allocation_calls": 301,
+      "proven_allocations": 301,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.47977596699911373,
+      "model_build_seconds": 0.23921139998947183,
+      "solver_seconds": 0.44847551200000035,
+      "simulation_seconds": 1.5416386050001165
+    },
+    "decisions": {
+      "batches": 301,
+      "selected_incidents": 307,
+      "substitution_batches": 61,
+      "feasible_substitutions": 97,
+      "chosen_strict": 59,
+      "forced": 240,
+      "genuine": 22,
+      "chosen_scarce": 2,
+      "changed": 2
+    },
+    "learning": {
+      "updates": 22,
+      "mean_abs_td": 2.855152213849987,
+      "max_abs_td": 10.978481543645934,
+      "terminal_td": 1.3084508969099438,
+      "weight_norm": 2.0567998265190868,
+      "greedy_strict": 20,
+      "explore_scarce": 2,
+      "mean_signed_td": 2.5353617597337754,
+      "feature_ranges": {
+        "strict_bias": [
+          0.0,
+          1.0
+        ],
+        "strict_free_fraction": [
+          0.0,
+          0.6333333333333333
+        ],
+        "strict_urgent_pending": [
+          0.0,
+          0.4
+        ],
+        "strict_last_provider_fraction": [
+          0.0,
+          0.45454545454545453
+        ],
+        "strict_response_extra": [
+          0.0,
+          0.0
+        ],
+        "strict_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "strict_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "strict_spatial_gain": [
+          0.0,
+          0.0
+        ],
+        "scarce_bias": [
+          0.0,
+          1.0
+        ],
+        "scarce_free_fraction": [
+          0.0,
+          0.6333333333333333
+        ],
+        "scarce_urgent_pending": [
+          0.0,
+          0.4
+        ],
+        "scarce_last_provider_fraction": [
+          0.0,
+          0.45454545454545453
+        ],
+        "scarce_response_extra": [
+          0.0,
+          0.8601357512732041
+        ],
+        "scarce_workload_delta": [
+          -0.8640654494503522,
+          0.028671191709106803
+        ],
+        "scarce_scarcity_gain": [
+          0.0,
+          0.4
+        ],
+        "scarce_spatial_gain": [
+          -0.16445879560633658,
+          0.12804272230501737
+        ],
+        "spatial_bias": [
+          0.0,
+          1.0
+        ],
+        "spatial_free_fraction": [
+          0.0,
+          0.43333333333333335
+        ],
+        "spatial_urgent_pending": [
+          0.0,
+          0.0
+        ],
+        "spatial_last_provider_fraction": [
+          0.0,
+          0.09090909090909091
+        ],
+        "spatial_response_extra": [
+          0.0,
+          0.0
+        ],
+        "spatial_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "spatial_scarcity_gain": [
+          -0.02666666666666666,
+          0.0
+        ],
+        "spatial_spatial_gain": [
+          0.0,
+          0.05806700888668101
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-1301-training/Scenario3",
+    "fingerprint": "202e67ca615d0c9632b498f4b3aee82796f68b33182755598df3b53ac71fbac4",
+    "seed": 1301,
+    "day": 2,
+    "split": "training",
+    "policy": "learned",
+    "released": 371,
+    "critical_on_time": 35,
+    "high_on_time": 77,
+    "medium_on_time": 118,
+    "low_on_time": 54,
+    "on_time": 284,
+    "unhandled": 87,
+    "mean_response_seconds": 454.1531853381249,
+    "mean_critical_seconds": 264.70435445103203,
+    "incident_seconds": 441731.5979383056,
+    "overtime_seconds": 17894.869273143206,
+    "scheduled_seconds": 864000.0,
+    "utilized_seconds": 423836.7286651624,
+    "moves": 0,
+    "relocation_seconds": 0,
+    "reward": 1015.5146014898412,
+    "validated": true,
+    "seconds": 1.5132793069997206,
+    "runtime": {
+      "candidate_batches": 895,
+      "skipped_no_dispatchable": 0,
+      "allocation_calls": 282,
+      "proven_allocations": 282,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.4262668230039708,
+      "model_build_seconds": 0.23889739700825885,
+      "solver_seconds": 0.4231410560000003,
+      "simulation_seconds": 1.4480553389994384
+    },
+    "decisions": {
+      "batches": 282,
+      "selected_incidents": 284,
+      "substitution_batches": 64,
+      "feasible_substitutions": 98,
+      "genuine": 20,
+      "chosen_strict": 64,
+      "forced": 218
+    },
+    "learning": {
+      "updates": 20,
+      "mean_abs_td": 3.3532512306241586,
+      "max_abs_td": 12.869879810530966,
+      "terminal_td": 10.864784872591827,
+      "weight_norm": 2.2563404905967266,
+      "greedy_strict": 18,
+      "explore_strict": 2,
+      "mean_signed_td": 3.003737681279664,
+      "feature_ranges": {
+        "strict_bias": [
+          0.0,
+          1.0
+        ],
+        "strict_free_fraction": [
+          0.0,
+          0.6333333333333333
+        ],
+        "strict_urgent_pending": [
+          0.0,
+          0.6
+        ],
+        "strict_last_provider_fraction": [
+          0.0,
+          0.45454545454545453
+        ],
+        "strict_response_extra": [
+          0.0,
+          0.0
+        ],
+        "strict_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "strict_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "strict_spatial_gain": [
+          0.0,
+          0.0
+        ],
+        "scarce_bias": [
+          0.0,
+          1.0
+        ],
+        "scarce_free_fraction": [
+          0.0,
+          0.6333333333333333
+        ],
+        "scarce_urgent_pending": [
+          0.0,
+          0.6
+        ],
+        "scarce_last_provider_fraction": [
+          0.0,
+          0.45454545454545453
+        ],
+        "scarce_response_extra": [
+          0.0,
+          0.8572923087979386
+        ],
+        "scarce_workload_delta": [
+          -1.1107395624315641,
+          0.009335042463173725
+        ],
+        "scarce_scarcity_gain": [
+          0.0,
+          0.30000000000000004
+        ],
+        "scarce_spatial_gain": [
+          -0.03185543964232489,
+          0.1752891916826343
+        ],
+        "spatial_bias": [
+          0.0,
+          1.0
+        ],
+        "spatial_free_fraction": [
+          0.0,
+          0.5666666666666667
+        ],
+        "spatial_urgent_pending": [
+          0.0,
+          0.0
+        ],
+        "spatial_last_provider_fraction": [
+          0.0,
+          0.0
+        ],
+        "spatial_response_extra": [
+          0.0,
+          0.335938810329471
+        ],
+        "spatial_workload_delta": [
+          0.0,
+          0.011197960344315637
+        ],
+        "spatial_scarcity_gain": [
+          0.0,
+          0.02857142857142857
+        ],
+        "spatial_spatial_gain": [
+          0.0,
+          0.13267438122790098
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-1301-training/Scenario4",
+    "fingerprint": "5ec84825d59d33d17f8e61973ea3f5ce7d78f0bfe1dd633a758bfcd968596636",
+    "seed": 1301,
+    "day": 3,
+    "split": "training",
+    "policy": "learned",
+    "released": 420,
+    "critical_on_time": 22,
+    "high_on_time": 88,
+    "medium_on_time": 156,
+    "low_on_time": 59,
+    "on_time": 325,
+    "unhandled": 95,
+    "mean_response_seconds": 428.2035241120149,
+    "mean_critical_seconds": 268.6912425062962,
+    "incident_seconds": 488960.701099644,
+    "overtime_seconds": 19910.55660507593,
+    "scheduled_seconds": 864000.0,
+    "utilized_seconds": 469050.14449456806,
+    "moves": 0,
+    "relocation_seconds": 0,
+    "reward": 984.2346449159617,
+    "validated": true,
+    "seconds": 1.5678923179993944,
+    "runtime": {
+      "candidate_batches": 1060,
+      "skipped_no_dispatchable": 7,
+      "allocation_calls": 321,
+      "proven_allocations": 321,
+      "interrupted_with_incumbent": 0,
+      "interrupted_without_incumbent": 0,
+      "candidate_seconds": 0.41040814998359565,
+      "model_build_seconds": 0.2013520489908842,
+      "solver_seconds": 0.4758318719999999,
+      "simulation_seconds": 1.5005999230006637
+    },
+    "decisions": {
+      "batches": 321,
+      "selected_incidents": 325,
+      "substitution_batches": 59,
+      "feasible_substitutions": 95,
+      "genuine": 22,
+      "chosen_strict": 58,
+      "forced": 262,
+      "chosen_scarce": 1,
+      "changed": 1
+    },
+    "learning": {
+      "updates": 22,
+      "mean_abs_td": 3.051319967893565,
+      "max_abs_td": 24.190401048695403,
+      "terminal_td": -1.5558860329602684,
+      "weight_norm": 2.4353757377776426,
+      "greedy_strict": 21,
+      "explore_scarce": 1,
+      "mean_signed_td": 2.475715989293299,
+      "feature_ranges": {
+        "strict_bias": [
+          0.0,
+          1.0
+        ],
+        "strict_free_fraction": [
+          0.0,
+          0.5666666666666667
+        ],
+        "strict_urgent_pending": [
+          0.0,
+          0.8
+        ],
+        "strict_last_provider_fraction": [
+          0.0,
+          0.42857142857142855
+        ],
+        "strict_response_extra": [
+          0.0,
+          0.0
+        ],
+        "strict_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "strict_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "strict_spatial_gain": [
+          0.0,
+          0.0
+        ],
+        "scarce_bias": [
+          0.0,
+          1.0
+        ],
+        "scarce_free_fraction": [
+          0.0,
+          0.5666666666666667
+        ],
+        "scarce_urgent_pending": [
+          0.0,
+          0.8
+        ],
+        "scarce_last_provider_fraction": [
+          0.0,
+          0.42857142857142855
+        ],
+        "scarce_response_extra": [
+          0.0,
+          0.7619098007074475
+        ],
+        "scarce_workload_delta": [
+          -1.119188051863536,
+          0.050793986713829835
+        ],
+        "scarce_scarcity_gain": [
+          0.0,
+          0.35
+        ],
+        "scarce_spatial_gain": [
+          -0.1955538996522603,
+          0.46660705414803777
+        ],
+        "spatial_bias": [
+          0.0,
+          0.0
+        ],
+        "spatial_free_fraction": [
+          0.0,
+          0.0
+        ],
+        "spatial_urgent_pending": [
+          0.0,
+          0.0
+        ],
+        "spatial_last_provider_fraction": [
+          0.0,
+          0.0
+        ],
+        "spatial_response_extra": [
+          0.0,
+          0.0
+        ],
+        "spatial_workload_delta": [
+          0.0,
+          0.0
+        ],
+        "spatial_scarcity_gain": [
+          0.0,
+          0.0
+        ],
+        "spatial_spatial_gain": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+]

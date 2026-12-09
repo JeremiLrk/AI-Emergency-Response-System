@@ -1,0 +1,1074 @@
+{
+  "strategy": "relocation",
+  "feature_version": 2,
+  "features": [
+    "stay_bias",
+    "stay_day_progress",
+    "stay_free_fraction",
+    "stay_urgent_pending",
+    "stay_current_critical_coverage",
+    "move_bias",
+    "move_day_progress",
+    "move_free_fraction",
+    "move_urgent_pending",
+    "move_current_critical_coverage",
+    "critical_coverage_change",
+    "overall_coverage_change",
+    "relocation_duration"
+  ],
+  "feature_count": 13,
+  "coverage_thresholds": {
+    "Critical": 300,
+    "High": 600,
+    "Medium": 1200,
+    "Low": 1800
+  },
+  "demand": [
+    [
+      [
+        "Critical",
+        [
+          "Medical emergency",
+          "Rescue"
+        ],
+        20
+      ],
+      [
+        "Critical",
+        [
+          "Evacuation",
+          "Rescue"
+        ],
+        2
+      ],
+      [
+        "Critical",
+        [
+          "First aid",
+          "Rescue"
+        ],
+        1
+      ],
+      [
+        "Critical",
+        [
+          "CPR",
+          "Medical emergency"
+        ],
+        10
+      ],
+      [
+        "High",
+        [
+          "Medical emergency"
+        ],
+        35
+      ],
+      [
+        "High",
+        [
+          "First aid"
+        ],
+        10
+      ],
+      [
+        "High",
+        [
+          "Evacuation",
+          "Rescue"
+        ],
+        3
+      ],
+      [
+        "High",
+        [
+          "Pumping operations",
+          "Rescue"
+        ],
+        6
+      ],
+      [
+        "Medium",
+        [
+          "Medical emergency"
+        ],
+        64
+      ],
+      [
+        "Medium",
+        [
+          "First aid"
+        ],
+        27
+      ],
+      [
+        "Medium",
+        [
+          "Rescue"
+        ],
+        5
+      ],
+      [
+        "Medium",
+        [
+          "First aid",
+          "Rescue"
+        ],
+        18
+      ],
+      [
+        "Low",
+        [
+          "Medical emergency"
+        ],
+        29
+      ],
+      [
+        "Low",
+        [
+          "First aid"
+        ],
+        10
+      ],
+      [
+        "Low",
+        [
+          "Rescue"
+        ],
+        1
+      ],
+      [
+        "Low",
+        [
+          "Traffic control"
+        ],
+        5
+      ]
+    ],
+    [
+      [
+        "Critical",
+        [
+          "Medical emergency",
+          "Rescue"
+        ],
+        7
+      ],
+      [
+        "Critical",
+        [
+          "Evacuation",
+          "Rescue"
+        ],
+        14
+      ],
+      [
+        "Critical",
+        [
+          "First aid",
+          "Rescue"
+        ],
+        14
+      ],
+      [
+        "Critical",
+        [
+          "CPR",
+          "Medical emergency"
+        ],
+        7
+      ],
+      [
+        "High",
+        [
+          "Medical emergency"
+        ],
+        8
+      ],
+      [
+        "High",
+        [
+          "First aid"
+        ],
+        20
+      ],
+      [
+        "High",
+        [
+          "Evacuation",
+          "Rescue"
+        ],
+        30
+      ],
+      [
+        "High",
+        [
+          "Pumping operations",
+          "Rescue"
+        ],
+        30
+      ],
+      [
+        "Medium",
+        [
+          "Medical emergency"
+        ],
+        11
+      ],
+      [
+        "Medium",
+        [
+          "First aid"
+        ],
+        31
+      ],
+      [
+        "Medium",
+        [
+          "Rescue"
+        ],
+        40
+      ],
+      [
+        "Medium",
+        [
+          "First aid",
+          "Rescue"
+        ],
+        23
+      ],
+      [
+        "Low",
+        [
+          "Medical emergency"
+        ],
+        9
+      ],
+      [
+        "Low",
+        [
+          "First aid"
+        ],
+        17
+      ],
+      [
+        "Low",
+        [
+          "Rescue"
+        ],
+        26
+      ],
+      [
+        "Low",
+        [
+          "Traffic control"
+        ],
+        6
+      ]
+    ],
+    [
+      [
+        "Critical",
+        [
+          "Medical emergency",
+          "Rescue"
+        ],
+        1
+      ],
+      [
+        "Critical",
+        [
+          "Evacuation",
+          "Rescue"
+        ],
+        1
+      ],
+      [
+        "Critical",
+        [
+          "First aid",
+          "Rescue"
+        ],
+        5
+      ],
+      [
+        "Critical",
+        [
+          "CPR",
+          "Medical emergency"
+        ],
+        3
+      ],
+      [
+        "High",
+        [
+          "Medical emergency"
+        ],
+        7
+      ],
+      [
+        "High",
+        [
+          "First aid"
+        ],
+        13
+      ],
+      [
+        "High",
+        [
+          "Evacuation",
+          "Rescue"
+        ],
+        5
+      ],
+      [
+        "Medium",
+        [
+          "Medical emergency"
+        ],
+        12
+      ],
+      [
+        "Medium",
+        [
+          "First aid"
+        ],
+        18
+      ],
+      [
+        "Medium",
+        [
+          "Rescue"
+        ],
+        7
+      ],
+      [
+        "Medium",
+        [
+          "First aid",
+          "Rescue"
+        ],
+        11
+      ],
+      [
+        "Low",
+        [
+          "Medical emergency"
+        ],
+        3
+      ],
+      [
+        "Low",
+        [
+          "First aid"
+        ],
+        6
+      ],
+      [
+        "Low",
+        [
+          "Rescue"
+        ],
+        4
+      ],
+      [
+        "Low",
+        [
+          "Traffic control"
+        ],
+        17
+      ]
+    ],
+    [
+      [
+        "Critical",
+        [
+          "Medical emergency",
+          "Rescue"
+        ],
+        17
+      ],
+      [
+        "Critical",
+        [
+          "Evacuation",
+          "Rescue"
+        ],
+        2
+      ],
+      [
+        "Critical",
+        [
+          "First aid",
+          "Rescue"
+        ],
+        3
+      ],
+      [
+        "Critical",
+        [
+          "CPR",
+          "Medical emergency"
+        ],
+        12
+      ],
+      [
+        "High",
+        [
+          "Medical emergency"
+        ],
+        35
+      ],
+      [
+        "High",
+        [
+          "First aid"
+        ],
+        12
+      ],
+      [
+        "High",
+        [
+          "Evacuation",
+          "Rescue"
+        ],
+        3
+      ],
+      [
+        "High",
+        [
+          "Pumping operations",
+          "Rescue"
+        ],
+        7
+      ],
+      [
+        "Medium",
+        [
+          "Medical emergency"
+        ],
+        65
+      ],
+      [
+        "Medium",
+        [
+          "First aid"
+        ],
+        22
+      ],
+      [
+        "Medium",
+        [
+          "Rescue"
+        ],
+        11
+      ],
+      [
+        "Medium",
+        [
+          "First aid",
+          "Rescue"
+        ],
+        19
+      ],
+      [
+        "Low",
+        [
+          "Medical emergency"
+        ],
+        35
+      ],
+      [
+        "Low",
+        [
+          "First aid"
+        ],
+        13
+      ],
+      [
+        "Low",
+        [
+          "Rescue"
+        ],
+        5
+      ],
+      [
+        "Low",
+        [
+          "Traffic control"
+        ],
+        9
+      ]
+    ],
+    [
+      [
+        "Critical",
+        [
+          "Medical emergency",
+          "Rescue"
+        ],
+        9
+      ],
+      [
+        "Critical",
+        [
+          "Evacuation",
+          "Rescue"
+        ],
+        22
+      ],
+      [
+        "Critical",
+        [
+          "First aid",
+          "Rescue"
+        ],
+        17
+      ],
+      [
+        "Critical",
+        [
+          "CPR",
+          "Medical emergency"
+        ],
+        2
+      ],
+      [
+        "High",
+        [
+          "Medical emergency"
+        ],
+        6
+      ],
+      [
+        "High",
+        [
+          "First aid"
+        ],
+        12
+      ],
+      [
+        "High",
+        [
+          "Evacuation",
+          "Rescue"
+        ],
+        25
+      ],
+      [
+        "High",
+        [
+          "Pumping operations",
+          "Rescue"
+        ],
+        25
+      ],
+      [
+        "Medium",
+        [
+          "Medical emergency"
+        ],
+        20
+      ],
+      [
+        "Medium",
+        [
+          "First aid"
+        ],
+        34
+      ],
+      [
+        "Medium",
+        [
+          "Rescue"
+        ],
+        50
+      ],
+      [
+        "Medium",
+        [
+          "First aid",
+          "Rescue"
+        ],
+        19
+      ],
+      [
+        "Low",
+        [
+          "Medical emergency"
+        ],
+        9
+      ],
+      [
+        "Low",
+        [
+          "First aid"
+        ],
+        13
+      ],
+      [
+        "Low",
+        [
+          "Rescue"
+        ],
+        22
+      ],
+      [
+        "Low",
+        [
+          "Traffic control"
+        ],
+        1
+      ]
+    ],
+    [
+      [
+        "Critical",
+        [
+          "Medical emergency",
+          "Rescue"
+        ],
+        2
+      ],
+      [
+        "Critical",
+        [
+          "Evacuation",
+          "Rescue"
+        ],
+        1
+      ],
+      [
+        "Critical",
+        [
+          "First aid",
+          "Rescue"
+        ],
+        2
+      ],
+      [
+        "Critical",
+        [
+          "CPR",
+          "Medical emergency"
+        ],
+        4
+      ],
+      [
+        "High",
+        [
+          "Medical emergency"
+        ],
+        5
+      ],
+      [
+        "High",
+        [
+          "First aid"
+        ],
+        23
+      ],
+      [
+        "High",
+        [
+          "Evacuation",
+          "Rescue"
+        ],
+        7
+      ],
+      [
+        "High",
+        [
+          "Pumping operations",
+          "Rescue"
+        ],
+        5
+      ],
+      [
+        "Medium",
+        [
+          "Medical emergency"
+        ],
+        13
+      ],
+      [
+        "Medium",
+        [
+          "First aid"
+        ],
+        21
+      ],
+      [
+        "Medium",
+        [
+          "Rescue"
+        ],
+        7
+      ],
+      [
+        "Medium",
+        [
+          "First aid",
+          "Rescue"
+        ],
+        13
+      ],
+      [
+        "Low",
+        [
+          "Medical emergency"
+        ],
+        8
+      ],
+      [
+        "Low",
+        [
+          "First aid"
+        ],
+        11
+      ],
+      [
+        "Low",
+        [
+          "Rescue"
+        ],
+        5
+      ],
+      [
+        "Low",
+        [
+          "Traffic control"
+        ],
+        17
+      ]
+    ]
+  ],
+  "settings": {
+    "staging": [
+      "N33",
+      "N52",
+      "F3",
+      "N123",
+      "N98",
+      "N119"
+    ],
+    "interval": 600,
+    "max_seconds": 300,
+    "cooldown": 900,
+    "horizon": 43200,
+    "protected_profiles": [
+      [
+        "Medical emergency",
+        "Rescue"
+      ],
+      [
+        "Life support"
+      ],
+      [
+        "Fire suppression"
+      ]
+    ],
+    "protection_seconds": 300
+  },
+  "rewards": {
+    "on_time": [
+      12,
+      4,
+      2,
+      1
+    ],
+    "travel_seconds_per_point": 600,
+    "overtime_points_per_hour": 0.5,
+    "scale": 12
+  },
+  "training": {
+    "seed": 31,
+    "rounds": 2,
+    "alpha": 0.003,
+    "gamma": 0.5,
+    "epsilon_start": 0.3,
+    "epsilon_end": 0.1,
+    "exploration": "balanced",
+    "feature_version": 2
+  },
+  "threshold": 0.02,
+  "routing": {
+    "routing_policy": "bayesian",
+    "blocked_threshold": 0.2,
+    "traffic_policy": "hmm-bounded",
+    "max_extra_fraction": 0.05,
+    "min_exposure_reduction": 0.1
+  },
+  "solver": {
+    "deterministic_work_limit": 1.0,
+    "ortools_version": "9.15.6755"
+  },
+  "training_inputs": [
+    "Part 2/Generated/Relocation/seed-311-training/Scenario1",
+    "Part 2/Generated/Relocation/seed-311-training/Scenario2",
+    "Part 2/Generated/Relocation/seed-311-training/Scenario3",
+    "Part 2/Generated/Relocation/seed-311-training/Scenario4",
+    "Part 2/Generated/Relocation/seed-521-training/Scenario1",
+    "Part 2/Generated/Relocation/seed-521-training/Scenario2",
+    "Part 2/Generated/Relocation/seed-521-training/Scenario3",
+    "Part 2/Generated/Relocation/seed-521-training/Scenario4"
+  ],
+  "validation_inputs": [
+    "Part 2/Generated/Relocation/seed-719-validation/Scenario1",
+    "Part 2/Generated/Relocation/seed-719-validation/Scenario2",
+    "Part 2/Generated/Relocation/seed-719-validation/Scenario3",
+    "Part 2/Generated/Relocation/seed-719-validation/Scenario4",
+    "Part 2/Generated/Relocation/seed-823-validation/Scenario1",
+    "Part 2/Generated/Relocation/seed-823-validation/Scenario2",
+    "Part 2/Generated/Relocation/seed-823-validation/Scenario3",
+    "Part 2/Generated/Relocation/seed-823-validation/Scenario4"
+  ],
+  "critical_floor": 233.0,
+  "training_day_order": [
+    [
+      "Part 2/Generated/Relocation/seed-521-training/Scenario1",
+      "Part 2/Generated/Relocation/seed-521-training/Scenario2",
+      "Part 2/Generated/Relocation/seed-311-training/Scenario3",
+      "Part 2/Generated/Relocation/seed-311-training/Scenario2",
+      "Part 2/Generated/Relocation/seed-521-training/Scenario3",
+      "Part 2/Generated/Relocation/seed-521-training/Scenario4",
+      "Part 2/Generated/Relocation/seed-311-training/Scenario4",
+      "Part 2/Generated/Relocation/seed-311-training/Scenario1"
+    ],
+    [
+      "Part 2/Generated/Relocation/seed-311-training/Scenario4",
+      "Part 2/Generated/Relocation/seed-521-training/Scenario4",
+      "Part 2/Generated/Relocation/seed-521-training/Scenario3",
+      "Part 2/Generated/Relocation/seed-521-training/Scenario2",
+      "Part 2/Generated/Relocation/seed-311-training/Scenario2",
+      "Part 2/Generated/Relocation/seed-521-training/Scenario1",
+      "Part 2/Generated/Relocation/seed-311-training/Scenario1",
+      "Part 2/Generated/Relocation/seed-311-training/Scenario3"
+    ]
+  ],
+  "inputs": {
+    "training": [
+      {
+        "path": "Part 2/Generated/Relocation/seed-311-training/Scenario1",
+        "seed": 311,
+        "day": 0,
+        "split": "training",
+        "fingerprint": "cfcb42b1e1913d5761d03f7268561be93a7b79ddf0dc244d0b0f2e819b11efe7"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-311-training/Scenario2",
+        "seed": 311,
+        "day": 1,
+        "split": "training",
+        "fingerprint": "10ee59e38077d48513bb71faab94454397e029f8365f83bc187f0e961da4511c"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-311-training/Scenario3",
+        "seed": 311,
+        "day": 2,
+        "split": "training",
+        "fingerprint": "3b526b7c373341e300ef04aaf04e072e139710c6b6cae5fdf28f67daf0c4cd80"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-311-training/Scenario4",
+        "seed": 311,
+        "day": 3,
+        "split": "training",
+        "fingerprint": "ee05e7addb89d1455ef653f9575bb1b4342b60950a62a28429b342fa28ccf54d"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-521-training/Scenario1",
+        "seed": 521,
+        "day": 0,
+        "split": "training",
+        "fingerprint": "554d1f0df89f52a9c3ceb133bfe8b75c65088f7065aba46a6a52066fa51fcde2"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-521-training/Scenario2",
+        "seed": 521,
+        "day": 1,
+        "split": "training",
+        "fingerprint": "d93956904ab9e5b2dda385e789b94f9af6c84a3c898c029b2f1ef251aa0914e8"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-521-training/Scenario3",
+        "seed": 521,
+        "day": 2,
+        "split": "training",
+        "fingerprint": "0958216d95faa57b3b324f76036d4c6bb072f499771b121a974aaabebae84b5e"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-521-training/Scenario4",
+        "seed": 521,
+        "day": 3,
+        "split": "training",
+        "fingerprint": "da09ed3cf1c9ca6c889c6b9c3b6418257180b077a01e03db50de8baa0e4fced9"
+      }
+    ],
+    "development": [
+      {
+        "path": "Part 2/Generated/Relocation/seed-617-validation/Scenario1",
+        "seed": 617,
+        "day": 0,
+        "split": "validation",
+        "fingerprint": "a6aa268beb23ddbaf198a3d673e79dc66fdd1cc7e437433b58906715e8cd4b16"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-617-validation/Scenario2",
+        "seed": 617,
+        "day": 1,
+        "split": "validation",
+        "fingerprint": "4468d832995a6bbf4beea7eebd2a57ccb80a0374429a8501100d844f6196d0d1"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-617-validation/Scenario3",
+        "seed": 617,
+        "day": 2,
+        "split": "validation",
+        "fingerprint": "047ae56510638f6682b05adaae99f4bf717872ba75c243434e250109d65fe966"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-617-validation/Scenario4",
+        "seed": 617,
+        "day": 3,
+        "split": "validation",
+        "fingerprint": "d59b408f6527457b172b3c81a731cbaa08d510f9bd0b24e997eb363f8fd239b1"
+      }
+    ],
+    "validation": [
+      {
+        "path": "Part 2/Generated/Relocation/seed-719-validation/Scenario1",
+        "seed": 719,
+        "day": 0,
+        "split": "validation",
+        "fingerprint": "a989cdd170f27ae86fa70e667bff3699285f40da27eaf00d2a0f57ee13cacaba"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-719-validation/Scenario2",
+        "seed": 719,
+        "day": 1,
+        "split": "validation",
+        "fingerprint": "f0e8583eb0d434432a15ae7dba8dcfd9e70d5d6378b0cd5a5d8ba0d78b4bc6f4"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-719-validation/Scenario3",
+        "seed": 719,
+        "day": 2,
+        "split": "validation",
+        "fingerprint": "0614ca43cef65bc881da3b4de6f168c8f58e37092935aca21f14174ac3e412e5"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-719-validation/Scenario4",
+        "seed": 719,
+        "day": 3,
+        "split": "validation",
+        "fingerprint": "75c36a2709da660d026408a5d9b311eb3d0399f7facfbaa67289c46a8e7069f2"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-823-validation/Scenario1",
+        "seed": 823,
+        "day": 0,
+        "split": "validation",
+        "fingerprint": "ab4e26aa7ad744f516fb58f9a2a8c59a755ff1e163c5ca5883206ff207638c7c"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-823-validation/Scenario2",
+        "seed": 823,
+        "day": 1,
+        "split": "validation",
+        "fingerprint": "e6914270e766e6f68d3a7fbd2f5f762c8895a4796b05a2de611ff6e02ac1852f"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-823-validation/Scenario3",
+        "seed": 823,
+        "day": 2,
+        "split": "validation",
+        "fingerprint": "0a690f42db4314de41e2d15a8f3d6a4cace242e22f4b8077b47c3809d4b2d994"
+      },
+      {
+        "path": "Part 2/Generated/Relocation/seed-823-validation/Scenario4",
+        "seed": 823,
+        "day": 3,
+        "split": "validation",
+        "fingerprint": "f8d3a1bbfc5fd938387849f2e73a5221a235a9a6f383ab376137ec0c840c0937"
+      }
+    ]
+  },
+  "selected_training_round": 0,
+  "exploration_seed": 32,
+  "initial_weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "weights": [
+    0.582112726800274,
+    0.32264046176779304,
+    0.1609885984790156,
+    0.06401512942729407,
+    0.16466939411934217,
+    0.9946649818820987,
+    0.520522175967455,
+    0.18904324951475232,
+    0.18840700116572504,
+    0.2541369603254862,
+    -0.006685001769015603,
+    -0.013835815904300181,
+    0.7443319541412889
+  ],
+  "checkpoint": {
+    "policy": "learned",
+    "training_round": 2,
+    "released": 3248.0,
+    "handled": 2540.0,
+    "critical_on_time": 230.0,
+    "on_time": 2540.0,
+    "late": 0.0,
+    "unhandled": 708.0,
+    "moves": 571.0,
+    "relocation_seconds": 151003.07850112073,
+    "relocation_distance": 3443234.0,
+    "incident_seconds": 3892481.6057480406,
+    "total_occupied_seconds": 4043484.6842491613,
+    "overtime_seconds": 172418.96656930778,
+    "decision_seconds": 2.8159181909923063,
+    "wall_seconds": 13.125043574000301,
+    "reward": 7928.381123807951,
+    "unavailable_seconds": 151003.07850112073,
+    "scheduled_seconds": 6912000.0,
+    "utilization_percent": 56.00500170254418,
+    "mean_response_seconds": 441.76150394252437,
+    "decisions_forced_stay": 5,
+    "decisions_genuine": 571,
+    "decisions_move_options": 6900,
+    "decisions_moves": 571,
+    "decisions_stays": 5,
+    "decisions_ticks": 576,
+    "rejected_busy": 38742,
+    "rejected_cooldown": 2514,
+    "rejected_off_duty": 32436,
+    "rejected_same_location": 1140,
+    "rejected_source_coverage": 1726,
+    "rejected_trip_duration": 20222,
+    "eligible": false,
+    "training_reward": 7705.276145887238,
+    "mean_abs_td": 0.7213790032979633,
+    "max_abs_td": 4.62452404418522,
+    "weight_norm": 1.5653981765063714,
+    "forced_stay": 3,
+    "greedy_stay": 0,
+    "greedy_move": 493,
+    "explore_stay": 36,
+    "explore_move": 44
+  }
+}

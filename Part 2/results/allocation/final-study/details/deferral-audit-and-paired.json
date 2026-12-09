@@ -1,0 +1,6603 @@
+[
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-1993-validation/Scenario1",
+    "offers": [
+      {
+        "time": 11014.0,
+        "incident": "I107",
+        "priority": "Medium",
+        "slack": 1036.1769850979035,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 958.8230149020965,
+        "release": 11014.0,
+        "deadline": 12118.0,
+        "backup_ready": 11079.47339219648,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 8,
+        "missed_followups": 3
+      },
+      {
+        "time": 11688.55314842058,
+        "incident": "I123",
+        "priority": "Medium",
+        "slack": 1326.3803644384407,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1237.066487140979,
+        "release": 11618.0,
+        "deadline": 13328.0,
+        "backup_ready": 11800.719589026974,
+        "backup": "R18",
+        "selected": "strict",
+        "responders": [
+          "R13"
+        ],
+        "urgent_followups": 10,
+        "missed_followups": 3
+      },
+      {
+        "time": 14300.94457949062,
+        "incident": "I155",
+        "priority": "Low",
+        "slack": 1062.565281668838,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1638.4901388405415,
+        "release": 14038.0,
+        "deadline": 15711.0,
+        "backup_ready": 14341.903131861161,
+        "backup": "R20",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 15538.0,
+        "incident": "I174",
+        "priority": "Medium",
+        "slack": 986.3527702782303,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1383.6472297217697,
+        "release": 15538.0,
+        "deadline": 17107.0,
+        "backup_ready": 15574.868510205059,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 2
+      },
+      {
+        "time": 20749.0,
+        "incident": "I222",
+        "priority": "Medium",
+        "slack": 1219.281569083214,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 859.718430916786,
+        "release": 20749.0,
+        "deadline": 22077.0,
+        "backup_ready": 20791.314891759856,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 25042.530814387643,
+        "incident": "I247",
+        "priority": "Low",
+        "slack": 976.7813584195137,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 986.6878271928435,
+        "release": 24083.0,
+        "deadline": 26142.0,
+        "backup_ready": 25145.99144323187,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 26545.487002560956,
+        "incident": "I262",
+        "priority": "Medium",
+        "slack": 675.9318281378219,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 777.581169301222,
+        "release": 25896.0,
+        "deadline": 27375.0,
+        "backup_ready": 26636.666389237056,
+        "backup": "R8",
+        "selected": "strict",
+        "responders": [
+          "R7"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 27616.231622580963,
+        "incident": "I282",
+        "priority": "Low",
+        "slack": 1281.4042020445122,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1116.364175374525,
+        "release": 27246.0,
+        "deadline": 29264.0,
+        "backup_ready": 27726.250088049575,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R6"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 32295.537777192654,
+        "incident": "I325",
+        "priority": "Low",
+        "slack": 2122.7775469117296,
+        "rare": [
+          "Evacuation",
+          "Rescue"
+        ],
+        "occupation_seconds": 1193.6846758956126,
+        "release": 32198.0,
+        "deadline": 34705.0,
+        "backup_ready": 32314.049132434306,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R19"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 2
+      },
+      {
+        "time": 34463.91389322805,
+        "incident": "I355",
+        "priority": "Medium",
+        "slack": 638.5559773644854,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1297.530129407467,
+        "release": 33738.0,
+        "deadline": 35235.0,
+        "backup_ready": 34533.838245925275,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 34897.63387293297,
+        "incident": "I365",
+        "priority": "Medium",
+        "slack": 713.9497109257863,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 821.4164161412409,
+        "release": 34853.0,
+        "deadline": 35753.0,
+        "backup_ready": 34995.20423834315,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R18"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 38791.51828625213,
+        "incident": "I394",
+        "priority": "Medium",
+        "slack": 1147.7602402354678,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1339.7214735123998,
+        "release": 38744.0,
+        "deadline": 40093.0,
+        "backup_ready": 38849.88522818277,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 38857.0,
+        "incident": "I396",
+        "priority": "Medium",
+        "slack": 1284.3687901408412,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1226.6312098591588,
+        "release": 38857.0,
+        "deadline": 40313.0,
+        "backup_ready": 38865.032404999154,
+        "backup": "R22",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 39948.0,
+        "incident": "I406",
+        "priority": "Medium",
+        "slack": 723.903482056463,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 2300.096517943537,
+        "release": 39948.0,
+        "deadline": 41527.0,
+        "backup_ready": 40032.54506538893,
+        "backup": "R14",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 40588.9017326294,
+        "incident": "I412",
+        "priority": "Medium",
+        "slack": 1006.6326911330398,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1115.4655762375623,
+        "release": 40523.0,
+        "deadline": 42018.0,
+        "backup_ready": 40691.994603341605,
+        "backup": "R26",
+        "selected": "strict",
+        "responders": [
+          "R24"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": null,
+    "flexible_assignments": 199,
+    "flexible_with_slack": 161,
+    "flexible_with_slack_and_occupation": 158
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-1993-validation/Scenario2",
+    "offers": [
+      {
+        "time": 1290.0129822062463,
+        "incident": "I15",
+        "priority": "Medium",
+        "slack": 785.7808602099781,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1266.2061575837756,
+        "release": 995.0,
+        "deadline": 2303.0,
+        "backup_ready": 1354.5605412185232,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 2312.0,
+        "incident": "I23",
+        "priority": "Medium",
+        "slack": 973.5872499900515,
+        "rare": [
+          "Evacuation",
+          "First aid",
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1413.4127500099485,
+        "release": 2312.0,
+        "deadline": 3688.0,
+        "backup_ready": 2373.62045524264,
+        "backup": "R15",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 10467.426695428809,
+        "incident": "I90",
+        "priority": "Medium",
+        "slack": 692.7827340206713,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1335.79057055052,
+        "release": 9986.0,
+        "deadline": 11622.0,
+        "backup_ready": 10581.987837110019,
+        "backup": "R18",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 10,
+        "missed_followups": 6
+      },
+      {
+        "time": 16171.0,
+        "incident": "I164",
+        "priority": "Medium",
+        "slack": 1193.873956154992,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1449.126043845008,
+        "release": 16171.0,
+        "deadline": 17605.0,
+        "backup_ready": 16173.669477966654,
+        "backup": "R23",
+        "selected": "strict",
+        "responders": [
+          "R28"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 16345.231258099086,
+        "incident": "I163",
+        "priority": "Low",
+        "slack": 2047.7900219805633,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 876.9787199203511,
+        "release": 16149.0,
+        "deadline": 18558.0,
+        "backup_ready": 16356.533106134371,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R24"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 17854.0,
+        "incident": "I176",
+        "priority": "Medium",
+        "slack": 827.5178265945215,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 949.4821734054785,
+        "release": 17854.0,
+        "deadline": 19013.0,
+        "backup_ready": 17913.68742926202,
+        "backup": "R24",
+        "selected": "strict",
+        "responders": [
+          "R28"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 18647.0,
+        "incident": "I182",
+        "priority": "Medium",
+        "slack": 1066.0552006259968,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1004.9447993740032,
+        "release": 18647.0,
+        "deadline": 19906.0,
+        "backup_ready": 18708.142825469167,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R19",
+          "R29"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 18912.403468495148,
+        "incident": "I186",
+        "priority": "Medium",
+        "slack": 758.4409541426285,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1122.155577362224,
+        "release": 18844.0,
+        "deadline": 19995.0,
+        "backup_ready": 18934.394101055947,
+        "backup": "R24",
+        "selected": "strict",
+        "responders": [
+          "R26"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 22786.0,
+        "incident": "I215",
+        "priority": "Low",
+        "slack": 1765.5940015931556,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 1373.4059984068444,
+        "release": 22786.0,
+        "deadline": 25110.0,
+        "backup_ready": 22896.92797322868,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 23274.0,
+        "incident": "I220",
+        "priority": "Low",
+        "slack": 1785.0850040597288,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 725.9149959402712,
+        "release": 23274.0,
+        "deadline": 25192.0,
+        "backup_ready": 23363.97376998774,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 23422.34867347776,
+        "incident": "I221",
+        "priority": "Medium",
+        "slack": 769.1529508191888,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1084.4983757030495,
+        "release": 23413.0,
+        "deadline": 24510.0,
+        "backup_ready": 23458.89074842756,
+        "backup": "R4",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 2
+      },
+      {
+        "time": 26359.0,
+        "incident": "I244",
+        "priority": "Medium",
+        "slack": 1373.1052493861534,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 1162.8947506138466,
+        "release": 26359.0,
+        "deadline": 28073.0,
+        "backup_ready": 26449.911508348923,
+        "backup": "R15",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 27017.340211427254,
+        "incident": "I252",
+        "priority": "Medium",
+        "slack": 649.9898542719638,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1175.6699343007822,
+        "release": 26901.0,
+        "deadline": 28174.0,
+        "backup_ready": 27019.169369536514,
+        "backup": "R8",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 28419.53492085675,
+        "incident": "I264",
+        "priority": "Low",
+        "slack": 1761.7916180231477,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 877.6734611201027,
+        "release": 28008.0,
+        "deadline": 30396.0,
+        "backup_ready": 28482.57786220743,
+        "backup": "R8",
+        "selected": "strict",
+        "responders": [
+          "R6"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 33050.38311009183,
+        "incident": "I324",
+        "priority": "Medium",
+        "slack": 957.1892288958552,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1274.4276610123125,
+        "release": 32604.0,
+        "deadline": 34130.0,
+        "backup_ready": 33130.36658577998,
+        "backup": "R11",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 7,
+        "missed_followups": 4
+      },
+      {
+        "time": 33854.66182508945,
+        "incident": "I360",
+        "priority": "Medium",
+        "slack": 1410.3114689462018,
+        "rare": [
+          "Medical emergency",
+          "Rescue"
+        ],
+        "occupation_seconds": 1304.0267059643447,
+        "release": 33795.0,
+        "deadline": 35508.0,
+        "backup_ready": 33945.795666002276,
+        "backup": "R17",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 33945.795666002276,
+        "incident": "I355",
+        "priority": "Medium",
+        "slack": 1311.692517307827,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1110.5118166898974,
+        "release": 33627.0,
+        "deadline": 35379.0,
+        "backup_ready": 33990.07937633909,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 37606.0,
+        "incident": "I392",
+        "priority": "Medium",
+        "slack": 1262.6435018121483,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 971.3564981878517,
+        "release": 37606.0,
+        "deadline": 39131.0,
+        "backup_ready": 37669.26542649304,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R28"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 38463.35314485384,
+        "incident": "I406",
+        "priority": "Medium",
+        "slack": 926.562618373413,
+        "rare": [
+          "Evacuation",
+          "Traffic control"
+        ],
+        "occupation_seconds": 1066.0842367727455,
+        "release": 38372.0,
+        "deadline": 39532.0,
+        "backup_ready": 38577.35649818785,
+        "backup": "R28",
+        "selected": "strict",
+        "responders": [
+          "R19",
+          "R29"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 39795.0,
+        "incident": "I417",
+        "priority": "Low",
+        "slack": 1350.1679241773454,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 2489.8320758226546,
+        "release": 39795.0,
+        "deadline": 41833.0,
+        "backup_ready": 39847.29800606005,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      }
+    ],
+    "paired_branch": null,
+    "flexible_assignments": 206,
+    "flexible_with_slack": 163,
+    "flexible_with_slack_and_occupation": 160
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-1993-validation/Scenario3",
+    "offers": [
+      {
+        "time": 2202.606568944436,
+        "incident": "I15",
+        "priority": "Low",
+        "slack": 2152.304449048592,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1155.0889820069724,
+        "release": 2090.0,
+        "deadline": 4517.0,
+        "backup_ready": 2223.8962121344393,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R6"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 2
+      },
+      {
+        "time": 2659.0,
+        "incident": "I18",
+        "priority": "Low",
+        "slack": 1489.2010219537478,
+        "rare": [
+          "Evacuation",
+          "First aid"
+        ],
+        "occupation_seconds": 1212.7989780462522,
+        "release": 2659.0,
+        "deadline": 4688.0,
+        "backup_ready": 2676.194259410502,
+        "backup": "R15",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 3771.0,
+        "incident": "I34",
+        "priority": "Medium",
+        "slack": 900.3457004519641,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 617.6542995480359,
+        "release": 3771.0,
+        "deadline": 4886.0,
+        "backup_ready": 3802.2290918662534,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 4388.654299548036,
+        "incident": "I38",
+        "priority": "Medium",
+        "slack": 784.923347345808,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 948.4223531061562,
+        "release": 4246.0,
+        "deadline": 5248.0,
+        "backup_ready": 4451.924102297906,
+        "backup": "R2",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 4451.924102297906,
+        "incident": "I43",
+        "priority": "Medium",
+        "slack": 1391.6650118004982,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 722.410885901596,
+        "release": 4415.0,
+        "deadline": 6096.0,
+        "backup_ready": 4545.038650625533,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R2"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 4545.038650625533,
+        "incident": "I41",
+        "priority": "Medium",
+        "slack": 1142.618249700342,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 732.3430996741254,
+        "release": 4333.0,
+        "deadline": 5852.0,
+        "backup_ready": 4583.178354403126,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R6"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 6695.0,
+        "incident": "I58",
+        "priority": "Low",
+        "slack": 1521.1389540818727,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1205.8610459181273,
+        "release": 6695.0,
+        "deadline": 8308.0,
+        "backup_ready": 6804.932716049383,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 12393.086952846716,
+        "incident": "I123",
+        "priority": "Low",
+        "slack": 2100.253940955621,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1721.6591061976633,
+        "release": 12094.0,
+        "deadline": 14678.0,
+        "backup_ready": 12470.974493246164,
+        "backup": "R20",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 2
+      },
+      {
+        "time": 13458.53767281743,
+        "incident": "I136",
+        "priority": "Medium",
+        "slack": 756.9316160787112,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 996.5307111038583,
+        "release": 13198.0,
+        "deadline": 14350.0,
+        "backup_ready": 13523.624401648165,
+        "backup": "R11",
+        "selected": "strict",
+        "responders": [
+          "R13"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 14401.0,
+        "incident": "I147",
+        "priority": "Medium",
+        "slack": 1554.41778808886,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1529.58221191114,
+        "release": 14401.0,
+        "deadline": 16146.0,
+        "backup_ready": 14455.068383921289,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 15917.0,
+        "incident": "I165",
+        "priority": "Medium",
+        "slack": 1181.740044224738,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 1623.259955775262,
+        "release": 15917.0,
+        "deadline": 17569.0,
+        "backup_ready": 15930.58221191114,
+        "backup": "R15",
+        "selected": "strict",
+        "responders": [
+          "R14"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 16853.0,
+        "incident": "I175",
+        "priority": "Low",
+        "slack": 1675.5167938140585,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 779.4832061859415,
+        "release": 16853.0,
+        "deadline": 18783.0,
+        "backup_ready": 16871.018114171493,
+        "backup": "R4",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 20172.824778761063,
+        "incident": "I202",
+        "priority": "Medium",
+        "slack": 761.7916759818072,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 887.3835452571293,
+        "release": 20072.0,
+        "deadline": 21266.0,
+        "backup_ready": 20223.40198496419,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R29"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 26310.0,
+        "incident": "I258",
+        "priority": "Low",
+        "slack": 1713.8946770280309,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1968.1053229719691,
+        "release": 26310.0,
+        "deadline": 28926.0,
+        "backup_ready": 26428.096704930595,
+        "backup": "R16",
+        "selected": "strict",
+        "responders": [
+          "R18"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 30370.0,
+        "incident": "I294",
+        "priority": "Low",
+        "slack": 1407.645450856071,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 645.354549143929,
+        "release": 30370.0,
+        "deadline": 32056.0,
+        "backup_ready": 30471.140110748955,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R1"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 31507.0,
+        "incident": "I302",
+        "priority": "Medium",
+        "slack": 911.095867061842,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 1712.904132938158,
+        "release": 31507.0,
+        "deadline": 33082.0,
+        "backup_ready": 31517.656778428467,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R12"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 36320.0,
+        "incident": "I354",
+        "priority": "Low",
+        "slack": 1832.3376483112806,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1764.6623516887194,
+        "release": 36320.0,
+        "deadline": 38548.0,
+        "backup_ready": 36401.81252596124,
+        "backup": "R12",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 38059.20020643262,
+        "incident": "I370",
+        "priority": "Low",
+        "slack": 1078.1098425235177,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1520.6899510438598,
+        "release": 37862.0,
+        "deadline": 39634.0,
+        "backup_ready": 38089.31086886595,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R19",
+          "R29"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 38891.73190537261,
+        "incident": "I376",
+        "priority": "Medium",
+        "slack": 677.8058440651366,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1158.4622505622538,
+        "release": 38670.0,
+        "deadline": 40285.0,
+        "backup_ready": 38915.64221942175,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R24"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 39491.0,
+        "incident": "I387",
+        "priority": "Medium",
+        "slack": 1433.3986164717426,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 792.6013835282574,
+        "release": 39491.0,
+        "deadline": 40997.0,
+        "backup_ready": 39579.89015747648,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 40247.0,
+        "incident": "I395",
+        "priority": "Medium",
+        "slack": 1316.1108079857659,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1749.8891920142341,
+        "release": 40247.0,
+        "deadline": 41872.0,
+        "backup_ready": 40260.60169969988,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R14",
+          "R6"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": null,
+    "flexible_assignments": 202,
+    "flexible_with_slack": 170,
+    "flexible_with_slack_and_occupation": 163
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-1993-validation/Scenario4",
+    "offers": [
+      {
+        "time": 1501.0,
+        "incident": "I11",
+        "priority": "Medium",
+        "slack": 865.306955636046,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1477.693044363954,
+        "release": 1501.0,
+        "deadline": 3032.0,
+        "backup_ready": 1518.398828524623,
+        "backup": "R4",
+        "selected": "strict",
+        "responders": [
+          "R6"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 2
+      },
+      {
+        "time": 5352.835362300705,
+        "incident": "I42",
+        "priority": "Medium",
+        "slack": 766.8860894914451,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1762.2785482078498,
+        "release": 5145.0,
+        "deadline": 6478.0,
+        "backup_ready": 5420.698020014166,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R18",
+          "R6"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 9286.0,
+        "incident": "I74",
+        "priority": "Low",
+        "slack": 1871.4649525974783,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1231.5350474025217,
+        "release": 9286.0,
+        "deadline": 11597.0,
+        "backup_ready": 9337.6643895574,
+        "backup": "R12",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 0
+      },
+      {
+        "time": 11804.401418834248,
+        "incident": "I117",
+        "priority": "Low",
+        "slack": 1901.7783088022898,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1441.8202723634622,
+        "release": 11715.0,
+        "deadline": 14102.0,
+        "backup_ready": 11898.069932460498,
+        "backup": "R18",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 2
+      },
+      {
+        "time": 13426.398470595323,
+        "incident": "I142",
+        "priority": "Low",
+        "slack": 1503.9545364523583,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1740.6469929523191,
+        "release": 12853.0,
+        "deadline": 15510.0,
+        "backup_ready": 13529.991336033478,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R18"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 15503.964375829102,
+        "incident": "I163",
+        "priority": "Low",
+        "slack": 1232.0927726056125,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1218.9428515652871,
+        "release": 15074.0,
+        "deadline": 17072.0,
+        "backup_ready": 15576.436698513884,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 16020.023966882116,
+        "incident": "I168",
+        "priority": "Low",
+        "slack": 1305.7535210311962,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 902.222512086686,
+        "release": 15924.0,
+        "deadline": 17452.0,
+        "backup_ready": 16072.040980905253,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R23"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 16889.0,
+        "incident": "I176",
+        "priority": "Medium",
+        "slack": 660.4797637754818,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 881.5202362245182,
+        "release": 16889.0,
+        "deadline": 17924.0,
+        "backup_ready": 16922.246478968802,
+        "backup": "R23",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 18785.0,
+        "incident": "I195",
+        "priority": "Medium",
+        "slack": 851.8088127866104,
+        "rare": [
+          "Evacuation",
+          "Traffic control"
+        ],
+        "occupation_seconds": 1413.1911872133896,
+        "release": 18785.0,
+        "deadline": 20193.0,
+        "backup_ready": 18876.200747599483,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R19",
+          "R26"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 19463.0,
+        "incident": "I202",
+        "priority": "Medium",
+        "slack": 1313.534759628521,
+        "rare": [
+          "Evacuation",
+          "Traffic control"
+        ],
+        "occupation_seconds": 950.465240371479,
+        "release": 19463.0,
+        "deadline": 20933.0,
+        "backup_ready": 19500.12629961156,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R23"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 24989.0,
+        "incident": "I238",
+        "priority": "Medium",
+        "slack": 725.6067150508243,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 826.3932849491757,
+        "release": 24989.0,
+        "deadline": 26139.0,
+        "backup_ready": 25071.240047106367,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 25101.593917914757,
+        "incident": "I236",
+        "priority": "Medium",
+        "slack": 704.3772876234289,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1410.028794461814,
+        "release": 24768.0,
+        "deadline": 26282.0,
+        "backup_ready": 25190.505158105203,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R4"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 3
+      },
+      {
+        "time": 26318.662398660654,
+        "incident": "I255",
+        "priority": "Medium",
+        "slack": 880.129027891624,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 2458.2085734477223,
+        "release": 26280.0,
+        "deadline": 27567.0,
+        "backup_ready": 26363.05384757547,
+        "backup": "R15",
+        "selected": "strict",
+        "responders": [
+          "R1",
+          "R17"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 29301.0,
+        "incident": "I274",
+        "priority": "Medium",
+        "slack": 1142.9494894454365,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1320.0505105545635,
+        "release": 29301.0,
+        "deadline": 30863.0,
+        "backup_ready": 29365.703400448776,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R13"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 30606.0,
+        "incident": "I288",
+        "priority": "Medium",
+        "slack": 890.1007919679141,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1703.8992080320859,
+        "release": 30606.0,
+        "deadline": 32033.0,
+        "backup_ready": 30621.050510554564,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 2
+      },
+      {
+        "time": 31578.52007542091,
+        "incident": "I295",
+        "priority": "Medium",
+        "slack": 1535.670398634873,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1186.8095259442161,
+        "release": 31479.0,
+        "deadline": 33226.0,
+        "backup_ready": 31652.184152801063,
+        "backup": "R18",
+        "selected": "strict",
+        "responders": [
+          "R12"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 2
+      },
+      {
+        "time": 31974.984540117417,
+        "incident": "I299",
+        "priority": "Medium",
+        "slack": 697.8112018265929,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1182.2042580559864,
+        "release": 31945.0,
+        "deadline": 33116.0,
+        "backup_ready": 32035.278682762662,
+        "backup": "R11",
+        "selected": "strict",
+        "responders": [
+          "R16"
+        ],
+        "urgent_followups": 6,
+        "missed_followups": 3
+      },
+      {
+        "time": 32309.899208032086,
+        "incident": "I296",
+        "priority": "Low",
+        "slack": 1546.0930078951314,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1246.007784072779,
+        "release": 31498.0,
+        "deadline": 33977.0,
+        "backup_ready": 32427.16721225984,
+        "backup": "R17",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 7,
+        "missed_followups": 3
+      },
+      {
+        "time": 32400.0,
+        "incident": "I305",
+        "priority": "Medium",
+        "slack": 663.6724111329459,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1433.3275888670541,
+        "release": 32340.0,
+        "deadline": 33395.0,
+        "backup_ready": 32427.16721225984,
+        "backup": "R17",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 7,
+        "missed_followups": 3
+      },
+      {
+        "time": 32632.0,
+        "incident": "I311",
+        "priority": "Medium",
+        "slack": 840.4187321305726,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1267.5812678694274,
+        "release": 32632.0,
+        "deadline": 33862.0,
+        "backup_ready": 32640.77763740804,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 6,
+        "missed_followups": 3
+      },
+      {
+        "time": 33833.327588867054,
+        "incident": "I331",
+        "priority": "Medium",
+        "slack": 1014.7357847101521,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1337.9366264227938,
+        "release": 33563.0,
+        "deadline": 35265.0,
+        "backup_ready": 33899.58126786943,
+        "backup": "R17",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 41724.000184577955,
+        "incident": "I394",
+        "priority": "Low",
+        "slack": 1429.1549290228068,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 920.844886399238,
+        "release": 41724.0,
+        "deadline": 43428.0,
+        "backup_ready": 41740.0,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R26"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": null,
+    "flexible_assignments": 205,
+    "flexible_with_slack": 176,
+    "flexible_with_slack_and_occupation": 173
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-2081-validation/Scenario1",
+    "offers": [
+      {
+        "time": 1759.9532761177672,
+        "incident": "I11",
+        "priority": "Medium",
+        "slack": 818.8727219348132,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 724.1740019474198,
+        "release": 1056.0,
+        "deadline": 2658.0,
+        "backup_ready": 1802.9611489317867,
+        "backup": "R4",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 10900.435146124575,
+        "incident": "I110",
+        "priority": "Medium",
+        "slack": 630.790992633305,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1764.77386124212,
+        "release": 10769.0,
+        "deadline": 11782.0,
+        "backup_ready": 10998.670747531176,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R12",
+          "R2"
+        ],
+        "urgent_followups": 7,
+        "missed_followups": 4
+      },
+      {
+        "time": 15377.0,
+        "incident": "I156",
+        "priority": "Medium",
+        "slack": 1020.0268821796544,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1758.9731178203438,
+        "release": 15377.0,
+        "deadline": 17029.0,
+        "backup_ready": 15381.35601777254,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 20922.0,
+        "incident": "I214",
+        "priority": "Medium",
+        "slack": 852.5389337418528,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 981.4610662581472,
+        "release": 20922.0,
+        "deadline": 21992.0,
+        "backup_ready": 20939.822778516736,
+        "backup": "R24",
+        "selected": "strict",
+        "responders": [
+          "R26"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 33977.03926656741,
+        "incident": "I324",
+        "priority": "Medium",
+        "slack": 1513.8943639182326,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1057.0663695143594,
+        "release": 33967.0,
+        "deadline": 35758.0,
+        "backup_ready": 34026.008674916986,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R14"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 34028.0,
+        "incident": "I327",
+        "priority": "Medium",
+        "slack": 759.4572519390276,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1103.5427480609724,
+        "release": 34028.0,
+        "deadline": 34928.0,
+        "backup_ready": 34100.6291047775,
+        "backup": "R11",
+        "selected": "strict",
+        "responders": [
+          "R13"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 35966.46116547623,
+        "incident": "I343",
+        "priority": "Medium",
+        "slack": 708.3554915463465,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1734.183342977427,
+        "release": 35513.0,
+        "deadline": 37310.0,
+        "backup_ready": 35989.82569503698,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 37380.0,
+        "incident": "I360",
+        "priority": "Medium",
+        "slack": 1495.4606534173217,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 1038.5393465826783,
+        "release": 37380.0,
+        "deadline": 39160.0,
+        "backup_ready": 37392.84399255305,
+        "backup": "R15",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 38351.18900353373,
+        "incident": "I373",
+        "priority": "Medium",
+        "slack": 1211.1187173684084,
+        "rare": [
+          "Evacuation",
+          "Traffic control"
+        ],
+        "occupation_seconds": 1024.6922790978642,
+        "release": 38190.0,
+        "deadline": 39789.0,
+        "backup_ready": 38418.53934658268,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R28"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 39045.0,
+        "incident": "I383",
+        "priority": "Medium",
+        "slack": 912.1823435086044,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 2616.8176564913956,
+        "release": 39045.0,
+        "deadline": 40837.0,
+        "backup_ready": 39091.57528376865,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R14"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 41424.25452349795,
+        "incident": "I407",
+        "priority": "Low",
+        "slack": 1691.61082731458,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1477.134649187472,
+        "release": 40871.0,
+        "deadline": 43523.0,
+        "backup_ready": 41469.17847144113,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R26"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": null,
+    "flexible_assignments": 202,
+    "flexible_with_slack": 151,
+    "flexible_with_slack_and_occupation": 150
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-2081-validation/Scenario2",
+    "offers": [
+      {
+        "time": 12600.53800057449,
+        "incident": "I115",
+        "priority": "Medium",
+        "slack": 1544.681093739011,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1156.780905686499,
+        "release": 12542.0,
+        "deadline": 14250.0,
+        "backup_ready": 12673.881913086738,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 12636.0,
+        "incident": "I118",
+        "priority": "Medium",
+        "slack": 1573.976430017823,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 964.0235699821769,
+        "release": 12636.0,
+        "deadline": 14391.0,
+        "backup_ready": 12680.827256741117,
+        "backup": "R7",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 17727.81225810666,
+        "incident": "I153",
+        "priority": "Medium",
+        "slack": 794.8485585093695,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1453.3391833839705,
+        "release": 17589.0,
+        "deadline": 18718.0,
+        "backup_ready": 17812.460885689467,
+        "backup": "R28",
+        "selected": "strict",
+        "responders": [
+          "R12",
+          "R29"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 19387.38273820144,
+        "incident": "I175",
+        "priority": "Medium",
+        "slack": 743.8543176127423,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1294.762944185819,
+        "release": 19358.0,
+        "deadline": 20333.0,
+        "backup_ready": 19456.567382844434,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 25328.0,
+        "incident": "I206",
+        "priority": "Medium",
+        "slack": 1361.0862010779965,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1029.9137989220035,
+        "release": 25328.0,
+        "deadline": 26936.0,
+        "backup_ready": 25337.376308069815,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 26357.913798922003,
+        "incident": "I218",
+        "priority": "Medium",
+        "slack": 703.5204652127104,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 814.5657358652861,
+        "release": 26345.0,
+        "deadline": 27475.0,
+        "backup_ready": 26473.698639037215,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 26473.698639037215,
+        "incident": "I217",
+        "priority": "Low",
+        "slack": 1549.528383511577,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 2438.772977451208,
+        "release": 26188.0,
+        "deadline": 28366.0,
+        "backup_ready": 26487.258028298336,
+        "backup": "R15",
+        "selected": "strict",
+        "responders": [
+          "R1",
+          "R17"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 2
+      },
+      {
+        "time": 31784.55778552645,
+        "incident": "I260",
+        "priority": "Low",
+        "slack": 978.5150228065941,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1603.9271916669604,
+        "release": 31458.0,
+        "deadline": 33513.0,
+        "backup_ready": 31842.639598685266,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 6,
+        "missed_followups": 3
+      },
+      {
+        "time": 32409.26613239986,
+        "incident": "I258",
+        "priority": "Low",
+        "slack": 1027.1098265937508,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1310.624041006391,
+        "release": 31394.0,
+        "deadline": 33732.0,
+        "backup_ready": 32414.97670507614,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 6,
+        "missed_followups": 3
+      },
+      {
+        "time": 35706.044083246066,
+        "incident": "I310",
+        "priority": "Low",
+        "slack": 1615.1930970389658,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1165.762819714968,
+        "release": 35432.0,
+        "deadline": 37566.0,
+        "backup_ready": 35737.6943624151,
+        "backup": "R14",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 39182.290402571336,
+        "incident": "I345",
+        "priority": "Low",
+        "slack": 1813.5718926397894,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1060.1377047888745,
+        "release": 39033.0,
+        "deadline": 41130.0,
+        "backup_ready": 39212.10048580436,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": null,
+    "flexible_assignments": 177,
+    "flexible_with_slack": 141,
+    "flexible_with_slack_and_occupation": 138
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-2081-validation/Scenario3",
+    "offers": [
+      {
+        "time": 3075.6714540458743,
+        "incident": "I20",
+        "priority": "Medium",
+        "slack": 954.8146800921159,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1318.5138658620099,
+        "release": 2803.0,
+        "deadline": 4329.0,
+        "backup_ready": 3194.426692854386,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R4"
+        ],
+        "urgent_followups": 7,
+        "missed_followups": 3
+      },
+      {
+        "time": 5233.798978046252,
+        "incident": "I53",
+        "priority": "Low",
+        "slack": 1178.8281342796026,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 930.3728876741452,
+        "release": 4980.0,
+        "deadline": 6944.0,
+        "backup_ready": 5238.160739859195,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R7"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 6463.0,
+        "incident": "I61",
+        "priority": "Medium",
+        "slack": 758.1678118543678,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 1246.8321881456322,
+        "release": 6463.0,
+        "deadline": 7893.0,
+        "backup_ready": 6470.830362715389,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 7857.346827940052,
+        "incident": "I75",
+        "priority": "Medium",
+        "slack": 1255.5379529791462,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1359.1152190808016,
+        "release": 7801.0,
+        "deadline": 9414.0,
+        "backup_ready": 7938.0087920845945,
+        "backup": "R8",
+        "selected": "strict",
+        "responders": [
+          "R1"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 8776.272266105876,
+        "incident": "I85",
+        "priority": "Medium",
+        "slack": 700.7440320184542,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 2226.98370187567,
+        "release": 8603.0,
+        "deadline": 10195.0,
+        "backup_ready": 8782.11635340792,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R12",
+          "R7"
+        ],
+        "urgent_followups": 11,
+        "missed_followups": 6
+      },
+      {
+        "time": 8782.11635340792,
+        "incident": "I86",
+        "priority": "Low",
+        "slack": 2275.3520706207546,
+        "rare": [
+          "Medical emergency",
+          "Rescue"
+        ],
+        "occupation_seconds": 1006.5315759713249,
+        "release": 8771.0,
+        "deadline": 11348.0,
+        "backup_ready": 8783.606151794249,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 2
+      },
+      {
+        "time": 11597.798688055955,
+        "incident": "I121",
+        "priority": "Medium",
+        "slack": 1502.3421403464126,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1120.8591715976327,
+        "release": 11433.0,
+        "deadline": 13222.0,
+        "backup_ready": 11701.697186760282,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 3
+      },
+      {
+        "time": 11701.697186760282,
+        "incident": "I122",
+        "priority": "Medium",
+        "slack": 780.9804331403539,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1241.3223800993637,
+        "release": 11518.0,
+        "deadline": 12641.0,
+        "backup_ready": 11794.540812156096,
+        "backup": "R14",
+        "selected": "strict",
+        "responders": [
+          "R19"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 3
+      },
+      {
+        "time": 12912.494966197886,
+        "incident": "I138",
+        "priority": "Low",
+        "slack": 1633.4187855045802,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 2229.0862482975335,
+        "release": 12891.0,
+        "deadline": 15352.0,
+        "backup_ready": 12943.019566859646,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R13",
+          "R28"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 2
+      },
+      {
+        "time": 13024.267214655898,
+        "incident": "I139",
+        "priority": "Medium",
+        "slack": 1280.5698681734484,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 933.1629171706536,
+        "release": 12956.0,
+        "deadline": 14483.0,
+        "backup_ready": 13044.666959515702,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R12"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 2
+      },
+      {
+        "time": 15664.0,
+        "incident": "I161",
+        "priority": "Medium",
+        "slack": 690.8209816679591,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1651.1790183320409,
+        "release": 15664.0,
+        "deadline": 17019.0,
+        "backup_ready": 15724.73982300885,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 16540.0,
+        "incident": "I176",
+        "priority": "Medium",
+        "slack": 618.7401949348059,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1336.259805065194,
+        "release": 16540.0,
+        "deadline": 17836.0,
+        "backup_ready": 16624.73982300885,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R13"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 17211.0,
+        "incident": "I186",
+        "priority": "Medium",
+        "slack": 1537.6003210162526,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 901.3996789837474,
+        "release": 17211.0,
+        "deadline": 18987.0,
+        "backup_ready": 17241.641120531694,
+        "backup": "R4",
+        "selected": "strict",
+        "responders": [
+          "R3"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 17241.641120531694,
+        "incident": "I187",
+        "priority": "Medium",
+        "slack": 1435.5578395416887,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1039.8010399266168,
+        "release": 17230.0,
+        "deadline": 18926.0,
+        "backup_ready": 17315.17901833204,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R4"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 17681.63102237421,
+        "incident": "I190",
+        "priority": "Medium",
+        "slack": 642.7267459631294,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 1457.6422316626595,
+        "release": 17378.0,
+        "deadline": 18673.0,
+        "backup_ready": 17688.388804623224,
+        "backup": "R20",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 18000.0,
+        "incident": "I198",
+        "priority": "Low",
+        "slack": 913.8635103944762,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1716.1364896055238,
+        "release": 17750.0,
+        "deadline": 19978.0,
+        "backup_ready": 18112.399678983747,
+        "backup": "R3",
+        "selected": "strict",
+        "responders": [
+          "R6"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 18002.0,
+        "incident": "I200",
+        "priority": "Medium",
+        "slack": 774.6012224381375,
+        "rare": [
+          "Evacuation",
+          "First aid"
+        ],
+        "occupation_seconds": 1175.3987775618625,
+        "release": 18002.0,
+        "deadline": 19292.0,
+        "backup_ready": 18112.399678983747,
+        "backup": "R3",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 2
+      },
+      {
+        "time": 18281.44216045831,
+        "incident": "I202",
+        "priority": "Medium",
+        "slack": 1293.4064294018717,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1595.151410139817,
+        "release": 18176.0,
+        "deadline": 19826.0,
+        "backup_ready": 18321.025758177515,
+        "backup": "R9",
+        "selected": "strict",
+        "responders": [
+          "R4"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 2
+      },
+      {
+        "time": 19139.27325403687,
+        "incident": "I219",
+        "priority": "Medium",
+        "slack": 1316.4049955930277,
+        "rare": [
+          "Evacuation",
+          "First aid"
+        ],
+        "occupation_seconds": 1013.3217503701017,
+        "release": 19128.0,
+        "deadline": 20794.0,
+        "backup_ready": 19177.398777561863,
+        "backup": "R20",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 19345.182247757617,
+        "incident": "I217",
+        "priority": "Medium",
+        "slack": 975.882003327748,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1118.935748914635,
+        "release": 19064.0,
+        "deadline": 20707.0,
+        "backup_ready": 19434.40808249886,
+        "backup": "R9",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 25949.0,
+        "incident": "I256",
+        "priority": "Medium",
+        "slack": 1034.7815951216908,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1039.2184048783092,
+        "release": 25949.0,
+        "deadline": 27470.0,
+        "backup_ready": 25968.65104756721,
+        "backup": "R7",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 26711.3799077976,
+        "incident": "I260",
+        "priority": "Medium",
+        "slack": 664.3483248712291,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1577.2717673311708,
+        "release": 26580.0,
+        "deadline": 28023.0,
+        "backup_ready": 26781.92835688408,
+        "backup": "R8",
+        "selected": "strict",
+        "responders": [
+          "R1"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 34125.714624876695,
+        "incident": "I333",
+        "priority": "Medium",
+        "slack": 778.2444955067258,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1329.0408796165793,
+        "release": 33535.0,
+        "deadline": 34962.0,
+        "backup_ready": 34227.48699389369,
+        "backup": "R20",
+        "selected": "strict",
+        "responders": [
+          "R14"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 34466.40680157038,
+        "incident": "I339",
+        "priority": "Medium",
+        "slack": 823.4561130781367,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 711.1370853514818,
+        "release": 34258.0,
+        "deadline": 35353.0,
+        "backup_ready": 34497.35660158594,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R13"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 34497.35660158594,
+        "incident": "I340",
+        "priority": "Medium",
+        "slack": 924.6324805683034,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1509.010917845757,
+        "release": 34301.0,
+        "deadline": 35791.0,
+        "backup_ready": 34576.08652800808,
+        "backup": "R11",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 39919.0,
+        "incident": "I388",
+        "priority": "Low",
+        "slack": 1677.386291485891,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 984.613708514109,
+        "release": 39919.0,
+        "deadline": 42200.0,
+        "backup_ready": 40037.60401747244,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R4"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": null,
+    "flexible_assignments": 211,
+    "flexible_with_slack": 172,
+    "flexible_with_slack_and_occupation": 170
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-2081-validation/Scenario4",
+    "offers": [
+      {
+        "time": 1554.5590649158235,
+        "incident": "I9",
+        "priority": "Medium",
+        "slack": 1016.4392435490124,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1317.001691535164,
+        "release": 1390.0,
+        "deadline": 2783.0,
+        "backup_ready": 1618.0999490955921,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 10041.138061827956,
+        "incident": "I85",
+        "priority": "Low",
+        "slack": 1726.284040916109,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1898.5778972559347,
+        "release": 10025.0,
+        "deadline": 12393.0,
+        "backup_ready": 10047.829273966176,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R18",
+          "R7"
+        ],
+        "urgent_followups": 9,
+        "missed_followups": 4
+      },
+      {
+        "time": 11447.0,
+        "incident": "I102",
+        "priority": "Low",
+        "slack": 1608.9507800948159,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 952.0492199051841,
+        "release": 11447.0,
+        "deadline": 13363.0,
+        "backup_ready": 11536.069231628944,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R19"
+        ],
+        "urgent_followups": 6,
+        "missed_followups": 2
+      },
+      {
+        "time": 11858.0,
+        "incident": "I112",
+        "priority": "Medium",
+        "slack": 607.6692259895226,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 1667.3307740104774,
+        "release": 11858.0,
+        "deadline": 13483.0,
+        "backup_ready": 11876.148660471912,
+        "backup": "R2",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 12543.587464807262,
+        "incident": "I126",
+        "priority": "Medium",
+        "slack": 1461.5770722820507,
+        "rare": [
+          "Evacuation",
+          "Rescue"
+        ],
+        "occupation_seconds": 1028.835462910687,
+        "release": 12380.0,
+        "deadline": 14041.0,
+        "backup_ready": 12573.664275087945,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R14"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 12573.664275087945,
+        "incident": "I109",
+        "priority": "Medium",
+        "slack": 615.8610900007734,
+        "rare": [
+          "First aid",
+          "Medical emergency",
+          "Rescue"
+        ],
+        "occupation_seconds": 1410.474634911281,
+        "release": 11828.0,
+        "deadline": 13424.0,
+        "backup_ready": 12576.904635109566,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 12668.189489407952,
+        "incident": "I127",
+        "priority": "Low",
+        "slack": 1011.695291511247,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1049.1152190808007,
+        "release": 12419.0,
+        "deadline": 13981.0,
+        "backup_ready": 12713.372064250712,
+        "backup": "R9",
+        "selected": "strict",
+        "responders": [
+          "R4"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 13248.99357542512,
+        "incident": "I106",
+        "priority": "Low",
+        "slack": 712.0064245748799,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1075.0,
+        "release": 11564.0,
+        "deadline": 13961.0,
+        "backup_ready": 13350.542560162034,
+        "backup": "R11",
+        "selected": "strict",
+        "responders": [
+          "R18"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 17626.61043591953,
+        "incident": "I159",
+        "priority": "Medium",
+        "slack": 825.4501134123748,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 864.9394506680947,
+        "release": 17452.0,
+        "deadline": 18555.0,
+        "backup_ready": 17746.450324217647,
+        "backup": "R22",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 19242.22060170827,
+        "incident": "I185",
+        "priority": "Medium",
+        "slack": 973.3150783598321,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1755.4643199318962,
+        "release": 19227.0,
+        "deadline": 20893.0,
+        "backup_ready": 19261.59795634992,
+        "backup": "R4",
+        "selected": "strict",
+        "responders": [
+          "R6"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 19952.10214542537,
+        "incident": "I188",
+        "priority": "Low",
+        "slack": 1850.6139716672915,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 608.2838829073371,
+        "release": 19430.0,
+        "deadline": 21879.0,
+        "backup_ready": 19988.77242179221,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R23"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 23561.0,
+        "incident": "I209",
+        "priority": "Medium",
+        "slack": 1029.8478355016705,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1043.1521644983295,
+        "release": 23561.0,
+        "deadline": 24829.0,
+        "backup_ready": 23639.71211224944,
+        "backup": "R20",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 25330.0,
+        "incident": "I219",
+        "priority": "Medium",
+        "slack": 1269.3271526006429,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1373.6728473993571,
+        "release": 25330.0,
+        "deadline": 26841.0,
+        "backup_ready": 25335.990645471808,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 26520.0,
+        "incident": "I231",
+        "priority": "Medium",
+        "slack": 1229.7065328723002,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1374.2934671276998,
+        "release": 26520.0,
+        "deadline": 28306.0,
+        "backup_ready": 26553.20387484028,
+        "backup": "R21",
+        "selected": "strict",
+        "responders": [
+          "R28"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 31817.0,
+        "incident": "I271",
+        "priority": "Low",
+        "slack": 2419.234723320431,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1053.7652766795654,
+        "release": 31817.0,
+        "deadline": 34476.0,
+        "backup_ready": 31832.50960452243,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R16"
+        ],
+        "urgent_followups": 6,
+        "missed_followups": 2
+      },
+      {
+        "time": 32049.630026940962,
+        "incident": "I274",
+        "priority": "Low",
+        "slack": 2204.9268543620783,
+        "rare": [
+          "First aid",
+          "Medical emergency",
+          "Rescue"
+        ],
+        "occupation_seconds": 1158.4431186969596,
+        "release": 31896.0,
+        "deadline": 34510.0,
+        "backup_ready": 32135.436589079338,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 12,
+        "missed_followups": 3
+      },
+      {
+        "time": 38811.0661326947,
+        "incident": "I346",
+        "priority": "Medium",
+        "slack": 663.5367330593799,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1264.397134245919,
+        "release": 38392.0,
+        "deadline": 39896.0,
+        "backup_ready": 38815.50106246936,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R28"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 38815.50106246936,
+        "incident": "I350",
+        "priority": "Medium",
+        "slack": 806.2377815732325,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 988.261155957407,
+        "release": 38633.0,
+        "deadline": 39714.0,
+        "backup_ready": 38921.0,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R29"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 39803.76221842677,
+        "incident": "I357",
+        "priority": "Low",
+        "slack": 2119.7844998734217,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1261.4532816998108,
+        "release": 39449.0,
+        "deadline": 42066.0,
+        "backup_ready": 39897.46163723105,
+        "backup": "R23",
+        "selected": "strict",
+        "responders": [
+          "R19",
+          "R29"
+        ],
+        "urgent_followups": 7,
+        "missed_followups": 4
+      },
+      {
+        "time": 41068.38248456462,
+        "incident": "I375",
+        "priority": "Low",
+        "slack": 1269.5838645963086,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1681.0336508390683,
+        "release": 40836.0,
+        "deadline": 43257.0,
+        "backup_ready": 41072.004448804655,
+        "backup": "R23",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 41907.323065583005,
+        "incident": "I387",
+        "priority": "Medium",
+        "slack": 985.7603194371986,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 993.9166149797966,
+        "release": 41606.0,
+        "deadline": 42964.0,
+        "backup_ready": 41987.8723086972,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R24"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 42282.0,
+        "incident": "I389",
+        "priority": "Medium",
+        "slack": 1453.5910857350245,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 713.4089142649755,
+        "release": 42282.0,
+        "deadline": 43854.0,
+        "backup_ready": 42300.0676945978,
+        "backup": "R23",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 42977.0,
+        "incident": "I392",
+        "priority": "Medium",
+        "slack": 1615.0,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 1010.0,
+        "release": 42977.0,
+        "deadline": 44592.0,
+        "backup_ready": 42995.408914264975,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": null,
+    "flexible_assignments": 198,
+    "flexible_with_slack": 165,
+    "flexible_with_slack_and_occupation": 157
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-311-training/Scenario1",
+    "offers": [
+      {
+        "time": 3186.062273611834,
+        "incident": "I20",
+        "priority": "Medium",
+        "slack": 1269.5577781312863,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1226.3799482568802,
+        "release": 3148.0,
+        "deadline": 4829.0,
+        "backup_ready": 3198.045493556347,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R4"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 3
+      },
+      {
+        "time": 6757.0,
+        "incident": "I58",
+        "priority": "Low",
+        "slack": 2099.943335370168,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 688.0566646298321,
+        "release": 6757.0,
+        "deadline": 9090.0,
+        "backup_ready": 6804.940873294088,
+        "backup": "R7",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 8102.1689058038955,
+        "incident": "I71",
+        "priority": "Medium",
+        "slack": 1422.2385013033072,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 1029.5925928927973,
+        "release": 8047.0,
+        "deadline": 9692.0,
+        "backup_ready": 8139.051298157368,
+        "backup": "R2",
+        "selected": "strict",
+        "responders": [
+          "R7"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 8576.0,
+        "incident": "I75",
+        "priority": "Medium",
+        "slack": 1019.9975573392821,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1307.0024426607179,
+        "release": 8576.0,
+        "deadline": 9964.0,
+        "backup_ready": 8627.793194586857,
+        "backup": "R17",
+        "selected": "strict",
+        "responders": [
+          "R13"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 10800.0,
+        "incident": "I93",
+        "priority": "Medium",
+        "slack": 815.6284191445648,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1142.3715808554352,
+        "release": 10505.0,
+        "deadline": 11890.0,
+        "backup_ready": 10800.982154804353,
+        "backup": "R18",
+        "selected": "strict",
+        "responders": [
+          "R14"
+        ],
+        "urgent_followups": 6,
+        "missed_followups": 4
+      },
+      {
+        "time": 11916.53028621872,
+        "incident": "I119",
+        "priority": "Medium",
+        "slack": 877.7392266312036,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1683.7304871500764,
+        "release": 11832.0,
+        "deadline": 13162.0,
+        "backup_ready": 11942.371580855435,
+        "backup": "R14",
+        "selected": "strict",
+        "responders": [
+          "R30",
+          "R5"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 18242.386618665987,
+        "incident": "I172",
+        "priority": "Medium",
+        "slack": 745.6121981412143,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1105.0011831927986,
+        "release": 17948.0,
+        "deadline": 19471.0,
+        "backup_ready": 18270.282467311456,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R24"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 18270.282467311456,
+        "incident": "I171",
+        "priority": "Medium",
+        "slack": 652.4722752397138,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1298.2452574488307,
+        "release": 17835.0,
+        "deadline": 19100.0,
+        "backup_ready": 18277.86484791409,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R20",
+          "R29"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 26357.0,
+        "incident": "I238",
+        "priority": "Medium",
+        "slack": 1375.418830698778,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 769.581169301222,
+        "release": 26357.0,
+        "deadline": 27886.0,
+        "backup_ready": 26358.64822752022,
+        "backup": "R2",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 27997.84924927578,
+        "incident": "I248",
+        "priority": "Medium",
+        "slack": 615.7898199915726,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1014.3609307326478,
+        "release": 27604.0,
+        "deadline": 28865.0,
+        "backup_ready": 28040.329059875105,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 29011.0,
+        "incident": "I261",
+        "priority": "Low",
+        "slack": 1882.5621516247047,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1527.4378483752953,
+        "release": 29011.0,
+        "deadline": 31527.0,
+        "backup_ready": 29012.210180008427,
+        "backup": "R8",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 29629.0,
+        "incident": "I268",
+        "priority": "Low",
+        "slack": 1495.5472037157015,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1663.4527962842985,
+        "release": 29629.0,
+        "deadline": 31829.0,
+        "backup_ready": 29725.506665797333,
+        "backup": "R17",
+        "selected": "strict",
+        "responders": [
+          "R12"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 2
+      },
+      {
+        "time": 34127.21929108306,
+        "incident": "I318",
+        "priority": "Medium",
+        "slack": 745.7528815384649,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 907.0278273784716,
+        "release": 33902.0,
+        "deadline": 35139.0,
+        "backup_ready": 34144.28623437666,
+        "backup": "R18",
+        "selected": "strict",
+        "responders": [
+          "R14"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 35516.328210977634,
+        "incident": "I326",
+        "priority": "Medium",
+        "slack": 995.8834042978706,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 782.7883847244957,
+        "release": 35365.0,
+        "deadline": 36587.0,
+        "backup_ready": 35556.20946126646,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R11"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 38394.0,
+        "incident": "I351",
+        "priority": "Low",
+        "slack": 1824.6054611838626,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 683.3945388161374,
+        "release": 38394.0,
+        "deadline": 40480.0,
+        "backup_ready": 38498.82167576464,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R23"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 38478.0,
+        "incident": "I352",
+        "priority": "Low",
+        "slack": 1185.3143614503424,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 1859.6856385496576,
+        "release": 38478.0,
+        "deadline": 40408.0,
+        "backup_ready": 38498.82167576464,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R12"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 39077.39453881614,
+        "incident": "I355",
+        "priority": "Medium",
+        "slack": 1097.6216650276401,
+        "rare": [
+          "Evacuation",
+          "Traffic control"
+        ],
+        "occupation_seconds": 1322.9837961562225,
+        "release": 38840.0,
+        "deadline": 40627.0,
+        "backup_ready": 39194.173874839216,
+        "backup": "R28",
+        "selected": "strict",
+        "responders": [
+          "R23"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": {
+      "target": {
+        "time": 3186.062273611834,
+        "incident": "I20",
+        "priority": "Medium",
+        "slack": 1269.5577781312863,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1226.3799482568802,
+        "release": 3148.0,
+        "deadline": 4829.0,
+        "backup_ready": 3198.045493556347,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R4"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 3
+      },
+      "target_on_time": true,
+      "changes": [],
+      "release_window_changes": [],
+      "normal_busy_at_window_end": 11,
+      "branch_busy_at_window_end": 11,
+      "delta_critical_on_time": 0,
+      "delta_high_on_time": 0,
+      "delta_on_time": 0,
+      "delta_reward": -0.0004080175539229458,
+      "delta_overtime_seconds": 2.9377263881651743,
+      "validated": true
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-311-training/Scenario2",
+    "offers": [
+      {
+        "time": 9324.0,
+        "incident": "I83",
+        "priority": "Low",
+        "slack": 1009.9009153674997,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1851.0990846325003,
+        "release": 9324.0,
+        "deadline": 11295.0,
+        "backup_ready": 9433.15873607542,
+        "backup": "R21",
+        "selected": "strict",
+        "responders": [
+          "R26"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 2
+      },
+      {
+        "time": 10049.670241900276,
+        "incident": "I86",
+        "priority": "Medium",
+        "slack": 1207.9707104119843,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1413.3590476877398,
+        "release": 9823.0,
+        "deadline": 11434.0,
+        "backup_ready": 10162.730133518484,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R18"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 10223.0,
+        "incident": "I89",
+        "priority": "Low",
+        "slack": 1706.1722303444858,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1111.8277696555142,
+        "release": 10223.0,
+        "deadline": 12114.0,
+        "backup_ready": 10257.570112255306,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R13"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 12678.953183019084,
+        "incident": "I125",
+        "priority": "Medium",
+        "slack": 681.7720511876669,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1336.2747657932487,
+        "release": 12016.0,
+        "deadline": 13520.0,
+        "backup_ready": 12714.160769974358,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R18"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 12714.160769974358,
+        "incident": "I123",
+        "priority": "Low",
+        "slack": 1224.0229864139674,
+        "rare": [
+          "Medical emergency",
+          "Rescue"
+        ],
+        "occupation_seconds": 2115.8162436116745,
+        "release": 11988.0,
+        "deadline": 14136.0,
+        "backup_ready": 12735.542737288122,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 21959.0,
+        "incident": "I182",
+        "priority": "Low",
+        "slack": 1164.2190459821286,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 942.7809540178714,
+        "release": 21959.0,
+        "deadline": 23527.0,
+        "backup_ready": 22011.34174744354,
+        "backup": "R24",
+        "selected": "strict",
+        "responders": [
+          "R21"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 28076.66608451398,
+        "incident": "I233",
+        "priority": "Medium",
+        "slack": 1278.5021545093914,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 840.8317609766273,
+        "release": 27739.0,
+        "deadline": 29508.0,
+        "backup_ready": 28105.02960808482,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 39323.0,
+        "incident": "I335",
+        "priority": "Medium",
+        "slack": 1097.4447795392043,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 955.5552204607957,
+        "release": 39323.0,
+        "deadline": 40561.0,
+        "backup_ready": 39389.49137627955,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R23"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 40689.493362019224,
+        "incident": "I346",
+        "priority": "Medium",
+        "slack": 841.9760798043499,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1123.530558176426,
+        "release": 40678.0,
+        "deadline": 41916.0,
+        "backup_ready": 40717.15352795239,
+        "backup": "R26",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 40717.15352795239,
+        "incident": "I345",
+        "priority": "Medium",
+        "slack": 905.9948364813536,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1313.8516355662578,
+        "release": 40633.0,
+        "deadline": 41763.0,
+        "backup_ready": 40750.702381151306,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R26"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 41001.555220460796,
+        "incident": "I349",
+        "priority": "Low",
+        "slack": 1451.6143929053433,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1174.830386633861,
+        "release": 40936.0,
+        "deadline": 42848.0,
+        "backup_ready": 41011.23000594534,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R23"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": {
+      "target": {
+        "time": 9324.0,
+        "incident": "I83",
+        "priority": "Low",
+        "slack": 1009.9009153674997,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1851.0990846325003,
+        "release": 9324.0,
+        "deadline": 11295.0,
+        "backup_ready": 9433.15873607542,
+        "backup": "R21",
+        "selected": "strict",
+        "responders": [
+          "R26"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 2
+      },
+      "target_on_time": true,
+      "changes": [],
+      "release_window_changes": [],
+      "normal_busy_at_window_end": 18,
+      "branch_busy_at_window_end": 18,
+      "delta_critical_on_time": 0,
+      "delta_high_on_time": 0,
+      "delta_on_time": 0,
+      "delta_reward": -0.004654161953340008,
+      "delta_overtime_seconds": 33.50996606413173,
+      "validated": true
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-311-training/Scenario3",
+    "offers": [
+      {
+        "time": 2187.0,
+        "incident": "I13",
+        "priority": "Medium",
+        "slack": 999.5691306823123,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1167.4308693176877,
+        "release": 2187.0,
+        "deadline": 3585.0,
+        "backup_ready": 2296.0,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 6234.448349661347,
+        "incident": "I46",
+        "priority": "Low",
+        "slack": 1184.32135948635,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 848.2302908523034,
+        "release": 5776.0,
+        "deadline": 7660.0,
+        "backup_ready": 6258.554519033022,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R1"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 9557.915775604648,
+        "incident": "I74",
+        "priority": "Low",
+        "slack": 1668.1029850123032,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 2139.981239383049,
+        "release": 9165.0,
+        "deadline": 11452.0,
+        "backup_ready": 9608.031088311714,
+        "backup": "R18",
+        "selected": "strict",
+        "responders": [
+          "R13"
+        ],
+        "urgent_followups": 6,
+        "missed_followups": 3
+      },
+      {
+        "time": 12688.853926701571,
+        "incident": "I104",
+        "priority": "Medium",
+        "slack": 802.0604835300837,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1333.085589768345,
+        "release": 12182.0,
+        "deadline": 13920.0,
+        "backup_ready": 12724.376260829968,
+        "backup": "R14",
+        "selected": "strict",
+        "responders": [
+          "R11"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 13014.012004414693,
+        "incident": "I115",
+        "priority": "Low",
+        "slack": 1724.4074000419132,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1384.5805955433934,
+        "release": 12953.0,
+        "deadline": 15518.0,
+        "backup_ready": 13117.548691293987,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R18"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 13362.851390936941,
+        "incident": "I112",
+        "priority": "Low",
+        "slack": 1104.9447342227777,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1003.2038748402811,
+        "release": 12671.0,
+        "deadline": 14533.0,
+        "backup_ready": 13369.289229400592,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 14366.055265777222,
+        "incident": "I123",
+        "priority": "Medium",
+        "slack": 1161.9644071233797,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1690.980327099398,
+        "release": 13966.0,
+        "deadline": 15624.0,
+        "backup_ready": 14398.592599958087,
+        "backup": "R18",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 19952.83125181662,
+        "incident": "I176",
+        "priority": "Medium",
+        "slack": 1149.0316628319015,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 863.1370853514782,
+        "release": 19684.0,
+        "deadline": 21165.0,
+        "backup_ready": 20017.67049930319,
+        "backup": "R26",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 24573.94183615233,
+        "incident": "I207",
+        "priority": "Medium",
+        "slack": 763.5254992101836,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 2064.532664637485,
+        "release": 24511.0,
+        "deadline": 26301.0,
+        "backup_ready": 24603.325595157192,
+        "backup": "R14",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 24606.0,
+        "incident": "I208",
+        "priority": "Low",
+        "slack": 2437.8623463667827,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 884.1376536332173,
+        "release": 24606.0,
+        "deadline": 27220.0,
+        "backup_ready": 24706.166694220025,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 24824.0,
+        "incident": "I213",
+        "priority": "Medium",
+        "slack": 1520.2569225204352,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1383.7430774795648,
+        "release": 24824.0,
+        "deadline": 26599.0,
+        "backup_ready": 24925.276131895127,
+        "backup": "R16",
+        "selected": "strict",
+        "responders": [
+          "R14"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 25547.0,
+        "incident": "I222",
+        "priority": "Medium",
+        "slack": 918.7348449156416,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 1958.2651550843584,
+        "release": 25547.0,
+        "deadline": 27335.0,
+        "backup_ready": 25632.157353250124,
+        "backup": "R7",
+        "selected": "strict",
+        "responders": [
+          "R2"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 26127.81229091583,
+        "incident": "I226",
+        "priority": "Medium",
+        "slack": 1268.4198696992971,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 705.7678393848728,
+        "release": 25985.0,
+        "deadline": 27573.0,
+        "backup_ready": 26211.410312595697,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 27354.23961889678,
+        "incident": "I230",
+        "priority": "Medium",
+        "slack": 1242.684875800347,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1079.0755053028734,
+        "release": 27131.0,
+        "deadline": 28894.0,
+        "backup_ready": 27435.449738217034,
+        "backup": "R8",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 30864.0,
+        "incident": "I256",
+        "priority": "Medium",
+        "slack": 694.1209495027324,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1262.8790504972676,
+        "release": 30864.0,
+        "deadline": 31784.0,
+        "backup_ready": 30870.250172680157,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 7,
+        "missed_followups": 3
+      },
+      {
+        "time": 31656.0,
+        "incident": "I269",
+        "priority": "Medium",
+        "slack": 993.5778491706515,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1606.4221508293485,
+        "release": 31656.0,
+        "deadline": 33075.0,
+        "backup_ready": 31700.208655333256,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R1"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 32347.021687482105,
+        "incident": "I270",
+        "priority": "Medium",
+        "slack": 788.1733255254003,
+        "rare": [
+          "Evacuation",
+          "Rescue"
+        ],
+        "occupation_seconds": 1283.8049869924944,
+        "release": 31683.0,
+        "deadline": 33432.0,
+        "backup_ready": 32405.208242262477,
+        "backup": "R18",
+        "selected": "strict",
+        "responders": [
+          "R12"
+        ],
+        "urgent_followups": 10,
+        "missed_followups": 8
+      },
+      {
+        "time": 33188.171750350695,
+        "incident": "I298",
+        "priority": "Low",
+        "slack": 2142.3630777654907,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 623.465171883814,
+        "release": 32876.0,
+        "deadline": 35405.0,
+        "backup_ready": 33262.42215082935,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R7"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 33595.75015063151,
+        "incident": "I306",
+        "priority": "Medium",
+        "slack": 1120.483579971762,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 895.7662693967286,
+        "release": 33310.0,
+        "deadline": 34949.0,
+        "backup_ready": 33630.8266744746,
+        "backup": "R12",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 33799.874351635866,
+        "incident": "I315",
+        "priority": "Medium",
+        "slack": 829.7216681488717,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 1305.403980215262,
+        "release": 33663.0,
+        "deadline": 34868.0,
+        "backup_ready": 33883.20824277548,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R23"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 37984.0,
+        "incident": "I342",
+        "priority": "Low",
+        "slack": 1573.4346831829025,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1619.5653168170975,
+        "release": 37984.0,
+        "deadline": 40130.0,
+        "backup_ready": 37997.12992973572,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R3"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 38093.0,
+        "incident": "I344",
+        "priority": "Medium",
+        "slack": 811.7311265493918,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1202.2688734506082,
+        "release": 38093.0,
+        "deadline": 39225.0,
+        "backup_ready": 38138.63731368716,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": {
+      "target": {
+        "time": 2187.0,
+        "incident": "I13",
+        "priority": "Medium",
+        "slack": 999.5691306823123,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1167.4308693176877,
+        "release": 2187.0,
+        "deadline": 3585.0,
+        "backup_ready": 2296.0,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      "target_on_time": true,
+      "changes": [
+        {
+          "incident": "I173",
+          "priority": "High",
+          "release": 19268.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I177",
+          "priority": "Low",
+          "release": 19691.0,
+          "before": "met",
+          "after": "missed"
+        }
+      ],
+      "release_window_changes": [],
+      "normal_busy_at_window_end": 10,
+      "branch_busy_at_window_end": 10,
+      "delta_critical_on_time": 0,
+      "delta_high_on_time": 1,
+      "delta_on_time": 0,
+      "delta_reward": 3.1334313138829657,
+      "delta_overtime_seconds": -960.7054599568619,
+      "validated": true
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-311-training/Scenario4",
+    "offers": [
+      {
+        "time": 9837.370784951,
+        "incident": "I92",
+        "priority": "Low",
+        "slack": 736.3302813979935,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1919.2989336510072,
+        "release": 9484.0,
+        "deadline": 11026.0,
+        "backup_ready": 9852.796036706748,
+        "backup": "R12",
+        "selected": "strict",
+        "responders": [
+          "R13",
+          "R23"
+        ],
+        "urgent_followups": 6,
+        "missed_followups": 1
+      },
+      {
+        "time": 13184.57659862954,
+        "incident": "I146",
+        "priority": "Medium",
+        "slack": 670.8078793132099,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1496.615522057251,
+        "release": 12984.0,
+        "deadline": 14083.0,
+        "backup_ready": 13239.57673981985,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 0
+      },
+      {
+        "time": 14279.879185439358,
+        "incident": "I158",
+        "priority": "Medium",
+        "slack": 724.2974089619584,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 915.8234055986832,
+        "release": 14238.0,
+        "deadline": 15185.0,
+        "backup_ready": 14372.230636219063,
+        "backup": "R12",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 20057.99752756007,
+        "incident": "I205",
+        "priority": "Low",
+        "slack": 633.6254284147726,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1113.3770440251574,
+        "release": 18950.0,
+        "deadline": 20794.0,
+        "backup_ready": 20065.169685689576,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 20930.0,
+        "incident": "I217",
+        "priority": "Low",
+        "slack": 1309.8385988990412,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1179.1614011009588,
+        "release": 20930.0,
+        "deadline": 22933.0,
+        "backup_ready": 21042.183945867295,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R26"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 21042.183945867295,
+        "incident": "I218",
+        "priority": "Medium",
+        "slack": 1358.8748772130748,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 830.9411769196304,
+        "release": 21008.0,
+        "deadline": 22550.0,
+        "backup_ready": 21150.73771207872,
+        "backup": "R23",
+        "selected": "strict",
+        "responders": [
+          "R29"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 23986.937370615793,
+        "incident": "I243",
+        "priority": "Medium",
+        "slack": 761.0684954821627,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 668.9941339020443,
+        "release": 23853.0,
+        "deadline": 25032.0,
+        "backup_ready": 24037.7131037267,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R6"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 26283.0,
+        "incident": "I262",
+        "priority": "Low",
+        "slack": 1377.8501376018357,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 1001.1498623981643,
+        "release": 26283.0,
+        "deadline": 28004.0,
+        "backup_ready": 26392.47863237534,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 26392.47863237534,
+        "incident": "I264",
+        "priority": "Medium",
+        "slack": 993.9906565208039,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1425.5307111038564,
+        "release": 26375.0,
+        "deadline": 27521.0,
+        "backup_ready": 26407.37325979392,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R11",
+          "R6"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 27818.009343479196,
+        "incident": "I270",
+        "priority": "Medium",
+        "slack": 994.1182031077296,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1038.8724534130743,
+        "release": 27580.0,
+        "deadline": 29238.0,
+        "backup_ready": 27937.323060221286,
+        "backup": "R8",
+        "selected": "strict",
+        "responders": [
+          "R6"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 31917.16694487912,
+        "incident": "I307",
+        "priority": "Medium",
+        "slack": 1182.0956369610321,
+        "rare": [
+          "Evacuation",
+          "Rescue"
+        ],
+        "occupation_seconds": 863.7374181598425,
+        "release": 31730.0,
+        "deadline": 33168.0,
+        "backup_ready": 31996.172386705344,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R19"
+        ],
+        "urgent_followups": 7,
+        "missed_followups": 4
+      },
+      {
+        "time": 31996.172386705344,
+        "incident": "I308",
+        "priority": "Medium",
+        "slack": 1122.7458356959069,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1179.0817775987452,
+        "release": 31823.0,
+        "deadline": 33510.0,
+        "backup_ready": 32090.74674815289,
+        "backup": "R12",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 9,
+        "missed_followups": 5
+      },
+      {
+        "time": 38281.0,
+        "incident": "I371",
+        "priority": "Medium",
+        "slack": 946.9313159165467,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 934.0686840834533,
+        "release": 38281.0,
+        "deadline": 39337.0,
+        "backup_ready": 38309.74660747553,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R28"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 38825.0,
+        "incident": "I375",
+        "priority": "Medium",
+        "slack": 1317.7094338153547,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 824.2905661846453,
+        "release": 38825.0,
+        "deadline": 40373.0,
+        "backup_ready": 38914.37446689824,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R23"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 39159.72178830893,
+        "incident": "I380",
+        "priority": "Medium",
+        "slack": 880.5103723061984,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 772.7678393848691,
+        "release": 39039.0,
+        "deadline": 40217.0,
+        "backup_ready": 39215.06868408345,
+        "backup": "R28",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 0
+      },
+      {
+        "time": 40351.0,
+        "incident": "I401",
+        "priority": "Medium",
+        "slack": 1450.25602245146,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1150.74397754854,
+        "release": 40351.0,
+        "deadline": 42023.0,
+        "backup_ready": 40416.810323280195,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R4"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 40747.0,
+        "incident": "I407",
+        "priority": "Medium",
+        "slack": 1031.22238016982,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 789.7776198301799,
+        "release": 40747.0,
+        "deadline": 42193.0,
+        "backup_ready": 40865.039196273436,
+        "backup": "R3",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 40828.002744642276,
+        "incident": "I404",
+        "priority": "Low",
+        "slack": 1406.9736853755458,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 677.0235699821787,
+        "release": 40570.0,
+        "deadline": 42416.0,
+        "backup_ready": 40845.37206425071,
+        "backup": "R26",
+        "selected": "strict",
+        "responders": [
+          "R23"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 41320.995351172154,
+        "incident": "I396",
+        "priority": "Low",
+        "slack": 928.9359647443925,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1154.0686840834533,
+        "release": 40058.0,
+        "deadline": 42359.0,
+        "backup_ready": 41368.23182689422,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": {
+      "target": {
+        "time": 9837.370784951,
+        "incident": "I92",
+        "priority": "Low",
+        "slack": 736.3302813979935,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1919.2989336510072,
+        "release": 9484.0,
+        "deadline": 11026.0,
+        "backup_ready": 9852.796036706748,
+        "backup": "R12",
+        "selected": "strict",
+        "responders": [
+          "R13",
+          "R23"
+        ],
+        "urgent_followups": 6,
+        "missed_followups": 1
+      },
+      "target_on_time": true,
+      "changes": [],
+      "release_window_changes": [],
+      "normal_busy_at_window_end": 16,
+      "branch_busy_at_window_end": 16,
+      "delta_critical_on_time": 0,
+      "delta_high_on_time": 0,
+      "delta_on_time": 0,
+      "delta_reward": 0.0,
+      "delta_overtime_seconds": 0.0,
+      "validated": true
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-521-training/Scenario1",
+    "offers": [
+      {
+        "time": 855.0,
+        "incident": "I6",
+        "priority": "Low",
+        "slack": 2133.197909271441,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1082.802090728559,
+        "release": 855.0,
+        "deadline": 3214.0,
+        "backup_ready": 925.4585256248754,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 1846.0,
+        "incident": "I17",
+        "priority": "Low",
+        "slack": 1501.2296062974629,
+        "rare": [
+          "Evacuation",
+          "Rescue"
+        ],
+        "occupation_seconds": 1022.7703937025371,
+        "release": 1846.0,
+        "deadline": 3613.0,
+        "backup_ready": 1937.802090728559,
+        "backup": "R20",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 5733.88992536565,
+        "incident": "I62",
+        "priority": "Medium",
+        "slack": 606.1760693716869,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1323.934005262663,
+        "release": 5213.0,
+        "deadline": 6483.0,
+        "backup_ready": 5808.211206775144,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R1"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 2
+      },
+      {
+        "time": 8153.0,
+        "incident": "I84",
+        "priority": "Medium",
+        "slack": 1015.8409560237724,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 2305.1590439762276,
+        "release": 8153.0,
+        "deadline": 9520.0,
+        "backup_ready": 8169.933983944004,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R17",
+          "R6"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 2
+      },
+      {
+        "time": 16554.0,
+        "incident": "I171",
+        "priority": "Medium",
+        "slack": 1323.9452876405958,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1329.0547123594042,
+        "release": 16554.0,
+        "deadline": 18210.0,
+        "backup_ready": 16610.37008614502,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 17720.0,
+        "incident": "I188",
+        "priority": "Medium",
+        "slack": 1055.8925735164667,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1049.1074264835333,
+        "release": 17720.0,
+        "deadline": 19124.0,
+        "backup_ready": 17775.674131192758,
+        "backup": "R9",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 18198.96969175683,
+        "incident": "I191",
+        "priority": "Low",
+        "slack": 1382.381291106849,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 976.6490171363221,
+        "release": 17913.0,
+        "deadline": 19811.0,
+        "backup_ready": 18255.106939659127,
+        "backup": "R23",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 2
+      },
+      {
+        "time": 19104.34190995642,
+        "incident": "I203",
+        "priority": "Low",
+        "slack": 1097.624079009831,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1031.0340110337493,
+        "release": 19090.0,
+        "deadline": 20639.0,
+        "backup_ready": 19175.61870889315,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R29"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 19192.0,
+        "incident": "I205",
+        "priority": "Medium",
+        "slack": 1136.8215754179546,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1251.1784245820454,
+        "release": 19192.0,
+        "deadline": 20475.0,
+        "backup_ready": 19219.449248322428,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 20135.37592099017,
+        "incident": "I209",
+        "priority": "Medium",
+        "slack": 826.6387795026931,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1123.9852995071378,
+        "release": 19466.0,
+        "deadline": 21177.0,
+        "backup_ready": 20176.77669967217,
+        "backup": "R24",
+        "selected": "strict",
+        "responders": [
+          "R29"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 20443.178424582045,
+        "incident": "I216",
+        "priority": "Low",
+        "slack": 1953.2060533607037,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 963.6155220572509,
+        "release": 19986.0,
+        "deadline": 22624.0,
+        "backup_ready": 20482.210910162263,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 24183.0,
+        "incident": "I244",
+        "priority": "Medium",
+        "slack": 808.5356800681038,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1413.4643199318962,
+        "release": 24183.0,
+        "deadline": 25669.0,
+        "backup_ready": 24296.087499835543,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R6"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 26409.702941985484,
+        "incident": "I262",
+        "priority": "Medium",
+        "slack": 1057.9092868113585,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1083.3877712031572,
+        "release": 26261.0,
+        "deadline": 27575.0,
+        "backup_ready": 26435.882645657548,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 31078.274566519325,
+        "incident": "I308",
+        "priority": "Medium",
+        "slack": 633.2956956430608,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1007.4297378376141,
+        "release": 30921.0,
+        "deadline": 31953.0,
+        "backup_ready": 31109.950144770406,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R11"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 0
+      },
+      {
+        "time": 34658.704858415535,
+        "incident": "I365",
+        "priority": "Medium",
+        "slack": 1057.1144912696473,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1099.1806503148182,
+        "release": 34210.0,
+        "deadline": 35783.0,
+        "backup_ready": 34672.67511531771,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 35854.0361361745,
+        "incident": "I381",
+        "priority": "Low",
+        "slack": 1658.4654881224487,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1256.4983757030495,
+        "release": 35809.0,
+        "deadline": 37831.0,
+        "backup_ready": 35914.18955292491,
+        "backup": "R17",
+        "selected": "strict",
+        "responders": [
+          "R13",
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 39407.0,
+        "incident": "I419",
+        "priority": "Medium",
+        "slack": 1181.322790361468,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1017.6772096385321,
+        "release": 39407.0,
+        "deadline": 40711.0,
+        "backup_ready": 39426.90626375429,
+        "backup": "R9",
+        "selected": "strict",
+        "responders": [
+          "R3"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 39600.0,
+        "incident": "I416",
+        "priority": "Medium",
+        "slack": 948.9109392850514,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1119.0890607149486,
+        "release": 39248.0,
+        "deadline": 40978.0,
+        "backup_ready": 39676.68986190817,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R26"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 39676.68986190817,
+        "incident": "I411",
+        "priority": "Low",
+        "slack": 1728.3075228207745,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 864.0026152710561,
+        "release": 39084.0,
+        "deadline": 41486.0,
+        "backup_ready": 39796.18869937768,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 40719.08906071495,
+        "incident": "I424",
+        "priority": "Medium",
+        "slack": 654.7610634130906,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 886.1498758719608,
+        "release": 40043.0,
+        "deadline": 41542.0,
+        "backup_ready": 40835.785492409785,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R26"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": {
+      "target": {
+        "time": 855.0,
+        "incident": "I6",
+        "priority": "Low",
+        "slack": 2133.197909271441,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1082.802090728559,
+        "release": 855.0,
+        "deadline": 3214.0,
+        "backup_ready": 925.4585256248754,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      "target_on_time": true,
+      "changes": [],
+      "release_window_changes": [],
+      "normal_busy_at_window_end": 15,
+      "branch_busy_at_window_end": 15,
+      "delta_critical_on_time": 0,
+      "delta_high_on_time": 0,
+      "delta_on_time": 0,
+      "delta_reward": 0.0,
+      "delta_overtime_seconds": 0.0,
+      "validated": true
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-521-training/Scenario2",
+    "offers": [
+      {
+        "time": 10116.076788278207,
+        "incident": "I78",
+        "priority": "Low",
+        "slack": 1382.1660058300204,
+        "rare": [
+          "Evacuation",
+          "Rescue"
+        ],
+        "occupation_seconds": 997.7572058917722,
+        "release": 9988.0,
+        "deadline": 11733.0,
+        "backup_ready": 10233.075033038642,
+        "backup": "R12",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 10616.595432103191,
+        "incident": "I87",
+        "priority": "Medium",
+        "slack": 968.459627473534,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1334.9449404232746,
+        "release": 10449.0,
+        "deadline": 12077.0,
+        "backup_ready": 10711.27458176848,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R18"
+        ],
+        "urgent_followups": 7,
+        "missed_followups": 4
+      },
+      {
+        "time": 11426.0,
+        "incident": "I112",
+        "priority": "Low",
+        "slack": 1354.2882153932896,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1372.7117846067104,
+        "release": 11360.0,
+        "deadline": 12939.0,
+        "backup_ready": 11498.7386875348,
+        "backup": "R4",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 11915.986344017667,
+        "incident": "I119",
+        "priority": "Medium",
+        "slack": 788.8355604896205,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1752.1780954927126,
+        "release": 11849.0,
+        "deadline": 12990.0,
+        "backup_ready": 11977.558559509278,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R10",
+          "R28"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 0
+      },
+      {
+        "time": 11951.540372526466,
+        "incident": "I109",
+        "priority": "Low",
+        "slack": 860.9263914506937,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1439.5332360228404,
+        "release": 11325.0,
+        "deadline": 13440.0,
+        "backup_ready": 11977.558559509278,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R18"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 0
+      },
+      {
+        "time": 12738.0,
+        "incident": "I126",
+        "priority": "Low",
+        "slack": 1179.119286221443,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1954.880713778557,
+        "release": 12738.0,
+        "deadline": 14452.0,
+        "backup_ready": 12790.478953960182,
+        "backup": "R17",
+        "selected": "strict",
+        "responders": [
+          "R14"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 13250.777885420976,
+        "incident": "I129",
+        "priority": "Medium",
+        "slack": 1451.0516386643667,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1945.1704759146578,
+        "release": 13130.0,
+        "deadline": 14890.0,
+        "backup_ready": 13284.0791830609,
+        "backup": "R20",
+        "selected": "strict",
+        "responders": [
+          "R13"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 16472.042047506322,
+        "incident": "I157",
+        "priority": "Medium",
+        "slack": 1134.168997858571,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 670.7889546351071,
+        "release": 16296.0,
+        "deadline": 17713.0,
+        "backup_ready": 16502.47281098807,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R28"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 16506.60865706711,
+        "incident": "I155",
+        "priority": "Low",
+        "slack": 1359.4634508174859,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1156.9278921154037,
+        "release": 16082.0,
+        "deadline": 17953.0,
+        "backup_ready": 16530.34606388217,
+        "backup": "R22",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 17144.0,
+        "incident": "I163",
+        "priority": "Medium",
+        "slack": 1608.3821453786622,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1259.6178546213378,
+        "release": 17144.0,
+        "deadline": 18836.0,
+        "backup_ready": 17171.638919073775,
+        "backup": "R23",
+        "selected": "strict",
+        "responders": [
+          "R28"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 23894.964375216037,
+        "incident": "I207",
+        "priority": "Medium",
+        "slack": 847.1898440301666,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1280.8457807537961,
+        "release": 23620.0,
+        "deadline": 25410.0,
+        "backup_ready": 23902.31671379745,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R4"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 23902.31671379745,
+        "incident": "I210",
+        "priority": "Low",
+        "slack": 1401.3451992059017,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1810.3380869966495,
+        "release": 23835.0,
+        "deadline": 26117.0,
+        "backup_ready": 23958.33250803499,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 0
+      },
+      {
+        "time": 32116.121214460567,
+        "incident": "I287",
+        "priority": "Medium",
+        "slack": 671.8530273619181,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 1564.025758177515,
+        "release": 31935.0,
+        "deadline": 33328.0,
+        "backup_ready": 32133.21479307964,
+        "backup": "R12",
+        "selected": "strict",
+        "responders": [
+          "R28",
+          "R5"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 1
+      },
+      {
+        "time": 33071.93219459191,
+        "incident": "I299",
+        "priority": "Medium",
+        "slack": 1040.8427321431227,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 858.22507326497,
+        "release": 32571.0,
+        "deadline": 34366.0,
+        "backup_ready": 33178.53138608982,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R1"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 33369.13155845843,
+        "incident": "I313",
+        "priority": "Medium",
+        "slack": 710.5143634724736,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 748.3540780690964,
+        "release": 33188.0,
+        "deadline": 34292.0,
+        "backup_ready": 33391.45012386539,
+        "backup": "R3",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 34158.53138608982,
+        "incident": "I312",
+        "priority": "Low",
+        "slack": 966.1557435373034,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1015.3128703728798,
+        "release": 33151.0,
+        "deadline": 35489.0,
+        "backup_ready": 34231.96309165374,
+        "backup": "R12",
+        "selected": "strict",
+        "responders": [
+          "R10"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 34743.51637955852,
+        "incident": "I325",
+        "priority": "Low",
+        "slack": 960.458993361186,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1954.0246270802963,
+        "release": 34719.0,
+        "deadline": 36410.0,
+        "backup_ready": 34793.12803103128,
+        "backup": "R17",
+        "selected": "strict",
+        "responders": [
+          "R18",
+          "R30"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 38729.0,
+        "incident": "I353",
+        "priority": "Medium",
+        "slack": 1014.5814597386707,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 803.4185402613293,
+        "release": 38729.0,
+        "deadline": 39954.0,
+        "backup_ready": 38779.47151456245,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R28"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 40158.0,
+        "incident": "I371",
+        "priority": "Medium",
+        "slack": 1615.1674859888517,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 714.8325140111483,
+        "release": 40158.0,
+        "deadline": 41923.0,
+        "backup_ready": 40180.87568932113,
+        "backup": "R20",
+        "selected": "strict",
+        "responders": [
+          "R9"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 40180.87568932113,
+        "incident": "I372",
+        "priority": "Medium",
+        "slack": 1278.8734565306004,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1528.2508541482675,
+        "release": 40174.0,
+        "deadline": 41841.0,
+        "backup_ready": 40266.62512750189,
+        "backup": "R14",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 40847.50042224997,
+        "incident": "I386",
+        "priority": "Medium",
+        "slack": 940.6556660844071,
+        "rare": [
+          "Evacuation",
+          "First aid",
+          "Traffic control"
+        ],
+        "occupation_seconds": 1222.8439116656227,
+        "release": 40835.0,
+        "deadline": 42054.0,
+        "backup_ready": 40898.915647192895,
+        "backup": "R23",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 42213.23960285295,
+        "incident": "I392",
+        "priority": "Low",
+        "slack": 889.8534006877599,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1022.9069964592927,
+        "release": 41240.0,
+        "deadline": 43358.0,
+        "backup_ready": 42233.67692920373,
+        "backup": "R26",
+        "selected": "strict",
+        "responders": [
+          "R24"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": {
+      "target": {
+        "time": 10116.076788278207,
+        "incident": "I78",
+        "priority": "Low",
+        "slack": 1382.1660058300204,
+        "rare": [
+          "Evacuation",
+          "Rescue"
+        ],
+        "occupation_seconds": 997.7572058917722,
+        "release": 9988.0,
+        "deadline": 11733.0,
+        "backup_ready": 10233.075033038642,
+        "backup": "R12",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      "target_on_time": true,
+      "changes": [],
+      "release_window_changes": [],
+      "normal_busy_at_window_end": 16,
+      "branch_busy_at_window_end": 16,
+      "delta_critical_on_time": 0,
+      "delta_high_on_time": 0,
+      "delta_on_time": 0,
+      "delta_reward": 0.0,
+      "delta_overtime_seconds": 0.0,
+      "validated": true
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-521-training/Scenario3",
+    "offers": [
+      {
+        "time": 1892.36677924878,
+        "incident": "I19",
+        "priority": "Low",
+        "slack": 1250.693197943755,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1512.940022807465,
+        "release": 1637.0,
+        "deadline": 3527.0,
+        "backup_ready": 1893.7120196244982,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R1"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 2
+      },
+      {
+        "time": 4515.0,
+        "incident": "I43",
+        "priority": "Medium",
+        "slack": 1463.2987682514395,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 603.7012317485605,
+        "release": 4515.0,
+        "deadline": 6214.0,
+        "backup_ready": 4532.056127620664,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 5640.716537986224,
+        "incident": "I47",
+        "priority": "Medium",
+        "slack": 1412.7718332307331,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1247.5116287830433,
+        "release": 5474.0,
+        "deadline": 7213.0,
+        "backup_ready": 5643.123808347368,
+        "backup": "R8",
+        "selected": "strict",
+        "responders": [
+          "R1"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 5643.123808347368,
+        "incident": "I48",
+        "priority": "Low",
+        "slack": 1578.5089153700628,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1401.367276282569,
+        "release": 5489.0,
+        "deadline": 7613.0,
+        "backup_ready": 5755.718578615717,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 10772.068862634304,
+        "incident": "I101",
+        "priority": "Medium",
+        "slack": 1111.92435424028,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 930.0067831254164,
+        "release": 10591.0,
+        "deadline": 12164.0,
+        "backup_ready": 10787.729529559309,
+        "backup": "R17",
+        "selected": "strict",
+        "responders": [
+          "R16"
+        ],
+        "urgent_followups": 8,
+        "missed_followups": 6
+      },
+      {
+        "time": 20281.874452186596,
+        "incident": "I207",
+        "priority": "Medium",
+        "slack": 983.3767510223261,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1023.7487967910783,
+        "release": 20180.0,
+        "deadline": 21509.0,
+        "backup_ready": 20382.491479903205,
+        "backup": "R26",
+        "selected": "strict",
+        "responders": [
+          "R23"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 20502.770058267346,
+        "incident": "I209",
+        "priority": "Medium",
+        "slack": 1513.229941732654,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 970.0,
+        "release": 20449.0,
+        "deadline": 22016.0,
+        "backup_ready": 20584.019054838525,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 23430.0,
+        "incident": "I231",
+        "priority": "Low",
+        "slack": 1437.7903391082182,
+        "rare": [
+          "Evacuation",
+          "First aid"
+        ],
+        "occupation_seconds": 1263.2096608917818,
+        "release": 23430.0,
+        "deadline": 25411.0,
+        "backup_ready": 23522.7624296826,
+        "backup": "R5",
+        "selected": "strict",
+        "responders": [
+          "R25"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 23948.747683791404,
+        "incident": "I234",
+        "priority": "Low",
+        "slack": 1839.135088498413,
+        "rare": [
+          "Evacuation",
+          "First aid",
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1225.1172277101832,
+        "release": 23937.0,
+        "deadline": 26174.0,
+        "backup_ready": 23998.251172372515,
+        "backup": "R1",
+        "selected": "strict",
+        "responders": [
+          "R15"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 24446.0,
+        "incident": "I239",
+        "priority": "Medium",
+        "slack": 1385.72575228809,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1348.27424771191,
+        "release": 24446.0,
+        "deadline": 26056.0,
+        "backup_ready": 24453.7849786567,
+        "backup": "R17",
+        "selected": "strict",
+        "responders": [
+          "R16"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 2
+      },
+      {
+        "time": 26929.37347515531,
+        "incident": "I271",
+        "priority": "Medium",
+        "slack": 1265.6265248446907,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 618.0,
+        "release": 26826.0,
+        "deadline": 28195.0,
+        "backup_ready": 26984.260124957596,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R1"
+        ],
+        "urgent_followups": 2,
+        "missed_followups": 0
+      },
+      {
+        "time": 39770.94196538901,
+        "incident": "I384",
+        "priority": "Medium",
+        "slack": 1321.1041003795108,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1017.953934231482,
+        "release": 39693.0,
+        "deadline": 41318.0,
+        "backup_ready": 39820.84571288459,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R24"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": {
+      "target": {
+        "time": 1892.36677924878,
+        "incident": "I19",
+        "priority": "Low",
+        "slack": 1250.693197943755,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1512.940022807465,
+        "release": 1637.0,
+        "deadline": 3527.0,
+        "backup_ready": 1893.7120196244982,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R1"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 2
+      },
+      "target_on_time": true,
+      "changes": [],
+      "release_window_changes": [],
+      "normal_busy_at_window_end": 9,
+      "branch_busy_at_window_end": 9,
+      "delta_critical_on_time": 0,
+      "delta_high_on_time": 0,
+      "delta_on_time": 0,
+      "delta_reward": 0.0,
+      "delta_overtime_seconds": 0.0,
+      "validated": true
+    }
+  },
+  {
+    "scenario": "Part 2/Generated/Relocation/seed-521-training/Scenario4",
+    "offers": [
+      {
+        "time": 4749.045614623426,
+        "incident": "I33",
+        "priority": "Medium",
+        "slack": 1153.472211971096,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1498.4821734054776,
+        "release": 4672.0,
+        "deadline": 6234.0,
+        "backup_ready": 4859.496975466907,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 2
+      },
+      {
+        "time": 8454.0,
+        "incident": "I68",
+        "priority": "Low",
+        "slack": 1438.5084868805534,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1182.4915131194466,
+        "release": 8454.0,
+        "deadline": 10657.0,
+        "backup_ready": 8530.736261182448,
+        "backup": "R8",
+        "selected": "strict",
+        "responders": [
+          "R6"
+        ],
+        "urgent_followups": 3,
+        "missed_followups": 1
+      },
+      {
+        "time": 12261.758770254235,
+        "incident": "I117",
+        "priority": "Medium",
+        "slack": 771.6480094067811,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 836.5932203389839,
+        "release": 11861.0,
+        "deadline": 13098.0,
+        "backup_ready": 12302.200690886068,
+        "backup": "R14",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 1
+      },
+      {
+        "time": 15633.0,
+        "incident": "I149",
+        "priority": "Medium",
+        "slack": 1058.183988932693,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 1480.8160110673052,
+        "release": 15633.0,
+        "deadline": 17368.0,
+        "backup_ready": 15697.978799642218,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R24"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 24034.0,
+        "incident": "I222",
+        "priority": "Medium",
+        "slack": 710.30676600894,
+        "rare": [
+          "Evacuation",
+          "First aid",
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1608.69323399106,
+        "release": 24034.0,
+        "deadline": 25632.0,
+        "backup_ready": 24091.513028377398,
+        "backup": "R16",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 29524.0,
+        "incident": "I277",
+        "priority": "Low",
+        "slack": 2294.593795501143,
+        "rare": [
+          "Pumping operations"
+        ],
+        "occupation_seconds": 1646.4062044988568,
+        "release": 29524.0,
+        "deadline": 31923.0,
+        "backup_ready": 29616.00525695066,
+        "backup": "R18",
+        "selected": "strict",
+        "responders": [
+          "R13"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 30226.14706833669,
+        "incident": "I281",
+        "priority": "Medium",
+        "slack": 621.9895693082944,
+        "rare": [
+          "First aid",
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1296.8633623550159,
+        "release": 29847.0,
+        "deadline": 31032.0,
+        "backup_ready": 30298.75540011992,
+        "backup": "R3",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 30665.76920458734,
+        "incident": "I288",
+        "priority": "Medium",
+        "slack": 673.3374610972896,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1912.8933343153694,
+        "release": 30571.0,
+        "deadline": 32356.0,
+        "backup_ready": 30671.828540141807,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R1"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 31434.80523953979,
+        "incident": "I292",
+        "priority": "Low",
+        "slack": 1989.5585043577703,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1351.6362561024362,
+        "release": 31314.0,
+        "deadline": 33946.0,
+        "backup_ready": 31523.010430691706,
+        "backup": "R8",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 32400.0,
+        "incident": "I306",
+        "priority": "Low",
+        "slack": 1377.649585785708,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 2177.350414214292,
+        "release": 32280.0,
+        "deadline": 34427.0,
+        "backup_ready": 32469.0,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 7,
+        "missed_followups": 4
+      },
+      {
+        "time": 33311.239393309785,
+        "incident": "I327",
+        "priority": "Medium",
+        "slack": 635.6029698357888,
+        "rare": [
+          "Evacuation",
+          "Rescue"
+        ],
+        "occupation_seconds": 1710.1576368544265,
+        "release": 33141.0,
+        "deadline": 34559.0,
+        "backup_ready": 33324.15288460076,
+        "backup": "R10",
+        "selected": "strict",
+        "responders": [
+          "R17"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 3
+      },
+      {
+        "time": 33687.70155080976,
+        "incident": "I329",
+        "priority": "Medium",
+        "slack": 1140.5990297022945,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1066.6994194879444,
+        "release": 33331.0,
+        "deadline": 34989.0,
+        "backup_ready": 33715.65465370711,
+        "backup": "R3",
+        "selected": "strict",
+        "responders": [
+          "R9"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 1
+      },
+      {
+        "time": 34212.28863934582,
+        "incident": "I340",
+        "priority": "Low",
+        "slack": 1172.946083974617,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1296.7652766795654,
+        "release": 33597.0,
+        "deadline": 35625.0,
+        "backup_ready": 34329.5118166899,
+        "backup": "R13",
+        "selected": "strict",
+        "responders": [
+          "R5"
+        ],
+        "urgent_followups": 1,
+        "missed_followups": 0
+      },
+      {
+        "time": 34500.20597020985,
+        "incident": "I341",
+        "priority": "Low",
+        "slack": 1137.024740889843,
+        "rare": [
+          "Rescue"
+        ],
+        "occupation_seconds": 1861.7692889003083,
+        "release": 33664.0,
+        "deadline": 36322.0,
+        "backup_ready": 34577.35041421429,
+        "backup": "R20",
+        "selected": "strict",
+        "responders": [
+          "R14"
+        ],
+        "urgent_followups": 7,
+        "missed_followups": 1
+      },
+      {
+        "time": 34577.35041421429,
+        "incident": "I333",
+        "priority": "Low",
+        "slack": 844.3382680058348,
+        "rare": [
+          "Pumping operations",
+          "Rescue"
+        ],
+        "occupation_seconds": 1482.3113177798732,
+        "release": 33444.0,
+        "deadline": 35887.0,
+        "backup_ready": 34619.66998159559,
+        "backup": "R19",
+        "selected": "strict",
+        "responders": [
+          "R20"
+        ],
+        "urgent_followups": 5,
+        "missed_followups": 1
+      },
+      {
+        "time": 39270.0,
+        "incident": "I397",
+        "priority": "Low",
+        "slack": 973.9027361214467,
+        "rare": [
+          "First aid"
+        ],
+        "occupation_seconds": 1035.0972638785533,
+        "release": 39270.0,
+        "deadline": 40802.0,
+        "backup_ready": 39339.95234592911,
+        "backup": "R30",
+        "selected": "strict",
+        "responders": [
+          "R2"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 39644.0,
+        "incident": "I400",
+        "priority": "Medium",
+        "slack": 1281.1294188730099,
+        "rare": [
+          "Evacuation"
+        ],
+        "occupation_seconds": 979.8705811269901,
+        "release": 39644.0,
+        "deadline": 40991.0,
+        "backup_ready": 39693.56477918567,
+        "backup": "R25",
+        "selected": "strict",
+        "responders": [
+          "R23"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      },
+      {
+        "time": 40483.00905550146,
+        "incident": "I405",
+        "priority": "Medium",
+        "slack": 877.2531103282308,
+        "rare": [
+          "Traffic control"
+        ],
+        "occupation_seconds": 703.7378341703079,
+        "release": 40121.0,
+        "deadline": 41436.0,
+        "backup_ready": 40531.05403747741,
+        "backup": "R29",
+        "selected": "strict",
+        "responders": [
+          "R30"
+        ],
+        "urgent_followups": 0,
+        "missed_followups": 0
+      }
+    ],
+    "paired_branch": {
+      "target": {
+        "time": 4749.045614623426,
+        "incident": "I33",
+        "priority": "Medium",
+        "slack": 1153.472211971096,
+        "rare": [
+          "Medical emergency"
+        ],
+        "occupation_seconds": 1498.4821734054776,
+        "release": 4672.0,
+        "deadline": 6234.0,
+        "backup_ready": 4859.496975466907,
+        "backup": "R6",
+        "selected": "strict",
+        "responders": [
+          "R8"
+        ],
+        "urgent_followups": 4,
+        "missed_followups": 2
+      },
+      "target_on_time": true,
+      "changes": [
+        {
+          "incident": "I109",
+          "priority": "Medium",
+          "release": 11535.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I111",
+          "priority": "Medium",
+          "release": 11549.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I126",
+          "priority": "High",
+          "release": 12516.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I205",
+          "priority": "Medium",
+          "release": 22687.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I207",
+          "priority": "Critical",
+          "release": 22792.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I214",
+          "priority": "Medium",
+          "release": 23591.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I220",
+          "priority": "Low",
+          "release": 23904.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I238",
+          "priority": "Low",
+          "release": 25595.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I243",
+          "priority": "High",
+          "release": 26026.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I245",
+          "priority": "Medium",
+          "release": 26229.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I249",
+          "priority": "Medium",
+          "release": 26626.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I251",
+          "priority": "High",
+          "release": 26714.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I258",
+          "priority": "High",
+          "release": 27908.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I259",
+          "priority": "Medium",
+          "release": 27943.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I260",
+          "priority": "High",
+          "release": 28137.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I27",
+          "priority": "Low",
+          "release": 3884.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I271",
+          "priority": "Critical",
+          "release": 29336.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I276",
+          "priority": "Medium",
+          "release": 29471.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I279",
+          "priority": "Critical",
+          "release": 29594.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I280",
+          "priority": "Medium",
+          "release": 29703.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I297",
+          "priority": "Critical",
+          "release": 31650.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I299",
+          "priority": "Critical",
+          "release": 31769.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I30",
+          "priority": "Medium",
+          "release": 4358.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I301",
+          "priority": "Medium",
+          "release": 31887.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I307",
+          "priority": "Critical",
+          "release": 32289.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I31",
+          "priority": "Medium",
+          "release": 4405.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I314",
+          "priority": "Medium",
+          "release": 32657.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I324",
+          "priority": "High",
+          "release": 33042.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I325",
+          "priority": "Medium",
+          "release": 33088.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I327",
+          "priority": "Medium",
+          "release": 33141.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I331",
+          "priority": "Medium",
+          "release": 33396.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I335",
+          "priority": "High",
+          "release": 33496.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I337",
+          "priority": "Medium",
+          "release": 33522.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I342",
+          "priority": "Medium",
+          "release": 33692.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I343",
+          "priority": "Critical",
+          "release": 33753.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I345",
+          "priority": "Critical",
+          "release": 33781.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I351",
+          "priority": "Critical",
+          "release": 35052.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I361",
+          "priority": "High",
+          "release": 35576.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I379",
+          "priority": "Medium",
+          "release": 37383.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I407",
+          "priority": "Critical",
+          "release": 40177.0,
+          "before": "missed",
+          "after": "met"
+        },
+        {
+          "incident": "I412",
+          "priority": "High",
+          "release": 40513.0,
+          "before": "met",
+          "after": "missed"
+        },
+        {
+          "incident": "I97",
+          "priority": "Medium",
+          "release": 10425.0,
+          "before": "met",
+          "after": "missed"
+        }
+      ],
+      "release_window_changes": [],
+      "normal_busy_at_window_end": 14,
+      "branch_busy_at_window_end": 13,
+      "delta_critical_on_time": -4,
+      "delta_high_on_time": -1,
+      "delta_on_time": -6,
+      "delta_reward": -52.77213979859857,
+      "delta_overtime_seconds": -1640.5934500889307,
+      "validated": true
+    }
+  }
+]

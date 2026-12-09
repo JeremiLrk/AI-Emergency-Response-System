@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from math import fsum, hypot, isfinite
 
 from .coverage import PRIORITIES
-from .policy import FEATURE_NAMES, features
+from .policy import FEATURE_VERSION, feature_names, features
 from ...relocation import STAY
 
 
@@ -34,12 +34,16 @@ class Rewards:
 
 
 class LinearQ:
-    def __init__(self, *, alpha=0.003, gamma=1.0, weights=None):
-        if type(alpha) not in (int, float) or not isfinite(alpha) or alpha <= 0 or gamma != 1.0:
-            raise ValueError("Use positive finite alpha and gamma 1 for relocation")
+    def __init__(self, *, alpha=0.003, gamma=1.0, weights=None, feature_version=FEATURE_VERSION):
+        if type(alpha) not in (int, float) or not isfinite(alpha) or alpha <= 0:
+            raise ValueError("Use positive finite alpha for relocation")
+        if type(gamma) not in (int, float) or not 0 <= gamma <= 1:
+            raise ValueError("Use finite gamma between 0 and 1 for relocation")
         self.alpha, self.gamma = alpha, gamma
-        self.weights = (0.0,) * len(FEATURE_NAMES) if weights is None else tuple(weights)
-        if len(self.weights) != len(FEATURE_NAMES) or not all(isfinite(x) for x in self.weights):
+        self.feature_version = feature_version
+        self.feature_names = feature_names(feature_version)
+        self.weights = (0.0,) * len(self.feature_names) if weights is None else tuple(weights)
+        if len(self.weights) != len(self.feature_names) or not all(isfinite(x) for x in self.weights):
             raise ValueError("Weights must match the relocation feature schema")
 
     def value(self, vector):
@@ -116,7 +120,7 @@ class LearningDay:
             self.selections["forced_stay"] += 1
             return STAY
         vectors = features(snapshot, actions, self.coverage.options(snapshot, actions, ongoing),
-                           self.coverage.settings)
+                           self.coverage.settings, version=self.learner.feature_version)
         self._advance(vectors)
         action, reason = self.learner.select(vectors, self.epsilon, self.rng, exploration=self.exploration)
         self.selections[reason + ("_stay" if action is STAY else "_move")] += 1

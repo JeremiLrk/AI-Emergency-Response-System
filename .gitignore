@@ -22,3 +22,15 @@ __pycache__/
 /Part 2/results/relocation/reproductions/
 /Part 2/results/relocation/details/launcher-logs/
 /Part 2/results/relocation/details/**/plans/
+/Part 2/results/relocation/details/experiment7_spatial_demand_analysis/logs/
+/Part 2/results/relocation/details/experiment8_spatial_heuristic/logs/
+/Part 2/results/relocation/details/experiment9_bottleneck_analysis/logs/
+
+!/Part 2/results/allocation/
+/Part 2/results/allocation/.workflow.lock
+/Part 2/results/allocation/reproductions/
+/Part 2/results/allocation/held-out-runs/
+/Part 2/results/allocation/details/launcher-logs/
+/Part 2/results/allocation/details/logs/
+/Part 2/results/allocation/final-study/details/logs/
+/Part 2/results/allocation/generalization/logs/

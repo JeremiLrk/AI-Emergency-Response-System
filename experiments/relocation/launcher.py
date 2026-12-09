@@ -8,7 +8,7 @@ from experiments.late_admission.launcher import main
 
 if __name__ == "__main__":
     try:
-        environment = Path(os.getenv("RL_RELOCATION_VENV", PROJECT_ROOT / ".venv-relocation"))
+        environment = Path(os.getenv("RL_RELOCATION_VENV", PROJECT_ROOT / ".venv"))
         sys.exit(main(sys.argv[1:], workflow="experiments.relocation.workflow",
                       output=PART2_RESULTS / "relocation", environment=environment))
     except (OSError, RuntimeError) as error:

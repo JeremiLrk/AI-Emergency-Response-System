@@ -1,0 +1,6 @@
+representation,regions,usable_regions,empty_regions,sparse_regions_1_to_3_nodes,road_nodes,nodes_reached,nearest_staging_mean_seconds,nearest_staging_max_seconds,nearest_staging_within_300_count,worst_node
+district,6,6,0,0,150,150,131.4599775189942,294.99496700120835,150,N14
+grid_3x3,9,9,0,0,150,150,111.11821486795655,294.99496700120835,150,N14
+grid_5x5,25,25,0,0,150,150,69.24014409269365,243.4468407684667,150,N14
+grid_6x6,36,36,0,10,150,150,56.70067298395413,243.4468407684667,150,N14
+graph_6,6,6,0,0,150,150,131.4599775189942,294.99496700120835,150,N14

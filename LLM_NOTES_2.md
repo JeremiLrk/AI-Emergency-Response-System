@@ -1149,3 +1149,29 @@ Codex implemented explicit non-interruptible trip events, independent replay, se
 I approved “Change only the exploration sampling method.” Experiment 3 showed that both frozen checkpoints moved whenever they had a feasible option and preferred the longest feasible trip almost every time. The previous investigation found very few exploratory stays and no greedy stays in training. I approved a matched test that gives stay half of the existing exploration branch while keeping ordinary exploration available for Experiment 3.
 
 Codex implemented the choice as an option inside epsilon-greedy selection and added a single Experiment 4 launcher. The comparison reuses the archived scores and training logs, checks frozen plans when available and adds movement diagnostics. The Q update, rewards, features, day order and simulator remain the same. I will run the full experiment after reviewing the changes.
+
+## Relocation discount factor and action-dependent features
+
+The repository already multiplied the next feasible maximum Q-value by gamma once and used a zero terminal value. Codex enabled finite gamma in [0, 1] and kept epsilon-greedy selection and the same linear weight update. Experiment 5 reuses the saved balanced gamma-one control. I checked the actual Experiment 4 weights. In round two they give positive weights to move (3.165960), trip duration (2.551373) and scarce capacity (2.286402), with slightly negative weights for the two coverage gains. They differ from the ordinary pilot. The course PDFs were unavailable in the checked workspace, so the explanation follows the equations provided in the task.
+
+Experiment 6 compares the original ten features with thirteen features that activate a stay or move state block. The three move-specific coverage and travel values are shared with the existing calculation. It requires an explicitly chosen lower gamma and compatible Experiment 5 results. Both experiments retain the reward, feasibility rules, emergency simulator, and deterministic heuristic. Supporting diagnostics include named weights and illustrative rankings. Frozen outcomes, rather than TD errors alone, will determine whether either change is useful. Verification was limited to focused tests, archived artifacts and dry runs. No full experiment was run.
+
+### Relocation spatial investigation
+
+Codex inspected the generator, directed network, relocation feasibility, reward accounting and archived checkpoints, then implemented Experiment 7's development-only forecasts, maps and frozen observational audits. The analysis used existing training days plus independently seeded selection and confirmation days. Codex also wrote the explicitly gated Experiment 8 development launcher. Experiment 7 and its frozen audits were run. Experiment 8, new model training and held-out evaluation were left for separate review. Existing generator, simulator, learner and reward code were preserved by this work.
+
+### Relocation Experiment 9A
+
+Codex added a read-only audit of existing strict-CSP and non-interruptible relocation decisions. It checks missed calls against actual CSP candidates, offline travel-time bounds, directed-road movement and next-node diversion feasibility. The eight Experiment 8 development days were replayed with independent plan validation and checked against the archived outcome metrics. No learner was fitted, and the generator, simulator, allocator and validator were preserved.
+
+### Capability allocation
+
+Codex added the opt-in capability-allocation portfolio, fitted forecasts from training inputs, reused the course linear Q-learning update, and prepared reproducible development and separately gated held-out workflows. The original strict allocator establishes the incumbent. Candidate substitutions preserve its incident set and use existing valid teams. Codex ran the development opportunity audit and policy comparisons with independent plan replay. No held-out scenarios were used in development.
+
+### Final allocation learning study
+
+Codex added the isolated final allocation study, incremental checkpoints through 96 distinct days, two controlled reward variants, and opt-in bounded deferral with a simulator reconsideration event. It reused the existing linear Q-learning update, forecasts, team candidates and independent plan validator. Codex also ran paired training-day replays with one forced deferral for offline diagnosis. It preserved previous results and kept the reserved final evaluation outside all development runs.
+
+### Frozen generalization and workload robustness
+
+Codex added the isolated frozen allocation evaluator and reports, including 112 generalization and workload scenarios, a separately labeled reserved evaluation, and single-choice diagnostic replays. The work reused existing policies, reward, generator, simulator and independent validator. The checkpoint and fitting fingerprints were verified and the evaluation protocol was persisted before creating the new streams or opening the reserved data. No model was trained or tuned.

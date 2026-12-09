@@ -17,7 +17,8 @@ from experiments.late_admission.common import (
 DATA = PART2_GENERATED / "Relocation"
 OUTPUT = PART2_RESULTS / "relocation"
 NAMES = {1: "experiment1_demand_analysis", 2: "experiment2_heuristic_comparison",
-         3: "experiment3_rl_pilot", 4: "experiment4_balanced_exploration"}
+         3: "experiment3_rl_pilot", 4: "experiment4_balanced_exploration",
+         5: "experiment5_discount_factor", 6: "experiment6_feature_representation"}
 COHORTS = {
     "training": ((311, "training", 4), (521, "training", 4)),
     "development": ((617, "validation", 4),),
@@ -59,18 +60,19 @@ def code_fingerprints():
              core / "learning/late_admission/training.py",
              *Path(__file__).parent.glob("*.py"), PROJECT_ROOT / "requirements.txt"]
     sources = {portable_path(path): digest(path.read_bytes().replace(b"\r\n", b"\n")) for path in files}
-    current = signature(sources)
-    compatibility = read_json(Path(__file__).with_name("experiment3_compatibility.json"))
-    # Recognize the original pilot receipts only from the audited source revision.
-    if all(sources.get(path) == checksum for path, checksum in compatibility["after"].items()):
-        previous = dict(sources)
+    fingerprints = [signature(sources)]
+    # Apply audited source transitions newest first for historical receipt reuse.
+    for manifest in ("experiment4_compatibility.json", "experiment3_compatibility.json"):
+        compatibility = read_json(Path(__file__).with_name(manifest))
+        if not all(sources.get(path) == checksum for path, checksum in compatibility["after"].items()):
+            break
         for path, checksum in compatibility["before"].items():
             if checksum is None:
-                previous.pop(path)
+                sources.pop(path)
             else:
-                previous[path] = checksum
-        return current, signature(previous)
-    return (current,)
+                sources[path] = checksum
+        fingerprints.append(signature(sources))
+    return tuple(fingerprints)
 
 
 def run_key(number, cohorts, settings, threshold, code):
@@ -141,6 +143,9 @@ def demand_analysis(days, demand, settings, details):
 
 def execute(args, settings, root):
     number = args.number
+    if number in (5, 6):
+        from .controlled import run_controlled
+        return run_controlled(args, settings, root)
     if number == 4:
         from .balanced import run_balanced
         return run_balanced(args, settings, root)
@@ -227,9 +232,13 @@ def main():
     parser.add_argument("--max-seconds", type=float, default=300)
     parser.add_argument("--cooldown", type=float, default=900)
     parser.add_argument("--threshold", type=float, default=0.02)
+    parser.add_argument("--gamma", type=float, choices=(.95, .90, .50),
+                        help="Explicit lower gamma from completed Experiment 5 (Experiment 6 only)")
     args = parser.parse_args()
     if args.number is None:
-        parser.error("Choose relocation experiment 1, 2, 3 or 4")
+        parser.error("Choose relocation experiment 1–6")
+    if (args.number == 6) != (args.gamma is not None):
+        parser.error("Experiment 6 requires --gamma. Other experiments use their prescribed discounts.")
     try:
         settings = RelocationSettings(interval=args.interval, max_seconds=args.max_seconds, cooldown=args.cooldown)
         if not 1 <= args.workers <= (os.cpu_count() or 1) or not isfinite(args.threshold) or args.threshold < 0:
@@ -242,6 +251,11 @@ def main():
                 print("Training requires matching Experiment 2 results and --approve-training.")
             elif args.number == 4:
                 print("Requires compatible Experiment 3 artifacts. Changes only exploratory action sampling.")
+            elif args.number == 5:
+                print("Reuse Experiment 4 at gamma 1; fit version 1 at gamma 0.95, 0.90 and 0.50.")
+            elif args.number == 6:
+                print(f"Require completed Experiment 5; reuse version 1 at gamma 1 and {args.gamma:g}; "
+                      "fit version 2 at the same two discounts.")
             return
         if args.number == 3 and not args.approve_training:
             raise ValueError("Review Experiment 2, then explicitly pass --approve-training")

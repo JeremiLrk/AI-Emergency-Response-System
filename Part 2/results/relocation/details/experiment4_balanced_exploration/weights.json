@@ -1,0 +1,54 @@
+{
+  "ordinary": {
+    "1": {
+      "bias": 2.0493743916130183,
+      "day_progress": 1.0355863724577419,
+      "free_fraction": 0.5731927555698932,
+      "urgent_pending": 0.27578652913657387,
+      "current_critical_coverage": 0.6456826865060763,
+      "move": 1.8730977193564056,
+      "critical_coverage_change": -0.014026577510333763,
+      "overall_coverage_change": -0.02819088211420233,
+      "relocation_duration": 1.4913941888788182,
+      "move_when_capacity_scarce": 1.338482653110544
+    },
+    "2": {
+      "bias": 3.996138843404307,
+      "day_progress": 1.9065791556529388,
+      "free_fraction": 1.0924756944349923,
+      "urgent_pending": 0.5781848776044562,
+      "current_critical_coverage": 1.2051582291592124,
+      "move": 3.657794340803057,
+      "critical_coverage_change": -0.02965827019536473,
+      "overall_coverage_change": -0.04180527384612684,
+      "relocation_duration": 2.8664057628801527,
+      "move_when_capacity_scarce": 2.6363057989452168
+    }
+  },
+  "balanced": {
+    "1": {
+      "bias": 2.36649490638089,
+      "day_progress": 1.2267483101039223,
+      "free_fraction": 0.6680761689770882,
+      "urgent_pending": 0.3096395098476908,
+      "current_critical_coverage": 0.7445666905652631,
+      "move": 1.5800298721629407,
+      "critical_coverage_change": -0.011025259312098959,
+      "overall_coverage_change": -0.012909940765505388,
+      "relocation_duration": 1.2868022545900781,
+      "move_when_capacity_scarce": 1.1308136847872996
+    },
+    "2": {
+      "bias": 4.655258876661568,
+      "day_progress": 2.290620091633022,
+      "free_fraction": 1.3215429622636756,
+      "urgent_pending": 0.6036696928786773,
+      "current_critical_coverage": 1.4332688115107841,
+      "move": 3.165960052804976,
+      "critical_coverage_change": -0.01981915492227736,
+      "overall_coverage_change": -0.03352857937585695,
+      "relocation_duration": 2.551372503763762,
+      "move_when_capacity_scarce": 2.286402188331348
+    }
+  }
+}

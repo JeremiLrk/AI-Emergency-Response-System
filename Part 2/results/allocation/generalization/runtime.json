@@ -1,0 +1,7 @@
+{
+  "benchmark_seconds": 5.262753713999928,
+  "wall_seconds": 128.48912782000002,
+  "workers": 8,
+  "scenarios": 120,
+  "policies": 480
+}

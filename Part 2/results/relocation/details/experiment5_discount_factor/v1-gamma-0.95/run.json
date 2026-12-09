@@ -1,0 +1,9 @@
+{
+  "key": "5eca3f322fe8a92f0fb84e051ee7f7e600f19224c40b23fca7401371ecc56395",
+  "files": {
+    "models/experiment5_discount_factor-v1-gamma-0.95-round-1.json": "f3e2556af1a19512bfafd9834bf6ae0e979fdae558edc7cb0e9a811021f5fbb3",
+    "models/experiment5_discount_factor-v1-gamma-0.95-round-2.json": "6aef4c5b982f4506dceb1c062551dc9e6d163e41f3e148590d3e2e272573a988",
+    "details/experiment5_discount_factor/v1-gamma-0.95/history.json": "9aaca2ab3aa5aedfe9e73d4f61342db6cd94c1abeaa38f4d93a1b8a31c0a8201",
+    "details/experiment5_discount_factor/v1-gamma-0.95/selection.json": "c9bc218ea7e44e15cb00d0940b2ad42e544e472b9eec54e2d4ed8626eb5aa20d"
+  }
+}

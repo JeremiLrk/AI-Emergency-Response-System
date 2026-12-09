@@ -1,0 +1,9 @@
+{
+  "key": "1b5097e7f7b5faca13509048921747b37ed9deda0b93c72ae519db68ec602f34",
+  "files": {
+    "models/experiment6_feature_representation-v2-gamma-1.00-round-1.json": "c05106a952c7218b5231cc636af064f1ccc05c881a419d846e03261aad12b59f",
+    "models/experiment6_feature_representation-v2-gamma-1.00-round-2.json": "c4b46defc7b5252697d79687958251a30120b131e9d6f4d70224d405a7a9bdd9",
+    "details/experiment6_feature_representation/v2-gamma-1.00/history.json": "1cd6ca61c5b570f282e989766b8cb85400dbb8c9c836b6edfc263172978e395f",
+    "details/experiment6_feature_representation/v2-gamma-1.00/selection.json": "c9bc218ea7e44e15cb00d0940b2ad42e544e472b9eec54e2d4ed8626eb5aa20d"
+  }
+}
