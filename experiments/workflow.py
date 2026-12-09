@@ -12,6 +12,8 @@ from catalog import (GENERATED, HISTORY, MAIN, MATRIX, NAMES, OUTPUT, REWARDS, R
                      experiment_name)
 from common import digest, ensure_dataset, known_streams, main_days, overlap, read_json, save_csv, save_json
 
+from layout import organize_results
+
 STANDARD_DAYS = (42, 101, 202)
 REPLACEMENTS = (303, 404, 505, 606, 707, 808)
 FINAL_SCALE = 1.25
@@ -126,7 +128,7 @@ def final_days(model, output, logs):
             raise ValueError(f"Held-out stream has evidence of previous use: {collision}")
     selection = {"model": str(model), "sha256": digest(model.read_bytes()), "generator_seed": 73,
                  "evaluation_days": 8, "scales": [1.0, FINAL_SCALE]}
-    lock = OUTPUT / experiment_name(8) / "model-selection.json"
+    lock = OUTPUT / experiment_name(8) / "details" / "model-selection.json"
     if lock.exists():
         if read_json(lock)["sha256"] != selection["sha256"]:
             raise ValueError(f"A different model was already frozen for this held-out cohort. See {lock}")
@@ -141,17 +143,20 @@ def run_evaluation(number, args, data, counts, output, logs, workers):
     from evaluation import FIXED, Policy, compare, evaluation_report
     from fits import fit_path, verified_fit
 
+    details = output / "details"
     policies = [Policy(name) for name in FIXED]
     if number == 8:
         policies.append(Policy("learned_final", args.model))
-        days = final_days(args.model, output, logs)
+        days = final_days(args.model, details, logs)
     else:
         for fit in SEED_FITS:
             path = fit_path(fit)
             verified_fit(path, fit, data, counts)
             policies.append(Policy(f"learned_s{fit.seed}", path / "model.json"))
-        days = [day for day in data if day.split == "validation"] if number == 6 else generalization(logs, output)
-    evaluation_report(number, compare(days, policies, output, workers), output)
+        days = [day for day in data if day.split == "validation"] if number == 6 else generalization(logs, details)
+    evaluation_report(number, compare(days, policies, details, workers), details)
+    name = f"{experiment_name(number)}.csv"
+    (details / name).replace(output / name)
 
 
 def main():
@@ -173,6 +178,7 @@ def main():
     if args.dry_run:
         dry_plan(numbers, args, jobs, workers)
         return
+    organize_results(OUTPUT)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     reproduction = None
     if args.reproduce:
@@ -180,10 +186,10 @@ def main():
         dest.mkdir(parents=True, exist_ok=True)
         reproduction = Path(mkdtemp(prefix=f'{args.experiment}-{stamp}-', dir=dest))
     output = reproduction or OUTPUT
-    logs = output / "logs" / f"{args.experiment}-{stamp}-{os.getpid()}"
+    run_label = f"{args.experiment}-{stamp}-{os.getpid()}"
+    group = output / experiment_name(numbers[0]) if len(numbers) == 1 else output
+    logs = group / "details" / "logs" / run_label
     cache = Path(os.getenv("RL_VALIDATION_CACHE", GENERATED / "RL-Workflow-Preserve-Cache")).resolve()
-    for name, table in REWARDS.items():
-        save_json(logs.parent / "reward-configs" / f"{name}.json", table)
     data, counts = None, None
     if 8 not in numbers:
         from fits import scenario_counts
@@ -198,14 +204,18 @@ def main():
     training_rows = []
     for number in numbers:
         result = output / experiment_name(number)
+        logs = result / "details" / "logs" / run_label
         print(f"\n{experiment_name(number)}  |  logs {logs}", flush=True)
         if number in MATRIX:
+            for name, table in REWARDS.items():
+                save_json(logs.parent / "reward-configs" / f"{name}.json", table)
             training_rows.extend(run_fits(number, data, counts, result, reproduction, logs, jobs, workers,
                                           cache, args.summaries_only))
         else:
             run_evaluation(number, args, data, counts, result, logs, workers)
+        print(f"\nMAIN CSV  {result / (experiment_name(number) + '.csv')}\n", flush=True)
     if len(numbers) > 1:
-        save_csv(output / "training_summary.csv", training_rows)
+        save_csv(output / "details" / "training_summary.csv", training_rows)
 
 
 if __name__ == "__main__":

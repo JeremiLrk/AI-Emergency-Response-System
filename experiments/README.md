@@ -23,7 +23,7 @@ All paths below are relative to the repository root. Unless reproducing, the CSV
 | 7 · Check day-to-day consistency on 24 further validation days | `bash experiments/experiment7_generalization.sh` | `experiment7_generalization.csv` |
 | 8 · Evaluate one explicitly frozen model on held-out days at two demand scales | `bash experiments/experiment8_final_evaluation.sh --model "Part 2/results/rl-lab/reward-critical36-s57/model.json"` | `experiment8_final_evaluation.csv` |
 
-`bash experiments/run_all.sh` runs Experiments 1–7 and writes `Part 2/results/experiments/training_summary.csv` as a cumulative training index. Experiment 8 is a separate, explicit invocation. The example uses the primary seed-57 checkpoint selected on development validation.
+`bash experiments/run_all.sh` runs Experiments 1–7 and writes `Part 2/results/experiments/details/training_summary.csv` as a cumulative training index. Experiment 8 is a separate, explicit invocation. The example uses the primary seed-57 checkpoint selected on development validation.
 
 ## Historical configurations and reuse
 
@@ -67,7 +67,7 @@ The source brief is `Assignment2.pdf` in the archive stored at `d9dd209:Assignme
 
 ## Reports, logs and interpretation
 
-Each evaluation writes its aggregate CSV from the table above plus the following files in the same directory. Replace `N` with 6, 7 or 8.
+Each experiment directory contains one main CSV at the same path listed above. The launcher prints it as `MAIN CSV` when the experiment finishes. For Experiments 6–8, the main CSV includes incident totals, all priority outcomes, both common rewards, response times, overtime, responder workload and utilization. Supporting files live under the experiment's `details/` directory. Replace `N` with 6, 7 or 8 in the names below.
 
 | File | Contents |
 |---|---|
@@ -82,7 +82,7 @@ Each evaluation writes its aggregate CSV from the table above plus the following
 
 A response is timed from release until the required skills are present. On-time percentage uses all released incidents. Response means and nearest-rank P90 pool completed incidents; mean lateness uses late completions. Overtime and workload come from the independent replay. Utilization divides summed on-duty occupied time by summed scheduled time. Empty metrics are inapplicable or unavailable. The displayed Critical floor comparison on an evaluation split is descriptive and never selects a model. Summed per-policy wall time is different from elapsed time for a parallel experiment. Optional decision rows describe observed choices and associated commitments. Attribution of later improvements requires a counterfactual.
 
-The launcher writes timestamped terminal logs under `Part 2/results/experiments/logs/`, including setup, failures, and output locations. New fit and generation logs are also kept separately. Models, CSVs, selection records and provenance can be committed. Generated scenarios, validation caches, detailed raw evaluation exports and logs are ignored.
+The launcher writes timestamped terminal logs to `details/logs/`, including setup, failures, and output locations. Individual launches use the experiment's details folder. Shared launcher logs for `run_all.sh` and reproduction startup go under `Part 2/results/experiments/details/logs/`. Reproduction reports still live in their own reproduction directory. Older supporting files are moved into the same layout without rerunning simulations. Models, CSVs, selection records and provenance can be committed. Generated scenarios, validation caches, detailed raw evaluation exports and logs are ignored.
 
 ## Execution settings
 

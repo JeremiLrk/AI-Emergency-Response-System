@@ -56,7 +56,6 @@ def save_csv(path, rows, empty_columns=()):
         writer.writerows(rows)
 
     atomic_write(path, write)
-    print(f"CSV  {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}", flush=True)
 
 
 def log_command(args, log):

@@ -1122,3 +1122,7 @@ Codex inspected the saved training histories and checkpoints, the generator, the
 The new workflow verifies and reuses historical fits, reproduces them in isolated directories on request, and prepares familiar-day, additional validation, and explicitly held-out comparisons. The held-out stress condition raises the generator demand scale to 1.25 on paired day indices. The brief leaves the changed requirement in the oral defence to the assessors. The workflow retains the existing training, allocation, and simulation algorithms. Optional decision analysis records observed choices and work attributed to their additional assignments, with counterfactual effects left open.
 
 Verification used Bash syntax checks, Python compilation, dry runs, lightweight reporting tests, and CSV extraction and stream fingerprint checks against existing inputs and artifacts. No training, simulator experiments, policy evaluations, or benchmarks ran during this reorganization. The [experiment guide](experiments/README.md) documents commands, outputs and interpretation.
+
+## Simplified experiment outputs
+
+Each experiment keeps its main CSV at the existing path. Diagnostic reports, raw exports, and logs live under `details/`. Existing Experiment 6 results were reorganized without rerunning, with relative scenario paths and their checksums updated so the saved plans remain independently replayable.

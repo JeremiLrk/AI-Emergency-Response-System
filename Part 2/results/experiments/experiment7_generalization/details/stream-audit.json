@@ -1,0 +1,23 @@
+[
+  {
+    "requested_seed": 42,
+    "selected_seed": 42,
+    "split": "validation",
+    "days": 8,
+    "rejected": []
+  },
+  {
+    "requested_seed": 101,
+    "selected_seed": 101,
+    "split": "validation",
+    "days": 8,
+    "rejected": []
+  },
+  {
+    "requested_seed": 202,
+    "selected_seed": 202,
+    "split": "validation",
+    "days": 8,
+    "rejected": []
+  }
+]

@@ -25,10 +25,18 @@ launch_experiment() {
   done
 
   local work='Part 2/results/experiments'
-  mkdir -p "$work/logs"
+  mkdir -p "$work"
   exec 9>"$work/.workflow.lock"
   flock -n 9 || { echo 'An experiment workflow is already running in this checkout.' >&2; exit 1; }
-  local log="$work/logs/entry-${experiment}-$(date -u +%Y%m%dT%H%M%SZ)-$$.log"
+  local log_root="$work"
+  if [[ "$experiment" != all ]]; then
+    log_root="$work/$(basename -- "$0" .sh)"
+  fi
+  for arg in "${args[@]}"; do
+    if [[ "$arg" == --reproduce ]]; then log_root="$work"; fi
+  done
+  mkdir -p "$log_root/details/logs"
+  local log="$log_root/details/logs/entry-${experiment}-$(date -u +%Y%m%dT%H%M%SZ)-$$.log"
   local python='.venv/bin/python' want
   want="$(sed -n 's/^ortools==//p' requirements.txt)"
   {
