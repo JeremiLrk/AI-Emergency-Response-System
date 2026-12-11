@@ -32,6 +32,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 class OutputTests(unittest.TestCase):
     def test_all_three_scenarios_strict_late_and_three_traffic_policies(self):
+        """Check reports for all three supplied scenarios under both deadline modes and all traffic policies."""
         expected={(1,True):(6,6),(1,False):(7,5),(2,True):(11,11),
                   (2,False):(12,10),(3,True):(13,13),(3,False):(20,11)}
         for number in (1,2,3):
@@ -76,6 +77,7 @@ class OutputTests(unittest.TestCase):
                             self.assertIn(f"Critical incidents not handled: {expected_missing}", text)
 
     def test_export_start_is_departure_not_release_or_arrival(self):
+        """Check that export start is departure not release or arrival."""
         scenario,graph=fixture([incident(timestamp=1,deadline=100)])
         result=scripted(scenario,graph,{3:[("R","I")]})
         self.assertEqual(make_plan(result)[0]["time"],3)
@@ -86,6 +88,7 @@ class OutputTests(unittest.TestCase):
             self.assertEqual(files["validation"]["assignments"][0]["completion_time"],10)
 
     def test_unhandled_and_empty_stream_have_explicit_denominators(self):
+        """Keep the reported denominators meaningful when calls go unhandled or a day contains no releases."""
         for incidents in ([incident()],[]):
             scenario,graph=fixture(incidents)
             result=scripted(scenario,graph,{})
@@ -98,6 +101,7 @@ class OutputTests(unittest.TestCase):
                 self.assertIn("Reached on time: 0 of 1 (0.0%)" if incidents else "Reached on time: 0 of 0 (N/A (no incidents))",text)
 
     def test_tampered_timing_and_summary_refused_before_writing(self):
+        """Reject changed event times or summary totals before writing any plan files."""
         scenario,graph=fixture([incident()])
         result=scripted(scenario,graph,{0:[("R","I")]})
         assignment=result.assignments[0]
@@ -113,6 +117,7 @@ class OutputTests(unittest.TestCase):
                 self.assertFalse((Path(directory)/"statistics.txt").exists())
 
     def test_late_text_distinguishes_validity_and_deadline_compliance(self):
+        """Check that late text distinguishes validity and deadline compliance."""
         scenario,graph=fixture([incident(deadline=1)])
         result=scripted(scenario,graph,{0:[("R","I")]},strict_deadlines=False)
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
@@ -126,6 +131,7 @@ class OutputTests(unittest.TestCase):
 class OutputCLITests(unittest.TestCase):
     def test_explicit_default_outputs_stay_under_part1_and_separate_deadline_modes(self):
         # Redirect the Part 1 result root so the test never overwrites saved runs.
+        """Keep default Part 1 exports in their results directory and separate strict and allow-late files."""
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
             results = Path(directory)
             for mode, flags in (("strict", []), ("allow-late", ["--allow-late"])):
@@ -190,6 +196,7 @@ class OutputCLITests(unittest.TestCase):
                 self.assertIn("Please enter one of the listed choices.", stream.getvalue())
 
     def test_normal_and_comparison_outputs_match_stdout(self):
+        """Check that normal and comparison outputs match terminal output."""
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
             normal=self.call_cli(directory,"--routing-policy","bayesian","--block-threshold",".2")
             self.assertEqual(load_plan(Path(directory)/"plan.json"),[
@@ -205,6 +212,7 @@ class OutputCLITests(unittest.TestCase):
                 self.assertEqual(report["statistics"],compared["comparison"][allocator]["statistics"])
 
     def test_explicit_dot_output_directory_is_working_directory(self):
+        """An explicit output directory of '.' writes the exported files to the current working directory."""
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
             completed=subprocess.run([sys.executable,str(ROOT/"run.py"),str(ROOT/"Part 1/Scenarios/Scenario1"),
                 "--allocator","nearest","--output-dir","."],cwd=directory,capture_output=True,text=True,check=True)
@@ -214,6 +222,7 @@ class OutputCLITests(unittest.TestCase):
             self.assertTrue(data["output_files"]["validation"]["valid"])
 
     def test_standalone_validator_and_late_policy_exit_codes(self):
+        """The standalone validator returns the expected exit status for strict and explicitly late plans."""
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
             data=self.call_cli(directory,"--routing-policy","bayesian","--block-threshold",".2")
             command=[sys.executable,str(ROOT/"validate_plan.py"),str(ROOT/"Part 1/Scenarios/Scenario1"),
@@ -230,6 +239,7 @@ class OutputCLITests(unittest.TestCase):
             self.assertFalse(json.loads(invalid.stdout)["valid"])
 
     def test_route_only_diagnostic_does_not_write_artifacts(self):
+        """Check that route only diagnostic does not write artifacts."""
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
             subprocess.run([sys.executable,str(ROOT/"run.py"),str(ROOT/"Part 1/Scenarios/Scenario1"),
                 "--route","N1","N2"],cwd=directory,capture_output=True,text=True,check=True)
@@ -237,6 +247,7 @@ class OutputCLITests(unittest.TestCase):
             self.assertFalse((Path(directory)/"statistics.txt").exists())
 
     def test_scripted_late_export_requires_explicit_late_validation(self):
+        """Check that scripted late export requires explicit late validation."""
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
             script=Path(directory)/"script.json"
             script.write_text(json.dumps([{"time":100,"responder_id":"R2","incident_id":"I1"}]),encoding="utf-8")

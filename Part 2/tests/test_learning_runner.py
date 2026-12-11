@@ -19,6 +19,7 @@ from fixtures import fixture, incident
 
 class RunnerTests(unittest.TestCase):
     def test_static_city_reuse_accounts_for_changed_inputs(self):
+        """Check that static city reuse accounts for changed inputs."""
         first, _ = fixture([incident("first")])
         second = replace(first, directory=Path("Day2"), incidents=(incident("second", timestamp=10),))
         revised_roads = (replace(second.roads[0], distance=12), *second.roads[1:])
@@ -38,6 +39,7 @@ class RunnerTests(unittest.TestCase):
         self.assertIsNot(b._router(), a._router())
 
     def test_validation_replays_matching_actions_and_simulates_a_divergent_policy(self):
+        """Check that validation replays matching actions and simulates a divergent policy."""
         days = [self.late_day("Day1")]
         learner, rewards = LinearQ(), RewardTable()
         with frozen_evaluator(days, 1, checkpoints=True) as evaluate:
@@ -52,6 +54,7 @@ class RunnerTests(unittest.TestCase):
         self.assertGreater(changed[0]["reward"], baseline[0]["reward"])
 
     def test_parallel_frozen_days_match_serial_policy_and_day_order(self):
+        """Check that parallel frozen days match serial policy and day order."""
         days = [self.late_day("Day2"), self.late_day("Day1")]
         learner, rewards = LinearQ(), RewardTable()
         with frozen_evaluator(days, 2) as evaluate:
@@ -63,6 +66,7 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(parallel, serial)
 
     def test_persistent_preserve_cache_checks_configuration_and_replays_the_plan(self):
+        """Check that persistent preserve cache checks configuration and replays the plan."""
         days = [self.late_day("Day1")]
         learner, rewards = LinearQ(), RewardTable()
         with TemporaryDirectory() as work:
@@ -97,6 +101,7 @@ class RunnerTests(unittest.TestCase):
 
     def test_return_cannot_override_validation_critical_floor(self):
         # A high-reward checkpoint is ineligible if it loses a timely Critical.
+        """A higher reward cannot select a checkpoint below the validation threshold for timely Critical calls."""
         row = {"reward": 1000, "priority": {"Critical": {"on_time": 4}}, "unhandled": 1}
         self.assertIsNone(checkpoint_key([row], 5))
         self.assertEqual(checkpoint_key([row], 4), (1000, 4, -1))
@@ -106,6 +111,7 @@ class RunnerTests(unittest.TestCase):
 
     def test_manifest_rejects_a_day_in_more_than_one_split(self):
         # A repeated directory, even with a different spelling, leaks the day.
+        """Check that manifest rejects a day in more than one split."""
         with TemporaryDirectory() as work:
             root = Path(work)
             (root / "Day1").mkdir()
@@ -117,6 +123,7 @@ class RunnerTests(unittest.TestCase):
     def test_model_round_trip_and_feature_schema_validation(self):
         # Frozen loads must reproduce the exact weights, with a matching layout
         # and scaling, before scoring any dispatch.
+        """Reload saved weights in order and reject a model with incompatible features."""
         original = LinearQ(weights=tuple(i / 100 for i in range(len(FEATURE_NAMES))))
         with TemporaryDirectory() as work:
             path = Path(work) / "model.json"
@@ -137,6 +144,7 @@ class RunnerTests(unittest.TestCase):
     def test_primary_fallback_and_reward_best_checkpoint_are_saved_separately(self):
         # A trained checkpoint wins on reward but loses a timely Critical.
         # The primary fallback still uses zero weights even with optional optimism.
+        """Check that primary fallback and reward best checkpoint are saved separately."""
         def row(reward, critical):
             return {"reward": reward, "priority": {"Critical": {"on_time": critical}}, "unhandled": 1}
 

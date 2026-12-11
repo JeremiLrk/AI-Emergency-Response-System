@@ -50,6 +50,7 @@ class TeamGenerationTests(unittest.TestCase):
     def test_solo_and_specialist_teams_are_kept_with_distinct_responder_ids(self):
         # A faster solo responder does not eliminate a pair of specialists, and
         # two different responders with identical skills remain distinct choices.
+        """Check that solo and specialist teams are kept with distinct responder ids."""
         required = frozenset({"A", "B"})
         members = (member("solo", "AB"), member("a2", "A"), member("b", "B"), member("a1", "A"))
         actual = team_ids(minimal_teams(required, members))
@@ -58,6 +59,7 @@ class TeamGenerationTests(unittest.TestCase):
     def test_redundant_prefixes_and_repeated_branch_orders(self):
         # The same team of overlapping specialists can be found from different
         # branches. A redundant member must never survive into the output.
+        """Team enumeration drops redundant members and avoids duplicate teams from different search orders."""
         required = frozenset("ABC")
         members = tuple(member(str(i), skills) for i, skills in enumerate(("AB", "AC", "BC", "A", "ABC")))
         actual = team_ids(minimal_teams(required, members))
@@ -67,6 +69,7 @@ class TeamGenerationTests(unittest.TestCase):
     def test_random_small_skill_pools_match_the_exhaustive_oracle(self):
         # Seeded cases include missing skills, irrelevant skills, overlapping
         # contributors, no responders, and requirements up to four skills.
+        """Check that random small skill pools match the exhaustive reference implementation."""
         rng = random.Random(20261206)
         for trial in range(350):
             required = frozenset(rng.sample("ABCD", rng.randint(1, 4)))
@@ -80,6 +83,7 @@ class TeamGenerationTests(unittest.TestCase):
     def test_preview_timings_include_waiting_and_leave_inputs_unchanged(self):
         # The first member waits on scene. Response includes the ten seconds
         # before dispatch, while occupation starts when both members leave.
+        """Check that preview timings include waiting and leave inputs unchanged."""
         graph, _, _ = network([("A", "D", 3, 0), ("B", "D", 5, 0)])
         call = incident(location="D", timestamp=10, deadline=25, treatment=7,
                         capability="Rescue;First aid")
@@ -98,6 +102,7 @@ class TeamGenerationTests(unittest.TestCase):
 
     def test_impossible_skill_union_skips_routes(self):
         # Off-duty and busy specialists do not count toward the covered skills.
+        """Skip route searches when the responder pool cannot supply every required skill."""
         graph, _, _ = network([("A", "D", 3, 0)])
         call = incident(location="D", capability="First aid;Rescue")
         snapshot = decision([call], [responder_view("a", "A", "First aid"),
@@ -110,6 +115,7 @@ class TeamGenerationTests(unittest.TestCase):
     def test_late_and_unreachable_members_and_zero_travel(self):
         # A same-node responder arrives immediately. An unreachable specialist
         # is always excluded, while a reachable late one is allowed only in late mode.
+        """Exclude unreachable and late routes when required, and allow a responder already at the incident node."""
         graph, _, _ = network([("D", "X", 1, 0), ("B", "D", 6, 0)])
         call = incident(location="D", deadline=5, treatment=0, capability="First aid;Rescue")
         snapshot = decision([call], [responder_view("a", "D", "First aid"),
@@ -123,6 +129,7 @@ class TeamGenerationTests(unittest.TestCase):
     def test_ucs_reuses_directed_routes_across_responders_and_deadlines(self):
         # UCS is deadline-independent. Reuse its path, then check each incident
         # against its own absolute deadline so the tight one remains infeasible.
+        """Check that uniform-cost search reuses directed routes across responders and deadlines."""
         graph, _, _ = network([("A", "D", 5, 0)])
         calls = [incident("tight", "D", deadline=4), incident("open", "D", deadline=5)]
         snapshot = decision(calls, [responder_view("b", "A", "First aid"),
@@ -136,6 +143,7 @@ class TeamGenerationTests(unittest.TestCase):
     def test_hmm_team_routes_use_budget_specific_cache_keys(self):
         # Two calls share one budget and accept the cleaner detour. The tighter
         # call needs the fastest route. A different budget must trigger a new search.
+        """Check that HMM team routes use budget specific cached routes."""
         arcs = [("A", "B", 10, .9), ("B", "D", 10, .9), ("A", "C", 10, .1),
                 ("C", "D", 11, .1)]
         graph, _, router = network(arcs, policy="bounded", max_extra_fraction=.05)
@@ -157,6 +165,7 @@ class TeamGenerationTests(unittest.TestCase):
     def test_budget_rounding_falls_back_to_ucs_at_the_exact_deadline(self):
         # The remaining budget rounds to 1.0, but adding the slightly larger
         # route duration to now still rounds to the absolute deadline of 2.0.
+        """Check that budget rounding falls back to uniform-cost search at the exact deadline."""
         duration = nextafter(1.0, inf)
         graph, _, router = network([("A", "D", duration, .5)])
         call = incident(location="D", deadline=2, capability="First aid;Rescue")
@@ -171,6 +180,7 @@ class TeamGenerationTests(unittest.TestCase):
     def test_custom_callbacks_are_not_cached_and_unreleased_work_is_excluded(self):
         # A callback may be stateful, so preserve one call per relevant responder.
         # A future incident supplied by a direct caller must not get routed.
+        """Check that custom callbacks are not cached and unreleased work is excluded."""
         graph, _, _ = network([("A", "D", 2, 0)])
         calls = [incident("future", "D", timestamp=10), incident("released", "D")]
         snapshot = decision(calls, [responder_view("a", "A", "First aid"),

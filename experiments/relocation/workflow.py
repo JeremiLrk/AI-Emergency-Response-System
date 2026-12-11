@@ -62,7 +62,8 @@ def code_fingerprints():
     sources = {portable_path(path): digest(path.read_bytes().replace(b"\r\n", b"\n")) for path in files}
     fingerprints = [signature(sources)]
     # Apply audited source transitions newest first for historical receipt reuse.
-    for manifest in ("submission_compatibility.json", "experiment4_compatibility.json",
+    for manifest in ("learner_documentation_compatibility.json", "submission_compatibility.json",
+                     "experiment4_compatibility.json",
                      "experiment3_compatibility.json"):
         compatibility = read_json(Path(__file__).with_name(manifest))
         if not all(sources.get(path) == checksum for path, checksum in compatibility["after"].items()):

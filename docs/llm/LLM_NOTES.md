@@ -16,7 +16,7 @@ Throughout the project, I tried to understand each component before moving on to
 
 This document explains how I developed the design and how the discussions with the LLM influenced the final implementation.
 
-The technical details of the final system are explained in [DESIGN.md](DESIGN.md). The tests and their results are documented in [TESTING.md](TESTING.md).
+The technical details of the final system are explained in [DESIGN.md](../../Part%201/DESIGN.md). The tests and their results are documented in [TESTING.md](../../Part%201/TESTING.md).
 
 ---
 
@@ -78,7 +78,7 @@ The scenario files also clarified the units:
 
 I wanted the program to use these definitions consistently and reject invalid input rather than silently change the supplied data.
 
-The interpretation of the original scenario files is documented in [the scenario README](Scenarios/README.md).
+The interpretation of the original scenario files is documented in [the scenario README](../../Part%201/Scenarios/README.md).
 
 ### Building the system step by step
 
@@ -1161,7 +1161,7 @@ For example, comparing Forward filtering with all possible hidden-state sequence
 
 Similarly, comparing the allocation model with exhaustive enumeration on small examples makes it possible to check whether the constraints and objective produce the intended assignment.
 
-The detailed test cases and results are documented in [TESTING.md](TESTING.md).
+The detailed test cases and results are documented in [TESTING.md](../../Part%201/TESTING.md).
 
 ### What the tests establish
 

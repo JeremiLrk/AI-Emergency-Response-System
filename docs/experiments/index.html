@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assignment 2 · Experiment archive</title>
+  <link rel="stylesheet" href="overview.css">
+  <script defer src="archive-data.js"></script>
+  <script defer src="overview.js"></script>
+</head>
+<body>
+<a class="skip" href="#final">Skip to results</a>
+<aside>
+  <strong>Assignment 2</strong>
+  <nav aria-label="Experiment sections">
+    <a href="#final" aria-current="location">Selected allocation RL</a>
+    <a href="#demand">Generalization by demand</a>
+    <a href="#robustness">Additional robustness</a>
+    <a href="#history">Experiment history</a>
+    <a href="#tables">Browse saved CSVs</a>
+  </nav>
+</aside>
+<main>
+  <section id="final">
+    <h1>Emergency response experiments</h1>
+    <p class="intro">Strict CSP first decides which emergency calls can be handled on time. The learned policy can then choose a different team for one of those calls. The table below shows how this worked on the 64 days used in the main report.</p>
+    <h2><span id="normal-days"></span> normal-demand evaluation days</h2>
+    <p><span id="normal-incidents"></span> incidents across seeds 3407, 3433, 3461 and 3491. Critical, High and Total count incidents reached on time. Higher is better for these counts. Overtime measures how many hours responders worked past their scheduled shifts.</p>
+    <div id="primary" class="table-wrap"></div>
+    <p>Relative to strict CSP, RL reached <span id="normal-critical"></span> more Critical, <span id="normal-high"></span> more High and <span id="normal-total"></span> more incidents on time. Both fixed policies reached more High incidents on time than RL and used less overtime. All four methods were tested on the same days.</p>
+    <h2>Selected model</h2>
+    <p>The learner can keep the original <strong>strict</strong> assignments, choose a <strong>scarce</strong> option that leaves more responders with rare skills free, or choose a <strong>spatial</strong> option that keeps responders within reach of areas likely to get Critical calls. An alternative changes at most one team and can add up to 60 seconds to the response. Every call originally selected must still be reached on time. If two options give the same assignments, the learner sees them as one choice.</p>
+    <p>Training started with zero weights and used seeds 311, 521 and 1301, training indices 0–3 each. Seed 31 controlled the learner’s random choices. The learning rate (alpha) was 0.003, the future-reward discount (gamma) was 0.5, and the chance of trying a random action (epsilon) fell from 30% to 10% over the planned 96 days. The models saved after 12, 24, 48 and 96 days scored the same on the days used to choose a model. We kept the earliest one, which had made 248 weight updates, and used it on separate days.</p>
+    <p>Timely Critical, High, Medium and Low assignments earn 12, 4, 2 and 1 points. Emergency overtime costs 0.5 points per responder-hour. The shared scoring rule also charges one point per 600 seconds of relocation travel. This policy does no relocation. For each learning step, the model divides the points earned since its previous choice by 12. At the end of the day it counts no future reward.</p>
+    <h3>The ten things the learner measures</h3>
+    <p>The numbers f1–f10 match the report. The Python name appears below each feature label. An available responder is both free and on duty. For example, if only one available responder has Rescue, sending that person away can leave Rescue unavailable. Location also matters. If a district may get Critical calls needing both First aid and Rescue, the model checks whether both skills would still be available within five minutes by road.</p>
+    <div id="weights" class="table-wrap"></div>
+    <p>The first four inputs have the same value for every option at a given moment. They can change the scores, but they cannot change which option ranks first. See the <a href="../../experiments/README.md#retained-allocation-model">exact feature definitions, update equations and preprocessing</a>.</p>
+    <p><a href="../../Part%202/results/allocation/final-study/models/learned-shared-common-12.json">Saved checkpoint</a> · <a href="../../Part%202/results/allocation/final-study/details/inputs.json">Input manifest</a></p>
+    <p>From the repository root with the Python 3.12 environment set up, rebuild the checkpoint into a new directory. The command restores the original training inputs and checks that the rebuilt model matches the saved file byte for byte.</p>
+    <pre>.venv/bin/python -m experiments.allocation.reference reproduce --output "Part 2/Generated/RebuiltCheckpoint"</pre>
+  </section>
+  <section id="demand">
+    <h2>How the model did on quieter and busier days</h2>
+    <p>At each demand level, all four methods used the same incident days. The quieter and busier tests used four days per seed. The eight seed-73 days were tested separately with the saved model and are shown separately below.</p>
+    <div id="workloads"></div>
+    <h3>Difference between saved RL and strict CSP</h3>
+    <div id="generalization-delta" class="table-wrap"></div>
+    <p>At normal demand, RL met the study’s criteria, including keeping overtime within 5% of strict CSP. At 1.25 and 1.50 demand, RL reached fewer Critical calls on time. On the separate seed-73 days, RL reached more calls on time overall and used about 16% more overtime.</p>
+    <pre>bash experiments/allocation/run.sh --generalization --workers 4 --reproduce</pre>
+  </section>
+  <section id="robustness">
+    <h2>Tests of other training setups</h2>
+    <p>We tried changing the learner seed, generating different training days, mixing quieter and busier days, and adding inputs that describe how busy the system is. None of the new models met the criteria to replace the original when tested on fresh days.</p>
+    <div id="confirmation"></div>
+    <h3>Original RL compared with strict CSP on fresh days</h3>
+    <div id="robustness-delta" class="table-wrap"></div>
+    <p>Confirmation used seeds 4091, 4093, 4099 and 4111. At normal demand the original RL gained <span id="confirmation-critical"></span> timely Critical and <span id="confirmation-total"></span> timely calls overall against strict CSP with <span id="confirmation-overtime"></span> less overtime. These gains differ from those of the first evaluation. The CSV browser also shows the results used to choose models and how their scores changed during training.</p>
+    <pre>bash experiments/allocation/run.sh --robustness --workers 4 --reproduce</pre>
+    <p><a href="../../experiments/README.md#allocation-rl-seed-and-workload-optimization">Configuration, cohort roles and diagnostics</a> · <a href="../../Part%202/results/allocation/robustness/">Robustness archive</a></p>
+  </section>
+  <section id="history">
+    <h2>Experiment history</h2>
+    <p>Run commands from the repository root, using the shared Python 3.12 environment and Bash on Linux or Git Bash on Windows. The full frozen workload reports use Gnuplot for figures. Use new output directories when reproducing. Saved tables open without running any simulations.</p>
+    <details open>
+      <summary>Updating and checking the baseline</summary>
+      <p>Assignment 1 uses search to find routes, Bayesian estimates for road conditions, and an HMM for traffic. Assignment 2 allows teams with several skills, tracks whether responders are free and on duty separately, and introduces calls throughout the day. A separate validator checks the saved plans.</p>
+      <p><a href="../../Part%201/TESTING.md">Assignment 1 testing and results</a> · <a href="../../README.md#run-assignment-2-from-the-command-line">Generate a day, run the adapted baseline and validate its plan</a></p>
+    </details>
+    <details>
+      <summary>Late admission · Experiments 1–8 and initialization</summary>
+      <p>Experiments 1–5 varied training diversity, exploration, alpha, Critical rewards and learner seeds on seed 137. Experiments 6–7 compared the learned policies with strict CSP, allow-late CSP and fixed late-admission actions on familiar and additional days. RL handled more calls but reduced Critical timeliness and increased overtime on the additional days.</p>
+      <ol>
+        <li><strong>Training data.</strong> Compared 16 × 4, 32 × 2, 64 × 1 and 96 × 1 days × training rounds. Only the preserve policy met the selection criteria.</li>
+        <li><strong>Exploration.</strong> Compared four schedules on 32 days × 2 rounds. The 0.50 → 0.05 schedule supplied the strongest original-reward trained checkpoint for later comparisons.</li>
+        <li><strong>Learning rate.</strong> Compared 0.003, 0.001 and 0.0005. In evaluation, the smaller learning rates produced the same decisions as preserve.</li>
+        <li><strong>Critical reward.</strong> Varied the timely Critical reward from 12 to 24 and 36. The 36-point run produced an eligible trained checkpoint.</li>
+        <li><strong>Learner randomness.</strong> Compared seeds 31, 57 and 83 with the 36-point reward. Seed 57 produced the strongest selected validation result.</li>
+        <li><strong>Fixed references.</strong> Evaluated all eight fixed and frozen policies on the four familiar validation days.</li>
+        <li><strong>Generalization.</strong> Repeated the comparison on eight validation days each from 42, 101 and 202. The strongest familiar model lost timely Critical responses against strict CSP.</li>
+        <li><strong>Separate evaluation launcher.</strong> Requires an explicit model and unused evaluation seed.</li>
+      </ol>
+      <p>The earlier initialization comparison varied zero and optimistic starts with matched learner seeds and incident days. Experiment 8 is a launcher for a new evaluation. No completed trial is archived for it. Seed 73 at normal demand was evaluated by the allocation study and is blocked by the overlap check.</p>
+      <p><a href="../../experiments/README.md#late-admission-reinforcement-learning-experiments">Commands and CSVs for Experiments 1–7</a> · <a href="../../experiments/README.md#recorded-settings-and-cohorts">Parameters and exact cohorts</a> · <a href="../../experiments/README.md#development-tools-and-split-separation">Initialization and Experiment 8 requirements</a></p>
+    </details>
+    <details>
+      <summary>Proactive relocation · Experiments 1–6</summary>
+      <p>Training-only demand analysis informed staging. The rule based on coverage moved responders far less often than the fixed staging policy. The original learner, balanced exploration, lower discounts and stay/move feature blocks all produced excessive moves. The tested lower discount in the archived feature comparison was 0.50.</p>
+      <ol>
+        <li><strong>Demand analysis.</strong> Counted capability patterns in eight training days and checked staging locations. Run the command in the guide to regenerate this analysis. The initial standalone CSV is absent from the archive.</li>
+        <li><strong>Heuristic comparison.</strong> Compared strict, static staging and a coverage-based heuristic on four development days.</li>
+        <li><strong>Initial learner.</strong> Trained ten features for two rounds. The saved model chose to move a responder at 571 of 576 decision times.</li>
+        <li><strong>Balanced exploration.</strong> Gave staying an even chance during exploration. Frozen decisions still moved excessively.</li>
+        <li><strong>Discount factor.</strong> Tried 1.00, 0.95, 0.90 and 0.50. Lower discounts reduced the error in the learning updates, but the saved models still made too many moves.</li>
+        <li><strong>Feature representation.</strong> Compared 10 and 13 features at matched discounts of 1.00 and 0.50. Giving the model separate inputs for moving and staying still led to too much travel.</li>
+      </ol>
+      <p>The two-round fits used eight training days from seeds 311 and 521. Seed 617 supplied four heuristic development days, and seeds 719 and 823 supplied eight separate checkpoint validation days. The pilot requires explicit training approval. The later launchers verify their archived prerequisites.</p>
+      <p><a href="../../experiments/README.md#proactive-responder-relocation">All six commands, settings and reproduction prerequisites</a> · <a href="../../experiments/README.md#relocation-experiments-5-and-6">Discount and feature comparison</a></p>
+    </details>
+    <details>
+      <summary>Spatial forecasts, relocation and bottlenecks · Experiments 7–9A</summary>
+      <p>Across 40 development days, district forecasts from recent releases plus historical demand outperformed static forecasts. Finer grids improved some road-accessibility measures. Spatial relocation failed to improve on strict CSP overall on eight development days. Responders were often too far away, already busy, or both. In the recorded cases, redirecting a responder who was already relocating would not have provided a full team on time for any previously missed call.</p>
+      <p>Forecast fitting used seeds 311, 521, 1301 and 1423. Selection used 1511 and 1619. Confirmation used 1741 and 1861. The spatial heuristic and bottleneck studies used validation seeds 1993 and 2081. Interruption was assessed offline and the operational comparison was deferred.</p>
+      <p><a href="../../Part%202/results/relocation/details/experiment7_spatial_demand_analysis/figures/recent-demand.svg">Archived recent-demand maps</a> · <a href="../../Part%202/results/relocation/details/experiment7_spatial_demand_analysis/analysis-manifest.json">Forecast input manifest</a></p>
+      <p><a href="../../experiments/README.md#relocation-experiment-7--spatial-demand-analysis">Forecast splits, commands and figures</a> · <a href="../../experiments/README.md#relocation-experiment-8--spatial-heuristic-completed">Spatial relocation comparison</a> · <a href="../../experiments/README.md#relocation-experiment-9a--operational-bottlenecks">Bottleneck and interruption analysis</a></p>
+    </details>
+    <details>
+      <summary>Capability-preserving allocation and final model selection</summary>
+      <p>Fixed scarcity and spatial scarcity proposed timely alternative teams. The model with separate weights made the same decisions as strict CSP. The model with shared weights sometimes chose different teams, with mixed results across groups of test days. The final study extended the same training sequence to 96 days, tested reward variants and evaluated selective deferral. Training for more days did not improve the scores used to choose the saved model.</p>
+      <p><a href="../../experiments/README.md#capability-allocation">Audit, commands, dataset roles and policy variants</a> · <a href="../../experiments/README.md#final-allocation-learning-study">Learning curve, deferral, selection and independent confirmation</a></p>
+    </details>
+    <details>
+      <summary>Frozen generalization and robustness</summary>
+      <p>The saved model helped on normal-demand days overall. It was less reliable on busier days, and overtime sometimes increased. The later training experiments did not find a better replacement.</p>
+      <p><a href="#demand">Generalization tables and command</a> · <a href="#robustness">Robustness confirmation tables and command</a> · <a href="../../experiments/README.md#frozen-generalization-and-workload-robustness">Generation, provenance and paired comparisons</a></p>
+    </details>
+  </section>
+  <section id="tables">
+    <h2>Saved CSV tables</h2>
+    <p>Choose an experiment family, then a table. All 68 saved Part 2 result tables are available here. Each table keeps the original units and links to the source file. In a difference table, a positive number means the named method’s value went up. More calls reached on time is better. More overtime means responders worked longer beyond their shifts.</p>
+    <noscript>Enable JavaScript to view the tables, or open the source CSVs from the <a href="../../experiments/README.md">experiment guide</a>.</noscript>
+    <div class="controls">
+      <label>Experiment family <select id="family"><option value="allocation">Allocation</option><option value="late_admission">Late admission</option><option value="relocation">Relocation</option></select></label>
+      <label>Saved table <select id="dataset"></select></label>
+    </div>
+    <p><a id="original">Open the original CSV</a></p>
+    <div id="csv" class="table-wrap" tabindex="0" aria-label="Selected CSV table"></div>
+    <div class="controls pagination">
+      <button id="prev" type="button">Previous</button>
+      <span id="range" aria-live="polite"></span>
+      <button id="next" type="button">Next</button>
+    </div>
+  </section>
+  <footer><a href="../../README.md">Repository README</a> · <a href="../../experiments/README.md">Full experiment guide</a> · <a href="../llm/LLM_NOTES_2.md">LLM disclosure</a></footer>
+</main>
+</body>
+</html>

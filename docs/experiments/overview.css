@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.55 system-ui, sans-serif;
+  color: #17272b;
+  background: #f9faf7;
+}
+body { margin: 0; display: grid; grid-template-columns: 215px minmax(0, 960px); }
+aside { padding: 2rem 1.25rem; background: #edf2eb; }
+aside strong { display: block; margin-bottom: 1.25rem; }
+nav { display: grid; position: sticky; top: 1.25rem; gap: .75rem; }
+main { padding: 2.5rem clamp(1rem, 5vw, 4rem); min-width: 0; }
+a { color: #135c4f; text-underline-offset: .18em; }
+a:hover { color: #0b342d; }
+:focus-visible { outline: 3px solid #096b59; outline-offset: 3px; }
+.skip { position: absolute; transform: translateY(-150%); padding: .5rem; background: white; }
+.skip:focus { transform: none; }
+h1, h2, h3 { line-height: 1.2; margin: 1.6em 0 .45em; }
+h1 { margin-top: 0; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.03em; }
+p { max-width: 74ch; }
+.intro { font-size: 1.15rem; }
+section + section { margin-top: 3.5rem; padding-top: .25rem; border-top: 1px solid #bccbc5; }
+.table-wrap { overflow: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; background: white; }
+th, td { padding: .45rem .7rem; border-bottom: 1px solid #d5ded8; text-align: left; }
+th { background: #e3ede6; white-space: nowrap; }
+td.number, th.number { text-align: right; white-space: nowrap; }
+tr.selected td { background: #edf5ee; font-weight: 650; }
+pre { padding: .7rem; background: #edf2eb; white-space: pre-wrap; overflow-wrap: anywhere; }
+details { border-bottom: 1px solid #d5ded8; padding: .75rem 0; }
+summary { cursor: pointer; font-weight: 650; }
+.controls { display: flex; gap: .75rem; align-items: end; flex-wrap: wrap; }
+.controls label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; max-width: 100%; }
+select, button { font: inherit; max-width: 100%; padding: .3rem .55rem; }
+.pagination { align-items: center; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #bccbc5; }
+@media (max-width: 720px) {
+  body { display: block; }
+  aside { padding: 1rem; }
+  nav { display: flex; flex-wrap: wrap; position: static; }
+  main { padding-top: 1.25rem; }
+}
+h2 { font-size: 1.65rem; }
+h3 { font-size: 1.25rem; }
+nav a[aria-current] { font-weight: 700; }
+li + li { margin-top: .35rem; }

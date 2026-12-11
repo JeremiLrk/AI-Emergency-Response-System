@@ -14,6 +14,7 @@ from test_team_generation import decision, responder_view
 class LearningInterfaceTests(unittest.TestCase):
     def test_mask_is_read_only_and_removes_duplicate_batches(self):
         # A single compatible late team makes accept an alias of accept-one.
+        """Reading the allowed actions leaves the state unchanged and removes actions that produce the same assignments."""
         graph, _, _ = network([("A", "B", 5, 0)])
         snapshot = decision([incident(deadline=2)], [responder_view("R", "A", "First aid")],
                             strict=False)
@@ -33,6 +34,7 @@ class LearningInterfaceTests(unittest.TestCase):
     def test_same_time_completions_follow_the_decisions_that_caused_them(self):
         # Both zero-duration Critical calls complete at time zero with the same
         # responder. A later unrouteable call causes no chooser call or reward.
+        """Check that same-time completions follow the decisions that caused them."""
         events = []
         calls = [replace(incident(name, "A", deadline=0, treatment=0), priority="Critical")
                  for name in ("one", "two")]
@@ -64,6 +66,7 @@ class LearningInterfaceTests(unittest.TestCase):
     def test_optional_zero_budget_keeps_anchor_and_selective_action(self):
         # A zero optional allowance must never erase the independently ranked
         # single late team or make the full action available without an incumbent.
+        """A zero optional work budget keeps the strict anchor and the supported selective action."""
         graph, _, _ = network([("A", "B", 5, 0)])
         snapshot = decision([incident(deadline=2)], [responder_view("R", "A", "First aid")],
                             strict=False)

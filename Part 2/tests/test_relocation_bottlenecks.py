@@ -15,6 +15,7 @@ from experiments.relocation.spatial.heuristic_workflow import evaluation
 
 class BottleneckTests(unittest.TestCase):
     def test_next_node_uses_directed_road_costs_and_exact_boundaries(self):
+        """Check that next node uses directed road costs and exact boundaries."""
         edges = {"N1": [SimpleNamespace(target="N2", road_id="12", seconds=40)],
                  "N2": [SimpleNamespace(target="N3", road_id="23", seconds=50)],
                  "N3": [SimpleNamespace(target="N4", road_id="34", seconds=30)],
@@ -29,6 +30,7 @@ class BottleneckTests(unittest.TestCase):
         self.assertEqual(diversion_point(move, steps, 1170), ("N5", 1180))
 
     def test_complete_team_requires_every_skill(self):
+        """Check that complete team requires every skill."""
         incident = SimpleNamespace(required_capabilities={"Medical emergency", "Rescue"})
         medical = SimpleNamespace(capabilities={"Medical emergency"}, arrival=6)
         rescue = SimpleNamespace(capabilities={"Rescue"}, arrival=10)
@@ -39,6 +41,7 @@ class BottleneckTests(unittest.TestCase):
         self.assertEqual(max(missing.values()), inf)
 
     def test_strict_trace_reproduces_validated_generated_day(self):
+        """Check that strict trace reproduces validated generated day."""
         with TemporaryDirectory() as root:
             training, validation = Path(root) / "training", Path(root) / "validation"
             generator.write_scenario(training, seed=311, demand_scale=0.1)

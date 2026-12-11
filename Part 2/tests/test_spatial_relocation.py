@@ -28,6 +28,7 @@ class SpatialTests(unittest.TestCase):
         self.regions = partition("toy", (0, 1), {"A": 0, "B": 0, "C": 1}, self.times)
 
     def test_grid_edges_empty_cells_and_staging(self):
+        """Assign boundary nodes to cells consistently, allow empty cells, and stage only at road nodes."""
         region = grid(self.nodes, 3, self.times)
         self.assertEqual(region.assignment, {"A": (0, 0), "B": (1, 1), "C": (2, 2)})
         self.assertEqual(len(region.members), 9)
@@ -39,6 +40,7 @@ class SpatialTests(unittest.TestCase):
             grid_index(10, 0, 9, 3)
 
     def test_directed_access_and_available_distinct_supply(self):
+        """Measure accessibility by directed routes and count each available responder once."""
         self.assertEqual(self.times.seconds("A", "C"), 160)
         self.assertEqual(self.times.seconds("C", "A"), float("inf"))
         workers = [Record(can_dispatch=True, location="A", capabilities={"Rescue", "Medical emergency"}),
@@ -50,6 +52,7 @@ class SpatialTests(unittest.TestCase):
         self.assertFalse(immediate_supply(workers, "C", self.times, 159, ("Rescue",))["complete_coverage"])
 
     def test_recent_window_priority_capability_and_unreleased_fields(self):
+        """Filter recent released calls by time, priority and capability without reading future calls."""
         class Future:
             timestamp = 101
 
@@ -64,6 +67,7 @@ class SpatialTests(unittest.TestCase):
         np.testing.assert_allclose(weights, [[.75, .25], [7/12, 5/12]])
 
     def test_offline_future_changes_targets_without_changing_past_counts(self):
+        """Changing future calls affects offline forecast targets while leaving observed demand counts unchanged."""
         labels = ("all", "critical")
         history = history_model([[incident(3500)]], self.regions, labels)
         recent = [incident(3500)]
@@ -78,6 +82,7 @@ class SpatialTests(unittest.TestCase):
         self.assertAlmostEqual(float(np.sum(capture_weights(np.array([.5, .5]), sizes) * sizes)), .6)
 
     def test_evaluation_validates_all_policies_on_generated_inputs(self):
+        """Check that evaluation validates all policies on generated inputs."""
         with TemporaryDirectory() as root:
             training = Path(root) / "training"
             validation = Path(root) / "validation"

@@ -33,6 +33,7 @@ class TeamExecutionTests(unittest.TestCase):
     def test_waiting_member_stays_occupied_and_both_release_at_full_completion(self):
         # The aid member arrives early, misses the chance to take a second call,
         # goes off duty while waiting, then starts the next shift at the scene.
+        """Check that waiting member stays occupied and both release at full completion."""
         calls = [team_call(deadline=7, treatment=3),
                  incident("overlap", "C", timestamp=4, deadline=4),
                  incident("followup", "C", timestamp=11, deadline=12, treatment=0)]
@@ -73,6 +74,7 @@ class TeamExecutionTests(unittest.TestCase):
     def test_late_team_finishes_and_statistics_count_incidents_not_members(self):
         # The first member arriving on time does not make the team on time.
         # The expired team remains committed, and the next call waits for completion.
+        """Check that late team finishes and statistics count incidents not members."""
         calls = [team_call(deadline=5, treatment=3),
                  incident("ontime", "C", timestamp=8, deadline=11, treatment=0),
                  incident("unhandled", "C", deadline=6, capability="Security")]
@@ -90,6 +92,7 @@ class TeamExecutionTests(unittest.TestCase):
     def test_strict_team_rejection_leaves_no_partial_dispatch(self):
         # One specialist can arrive before the deadline, but the complete
         # team cannot. Nobody may be sent on the strict plan.
+        """Check that strict team rejection leaves no partial dispatch."""
         scenario, graph = team_fixture([team_call(deadline=5)])
         result = simulate_teams(scenario, graph)
         self.assertEqual(result.assignments, ())
@@ -99,6 +102,7 @@ class TeamExecutionTests(unittest.TestCase):
     def test_zero_duration_teams_can_reuse_members_after_same_time_completion(self):
         # Equal departure timestamps are legal when the first zero-duration
         # team finishes before the second dispatch at that same timestamp.
+        """Check that zero duration teams can reuse members after same-time completion."""
         calls = [replace(team_call("first", deadline=0, treatment=0), priority="Critical"),
                  team_call("second", deadline=0, treatment=0)]
         scenario, graph = team_fixture(calls, at_scene=True)
@@ -118,6 +122,7 @@ class TeamExecutionTests(unittest.TestCase):
     def test_conflicting_same_time_batch_changes_no_state(self):
         # Both zero-duration teams would be feasible sequentially, but they
         # cannot reserve the same responders in one allocator result.
+        """Check that conflicting same-time batch changes no state."""
         class ConflictingAllocator(CspTeamAllocator):
             def solve(self, snapshot, candidates, *, decision_scope=None):
                 result = super().solve(snapshot, candidates, decision_scope=decision_scope)
@@ -138,6 +143,7 @@ class TeamExecutionTests(unittest.TestCase):
     def test_malformed_second_team_does_not_commit_a_valid_first_team(self):
         # A corrupt selection in an otherwise compatible batch must leave even
         # the valid first assignment uncommitted.
+        """Check that malformed second team does not commit a valid first team."""
         class CorruptAllocator(CspTeamAllocator):
             def solve(self, snapshot, candidates, *, decision_scope=None):
                 result = super().solve(snapshot, candidates, decision_scope=decision_scope)
@@ -157,6 +163,7 @@ class TeamExecutionTests(unittest.TestCase):
     def test_old_result_cannot_commit_during_a_new_decision_at_the_same_time(self):
         # A zero-duration completion opens a new decision at time zero. Even
         # if a callback returns an old result, the current scope rejects it.
+        """Check that old result cannot commit during a new decision at the same-time."""
         class StaleAllocator(CspTeamAllocator):
             old_result = None
 
@@ -180,6 +187,7 @@ class TeamExecutionTests(unittest.TestCase):
     def test_live_prepared_batch_expires_and_cannot_be_solved_again(self):
         # Preparation is reusable inside its decision only. A captured object
         # cannot be optimized again after the engine has committed and advanced.
+        """A prepared allocation from a past decision cannot be solved again after that decision closes."""
         class CapturingAllocator(CspTeamAllocator):
             def solve(self, snapshot, candidates, *, decision_scope=None):
                 self.prepared = self.prepare(snapshot, candidates, decision_scope=decision_scope)
@@ -194,6 +202,7 @@ class TeamExecutionTests(unittest.TestCase):
     def test_deterministic_budget_is_shared_across_phases(self):
         # Once the first two proven phases spend the work allowance, the
         # response phase is reported as interrupted and the incumbent survives.
+        """Every solver phase draws from the same deterministic work allowance."""
         snapshot, candidates = contested_decision()
         allocator = CspTeamAllocator(deterministic_work_limit=1)
         first = FakeSolver(allocator.cp, selected=False)
@@ -211,6 +220,7 @@ class TeamExecutionTests(unittest.TestCase):
     def test_same_config_replays_after_an_independent_day(self):
         # Repeated episodes reset positions, commitments, and decision scopes.
         # Solver wall times may differ, so compare modeled execution results.
+        """The same simulator configuration reproduces its results after running a different day."""
         scenario, graph = team_fixture([team_call("one"), incident("two", "C", timestamp=3)])
         first = simulate_teams(scenario, graph)
         simulate_teams(replace(scenario, incidents=()), graph)

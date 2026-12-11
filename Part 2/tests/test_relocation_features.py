@@ -18,6 +18,7 @@ ARCHIVE = PART2_RESULTS / "relocation" / "models"
 
 class RelocationFeatureTests(unittest.TestCase):
     def test_discount_and_terminal_update(self):
+        """Compare the discounted and terminal Q updates with hand-calculated targets."""
         for gamma, expected in ((1.0, .9), (.95, .88), (0., .5)):
             with self.subTest(gamma=gamma):
                 vector = (1.,) + (0.,) * 9
@@ -29,11 +30,13 @@ class RelocationFeatureTests(unittest.TestCase):
         self.assertAlmostEqual(learner.update(vector, .7, {}), .5)
 
     def test_invalid_gammas(self):
+        """Reject discounts outside the supported finite range from zero to one."""
         for gamma in (True, "1", -.01, 1.01, float("nan"), float("inf")):
             with self.subTest(gamma=gamma), self.assertRaises(ValueError):
                 LinearQ(gamma=gamma)
 
     def test_feature_order_and_blocks(self):
+        """Check that the 13-feature representation places stay and move values in the documented order."""
         state = (1., .5, .4, .2, .6)
         changes = (.1, .05, .5)
         self.assertEqual(ACTION_FEATURE_NAMES, (
@@ -55,6 +58,7 @@ class RelocationFeatureTests(unittest.TestCase):
         self.assertEqual(q.weights[5], .3)
 
     def test_candidate_features_and_frozen_episode(self):
+        """Different relocation candidates have the expected features, and a frozen episode keeps its weights."""
         a, b = ("R1", "N33"), ("R1", "N52")
         actions = {STAY: None, a: SimpleNamespace(route=SimpleNamespace(seconds=150)),
                    b: SimpleNamespace(route=SimpleNamespace(seconds=75))}
@@ -76,6 +80,7 @@ class RelocationFeatureTests(unittest.TestCase):
         self.assertEqual(day.updates, 0)
 
     def test_checkpoint_round_trip_and_legacy_default(self):
+        """Preserve the versioned feature schema and load the default version for a historical checkpoint."""
         old = json.loads((ARCHIVE / "round-1.json").read_text())
         self.assertEqual(load_checkpoint(ARCHIVE / "round-1.json")[3].feature_names, FEATURE_NAMES)
         old["training"].pop("gamma")

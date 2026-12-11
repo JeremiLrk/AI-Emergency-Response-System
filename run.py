@@ -11,7 +11,7 @@ from pathlib import Path
 from emergency_response.allocation import CspDispatcher, CspTeamAllocator, AllocationError
 from emergency_response.baseline import NearestDispatcher
 from emergency_response.bayesian import infer_scenario
-from emergency_response.cli_menu import MenuCancelled, choose_run
+from emergency_response.cli_menu import MenuCancelled
 from emergency_response.loaders import load_scenario
 from emergency_response.project_paths import PART1_RESULTS, PART2_GENERATED, PART2_RESULTS
 from emergency_response.risk_routing import build_bayesian_graph, route_blockage_bounds
@@ -132,6 +132,8 @@ def main():
     interactive = len(sys.argv) == 1
     generation = None
     if interactive:
+        from experiments.allocation.menu import choose_run
+
         try:
             menu_args, generation = choose_run()
         except (MenuCancelled, EOFError, KeyboardInterrupt):

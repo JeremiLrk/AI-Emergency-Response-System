@@ -47,6 +47,7 @@ class Part2CLITests(unittest.TestCase):
     def test_complete_generated_day_in_both_deadline_modes(self):
         # Generate once and use the same CSVs for both full runs. Re-open each
         # plan separately with both saved config and explicit replay options.
+        """Generate a complete day, run it in strict and allow-late modes, and validate both exported plans."""
         original = fingerprint(PART2_GENERATOR.parent)
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
@@ -93,6 +94,7 @@ class Part2CLITests(unittest.TestCase):
     def test_validator_rejects_an_incomplete_guaranteed_team(self):
         # This fixture necessarily exports two member rows. Removing just one
         # must fail independent replay, rather than count as an omitted call.
+        """Check that validator rejects an incomplete guaranteed team."""
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
             day = controlled_day(root / "day")
@@ -110,6 +112,7 @@ class Part2CLITests(unittest.TestCase):
 
     def test_zero_scheduled_duty_exports_a_valid_empty_plan(self):
         # The CLI must report undefined utilization, not 0% or divide by zero.
+        """Check that zero scheduled duty exports a valid empty plan."""
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
             day = controlled_day(root / "day")
@@ -125,6 +128,7 @@ class Part2CLITests(unittest.TestCase):
     def test_cli_rejects_missing_rosters_and_conflicting_settings(self):
         # Explicit modes must reject unsupported switches, and saved config
         # cannot silently mix with manually supplied replay settings.
+        """Check that command line rejects missing rosters and conflicting settings."""
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
             day = controlled_day(root / "day")

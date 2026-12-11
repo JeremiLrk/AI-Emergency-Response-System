@@ -9,6 +9,7 @@ from experiments.late_admission import common
 
 class SubmissionReproducibilityTests(unittest.TestCase):
     def test_receipt_accepts_newline_conversion_and_rejects_changed_value(self):
+        """Accept Windows line endings in an archived receipt and still detect an altered value."""
         with TemporaryDirectory() as work:
             path = Path(work) / "summary.csv"
             lf = b"score\n123\n"
@@ -20,6 +21,7 @@ class SubmissionReproducibilityTests(unittest.TestCase):
             self.assertFalse(common.matches_text_receipt(path, common.digest(lf)))
 
     def test_stale_generation_log_is_preserved(self):
+        """Check that stale generation log is preserved."""
         with TemporaryDirectory() as work:
             parent = Path(work)
             logs = parent / "logs"
@@ -33,6 +35,7 @@ class SubmissionReproducibilityTests(unittest.TestCase):
             self.assertEqual(len(list(logs.glob("*.log"))), 2)
 
     def test_manifest_records_overlap_without_generated_files(self):
+        """Detect an already used seed and scenario stream using only the tracked manifest."""
         with TemporaryDirectory() as work:
             root = Path(work)
             manifest = root / "results/allocation/generalization/inputs.json"
@@ -48,6 +51,7 @@ class SubmissionReproducibilityTests(unittest.TestCase):
             self.assertNotIn((73, "evaluation", 0, 1.25), known[1])
 
     def test_manifest_restore_checks_fingerprints_and_preserves_order(self):
+        """Regenerate missing days, reject changed inputs and keep the recorded day order."""
         with TemporaryDirectory() as work:
             root = Path(work)
             folder = root / "Generated/demo"

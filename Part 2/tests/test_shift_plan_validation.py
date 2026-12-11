@@ -15,6 +15,7 @@ class ShiftPlanValidationTests(unittest.TestCase):
     def test_roster_validates_duty_at_dispatch_and_allows_work_after_shift_end(self):
         # Dispatch at the start is valid even when both arrival and completion
         # occur after shift end. Before start and at end are off duty.
+        """Check that shift roster validates duty at dispatch and allows work after shift end."""
         scenario = replace(self.scenario, incidents=(incident(deadline=100),),
                            shifts=(Shift("R", 2, 4),))
         report = validate_plan(scenario, [entry(time=2)])
@@ -28,5 +29,6 @@ class ShiftPlanValidationTests(unittest.TestCase):
 
     def test_empty_roster_disallows_exported_dispatches(self):
         # A supplied empty roster differs from a legacy scenario with no roster.
+        """Check that empty shift roster disallows exported dispatches."""
         report = validate_plan(replace(self.scenario, shifts=()), [entry()])
         self.assertEqual({issue.code for issue in report.errors}, {"off_duty"})

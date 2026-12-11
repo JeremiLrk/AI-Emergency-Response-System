@@ -22,6 +22,7 @@ class ForwardTests(unittest.TestCase):
         self.scenario = load_scenario(ROOT / "Part 1/Scenarios/Scenario2")
 
     def test_worked_actual_sequence_all_prefixes(self):
+        """Compare the inferred traffic probabilities with the worked values after every observation."""
         rows = self.scenario.traffic_history[("H2", "N8")]
         sequence = [r.traffic_observation for r in rows]
         self.assertEqual(sequence, ["Low", "Medium", "High", "Medium", "High"])
@@ -36,6 +37,7 @@ class ForwardTests(unittest.TestCase):
                 self.assertAlmostEqual(actual[state], value, places=13)
 
     def test_forward_matches_enumeration_of_hidden_sequences(self):
+        """Check the HMM forward probabilities against a direct sum over every hidden-state sequence."""
         model = self.scenario.traffic_probabilities
         observations = ["Low", "Medium", "High"]
         weights = dict.fromkeys(STATES, 0.0)
@@ -49,6 +51,7 @@ class ForwardTests(unittest.TestCase):
             self.assertAlmostEqual(actual[state], weights[state]/sum(weights.values()), places=14)
 
     def test_missing_history_uses_own_prior_and_direction(self):
+        """Check that missing history uses own prior and direction."""
         traffic = infer_traffic(self.scenario)
         self.assertEqual(traffic[("N8", "H2")].probabilities, {"Low": .5, "Medium": .35, "High": .15})
         self.assertTrue(traffic[("N8", "H2")].prior_only)
@@ -57,6 +60,7 @@ class ForwardTests(unittest.TestCase):
         self.assertEqual(forward_filter(s3.traffic_probabilities, []), {"Low": .6, "Medium": .3, "High": .1})
 
     def test_all_scenarios_coverage_counts_and_no_mutation(self):
+        """Every provided scenario gets the expected traffic estimates without modifying its input data."""
         for number, histories, observations in ((1,14,140),(2,3,15),(3,10,100)):
             scenario = load_scenario(ROOT / f"Part 1/Scenarios/Scenario{number}")
             before = copy.deepcopy(scenario)
@@ -70,12 +74,14 @@ class ForwardTests(unittest.TestCase):
             self.assertEqual(scenario, before)
 
     def test_history_order_sorted_without_mutation(self):
+        """Sort traffic observations for inference without reordering the caller's data."""
         s = self.scenario
         history = dict(s.traffic_history)
         history[("H2", "N8")] = tuple(reversed(history[("H2", "N8")]))
         self.assertEqual(infer_traffic(replace(s, traffic_history=history)), infer_traffic(s))
 
     def test_invalid_histories_rejected(self):
+        """Reject histories rejected."""
         for rows in ((TrafficObservation(2,"H2","N8","Low"),),
                      (TrafficObservation(1,"H2","N8","Low"),)*2,
                      (TrafficObservation(True,"H2","N8","Low"),),
@@ -86,6 +92,7 @@ class ForwardTests(unittest.TestCase):
             infer_traffic(replace(self.scenario, traffic_history={("unknown","road"): ()}))
 
     def test_invalid_label_and_zero_likelihood(self):
+        """Reject unknown observation labels and histories the traffic model cannot explain."""
         with self.assertRaises(ValueError):
             forward_filter(self.scenario.traffic_probabilities, ["Blocked"])
         model = copy.deepcopy(self.scenario.traffic_probabilities)
@@ -95,6 +102,7 @@ class ForwardTests(unittest.TestCase):
             forward_filter(model, ["High"])
 
     def test_long_sequence_normalized_and_not_underflowed(self):
+        """A long traffic history still produces probabilities that sum to one."""
         result = forward_filter(self.scenario.traffic_probabilities, ["High"]*10000)
         self.assertAlmostEqual(sum(result.values()), 1)
         self.assertGreater(result["High"], .9)

@@ -40,6 +40,12 @@ class RewardTable:
     late: tuple[float, ...] = (2, 1, .5, .25)
 
     def __post_init__(self):
+        """Validate and freeze the timely and late reward vectors.
+
+        Preconditions: Each vector supplies four finite nonnegative numbers in priority order.
+        Postconditions: Both vectors are stored as tuples. Invalid inputs raise ValueError.
+        """
+        # Validate the two vectors independently so each uses all four priorities.
         for field in ("on_time", "late"):
             values = tuple(getattr(self, field))
             if len(values) != len(PRIORITY_ORDER) or any(
@@ -51,13 +57,32 @@ class RewardTable:
 
     @property
     def scale(self):
+        """Return the reward normalization denominator.
+
+        Preconditions: The reward table has passed validation.
+        Postconditions: Return the largest configured reward with a lower bound of one.
+        """
+        # The lower bound also supports an all-zero reward table.
         return max(1.0, *self.on_time, *self.late)
 
     def points(self, priority, on_time):
+        """Look up the reward for one completed incident.
+
+        Preconditions: Priority is supported and on_time is its deadline verdict.
+        Postconditions: Return the configured timely or late points for that priority.
+        """
+        # The deadline verdict selects which vector supplies the points.
         weights = self.on_time if on_time else self.late
         return weights[PRIORITY_ORDER.index(priority)]
 
     def score(self, statistics):
+        """Calculate the unscaled reward from aggregate incident outcomes.
+
+        Preconditions: The statistics provide timely and late counts for supported priorities.
+        Postconditions: Return the total points for completed incidents without changing the
+            statistics.
+        """
+        # Unhandled incidents have no term in the sum.
         return fsum(weights[PRIORITY_ORDER.index(priority)] * count
                     for priority, outcomes in statistics.priority_outcomes.items()
                     for weights, count in ((self.on_time, outcomes.on_time), (self.late, outcomes.late)))
@@ -67,16 +92,35 @@ class CompletionRewards:
     """One buffer for rewards occurring between consecutive decisions."""
 
     def __init__(self, table):
+        """Start a completion reward buffer for a new episode.
+
+        Preconditions: Supply a validated reward table.
+        Postconditions: The episode total and pending reward both start at zero.
+        """
+        # Keep separate totals for the whole episode and the current transition.
         self.table = table
         self.total = 0.0
         self.pending = 0.0
 
     def completed(self, priority, on_time):
+        """Record one incident completion in the reward buffer.
+
+        Preconditions: The caller supplies a supported priority and reports each completion once.
+        Postconditions: Both reward totals increase by the points for the completion.
+        """
+        # Use the full incident deadline verdict to select the reward.
         reward = self.table.points(priority, on_time)
         self.total += reward
         self.pending += reward
 
     def take(self):
+        """Read and clear the pending normalized reward.
+
+        Preconditions: The configured reward scale is positive.
+        Postconditions: Return the scaled pending points and reset the pending buffer. The episode
+            total stays available.
+        """
+        # Normalize at the transition boundary so every completion is credited once.
         reward = self.pending / self.table.scale
         self.pending = 0.0
         return reward
@@ -86,12 +130,27 @@ class DispatchFeatures:
     """Encode proposed batches using only a snapshot and the public roster."""
 
     def __init__(self, shifts):
+        """Prepare the public duty schedule for feature calculation.
+
+        Preconditions: Shifts is absent for the unrostered case or contains responder duty
+            intervals.
+        Postconditions: The encoder stores intervals by responder in start-time order.
+        """
+        # Sort duty intervals so the recovery calculation can find the earliest valid shift.
         self.shifts = None if shifts is None else defaultdict(list)
         if self.shifts is not None:
             for shift in sorted(shifts, key=lambda item: (item.responder_id, item.start)):
                 self.shifts[shift.responder_id].append(shift)
 
     def _duty_delay(self, responder, now, planned_ready):
+        """Estimate when the responder can next start another assignment.
+
+        Preconditions: Times share the same simulation clock and planned_ready reflects the
+            proposed commitment.
+        Postconditions: Return the delay to a possible on-duty start, or the recovery fallback if
+            none is scheduled.
+        """
+        # The earliest new start must respect both current and proposed work.
         ready = max(now, responder.available_at, planned_ready)
         if self.shifts is None:
             return ready - now
@@ -102,6 +161,14 @@ class DispatchFeatures:
         return RECOVERY_SECONDS
 
     def _capacity(self, snapshot, batch, skills):
+        """Summarize available skills and their recovery after a proposed batch.
+
+        Preconditions: The batch contains valid teams visible in this snapshot and skills names the
+            capabilities to monitor.
+        Postconditions: Return the free-responder count, provider counts, and normalized recovery
+            delay.
+        """
+        # Responders assigned by the proposal are excluded from immediately free supply.
         ready = {member.responder_id: team.completion_time
                  for team in batch for member in team.members}
         free = [r for r in snapshot.responders if r.id not in ready and r.can_dispatch]
@@ -115,6 +182,13 @@ class DispatchFeatures:
         return len(free), providers, recovery
 
     def encode(self, snapshot, options):
+        """Build one feature vector for each feasible late-admission action.
+
+        Preconditions: The snapshot is current and each option extends the same preserve anchor.
+        Postconditions: Return vectors in checkpoint feature order without changing the snapshot or
+            options.
+        """
+        # Only count pending incidents that have already been released.
         now = snapshot.time
         pending = {view.incident.id: view.incident for view in snapshot.incidents
                    if view.status == "pending" and view.incident.timestamp <= now}
@@ -131,6 +205,12 @@ class DispatchFeatures:
         anchor_free, reserve, anchor_delay = self._capacity(snapshot, anchor, demand)
 
         def count(value):
+            """Scale a queue count into the feature range.
+
+            Preconditions: Value is a nonnegative incident count.
+            Postconditions: Return the count divided by the queue scale, capped at one.
+            """
+            # Large queues saturate at the same upper bound.
             return min(value / QUEUE_SCALE, 1.0)
 
         state = (
@@ -172,6 +252,14 @@ class LinearQ:
     """One-step semi-gradient Q-learning for the undiscounted finite day."""
 
     def __init__(self, *, alpha=.01, weights=None):
+        """Initialize the historical late-admission linear learner.
+
+        Preconditions: Alpha is finite and positive. Supplied weights are finite and match
+            FEATURE_NAMES.
+        Postconditions: The learner stores alpha and either the checkpoint weights or a zero
+            vector.
+        """
+        # Keep the historic feature order when loading saved weights.
         if isinstance(alpha, bool) or not isinstance(alpha, (int, float)) or not isfinite(alpha) or alpha <= 0:
             raise ValueError("Alpha must be finite and positive")
         self.alpha = alpha
@@ -180,12 +268,31 @@ class LinearQ:
             raise ValueError("Weights must match the feature layout and be finite")
 
     def value(self, features):
+        """Calculate the weighted value of one action vector.
+
+        Preconditions: Features match the ordered weight vector.
+        Postconditions: Return the Q-value without changing weights.
+        """
+        # Strict pairing detects a feature dimension mismatch.
         return fsum(weight * feature for weight, feature in zip(self.weights, features, strict=True))
 
     def select(self, options, epsilon, rng):
+        """Return the action chosen under ordered epsilon-greedy selection.
+
+        Preconditions: Options includes a feasible action and exploration has an RNG if needed.
+        Postconditions: Return the selected action without changing weights.
+        """
+        # This caller needs the action only, so discard the selection reason.
         return self.select_with_reason(options, epsilon, rng)[0]
 
     def select_with_reason(self, options, epsilon, rng, *, random_ties=False):
+        """Select an action and label how it was chosen.
+
+        Preconditions: Options includes a recognized feasible action. Random exploration or tie-
+            breaking requires an RNG.
+        Postconditions: Return a feasible action and selection label without updating weights.
+        """
+        # A forced action is returned before drawing any exploration randomness.
         actions = tuple(action for action in ACTIONS if action in options)
         if len(actions) == 1:
             return actions[0], "forced"
@@ -199,6 +306,13 @@ class LinearQ:
         return (rng.choice(tied) if random_ties else tied[0]), "greedy_tie"
 
     def update(self, features, reward, next_options):
+        """Apply one undiscounted approximate Q-learning update.
+
+        Preconditions: Features use the checkpoint layout, reward is normalized, and next options
+            are feasible.
+        Postconditions: Store the finite updated weights and return the signed error.
+        """
+        # At termination, the empty option map gives the future estimate of zero.
         estimate = max((self.value(candidate) for candidate in next_options.values()), default=0.0)
         error = reward + estimate - self.value(features)
         step = self.alpha * error
@@ -214,6 +328,14 @@ class LearningEpisode:
 
     def __init__(self, learner, shifts, rewards, rng, *, training=False, epsilon=0.0,
                  random_ties=False, trace=None):
+        """Set up one episode with its encoder, reward buffer, and diagnostics.
+
+        Preconditions: Epsilon is between zero and one. Frozen evaluation uses zero epsilon and
+            ordered ties.
+        Postconditions: The episode starts with no previous action or pending reward. Existing
+            weights are retained.
+        """
+        # Store each episode's reward and action state separately from the learner weights.
         if not 0 <= epsilon <= 1 or (not training and (epsilon or random_ties)):
             raise ValueError("Frozen evaluation requires zero exploration and ordered ties")
         self.learner = learner
@@ -237,6 +359,13 @@ class LearningEpisode:
         self.peak_td = None
 
     def _advance(self, next_options):
+        """Consume buffered rewards and update the previous training choice.
+
+        Preconditions: Next options are feasible or empty after the last event has been processed.
+        Postconditions: Clear pending reward, and update the stored choice and TD diagnostics when
+            a choice exists.
+        """
+        # Consume the reward even if no earlier training action can receive it.
         reward = self.rewards.take()
         if self.previous is not None:
             features, estimate, action, time = self.previous
@@ -254,6 +383,13 @@ class LearningEpisode:
                                 "target": estimate + delta, "reward": reward, "terminal": not next_options}
 
     def choose(self, snapshot, options):
+        """Encode the current options and choose a feasible dispatch action.
+
+        Preconditions: The episode is active and the options extend the preserve anchor.
+        Postconditions: Return the chosen action and record decision diagnostics. Only training
+            stores a vector for later learning.
+        """
+        # Advance the previous transition before evaluating the current choices.
         if self.done:
             raise RuntimeError("Decision after episode termination")
         features = self.encoder.encode(snapshot, options)
@@ -271,9 +407,23 @@ class LearningEpisode:
         return action
 
     def completed(self, priority, on_time):
+        """Send one completion verdict to the episode's reward buffer.
+
+        Preconditions: The simulator reports one full-team completion with a supported priority.
+        Postconditions: The corresponding points are available for the next learning transition.
+        """
+        # Only completion notifications earn points in this episode.
         self.rewards.completed(priority, on_time)
 
     def finish(self):
+        """Close the episode and flush rewards after the final decision.
+
+        Preconditions: The episode has not already finished and all completion rewards have
+            arrived.
+        Postconditions: Finish the terminal transition, clear the previous choice, and mark the
+            episode done.
+        """
+        # An empty option map prevents bootstrapping beyond the end of the day.
         if self.done:
             raise RuntimeError("Episode already terminated")
         self._advance({})

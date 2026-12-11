@@ -207,5 +207,5 @@ These commands reproduce the individual validation checks. The combined `plan_ex
 - [Code guide](CODE_GUIDE.md) follows a run through the main files.
 - [Design](DESIGN.md) explains the rules, formulas and assumptions.
 - [Testing](TESTING.md) records the tests and benchmark results.
-- [LLM notes](LLM_NOTES.md) describe the development process, design decisions, corrections and LLM collaboration, including the exact first substantive prompt.
+- [LLM notes](../docs/llm/LLM_NOTES.md) describe the development process, design decisions, corrections and LLM collaboration, including the exact first substantive prompt.
 - [Original README snapshots](<README snapshots>) are preserved as historical copies. Use the commands in this guide for the reorganized repository.

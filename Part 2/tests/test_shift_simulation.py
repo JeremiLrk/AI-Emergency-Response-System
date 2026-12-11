@@ -32,6 +32,7 @@ class ShiftSimulationTests(unittest.TestCase):
     def test_first_shift_start_revisits_pending_incident(self):
         # A free responder starts off duty. The shift event alone wakes dispatch
         # and the five-second journey arrives at the exact deadline.
+        """The start of the first shift triggers reconsideration of a pending incident."""
         result, views = self.run_with_shifts([incident(deadline=9)], (Shift("R", 4, 20),))
         self.assertEqual((views[0].time, views[0].responders[0].status), (0, "available"))
         self.assertFalse(views[0].responders[0].on_duty)
@@ -41,6 +42,7 @@ class ShiftSimulationTests(unittest.TestCase):
     def test_early_deadline_expires_before_first_shift(self):
         # The call expires before duty begins. Diagnostics should show off duty,
         # with no route calculated and no allocation callback at the idle boundary.
+        """A call that expires before anyone starts work cannot be dispatched on time."""
         result, views = self.run_with_shifts(
             [incident(location="A", deadline=3)], (Shift("R", 4, 20),))
         self.assertEqual([view.time for view in views], [0, 3])
@@ -56,6 +58,7 @@ class ShiftSimulationTests(unittest.TestCase):
     def test_arrival_and_completion_remain_off_duty_and_preserve_location(self):
         # The shift ends during travel. Both arrival and completion preserve the
         # off-duty flag. The next shift starts at the last incident location.
+        """Check that arrival and completion remain off duty and preserve location."""
         jobs = [incident("first"), incident("second", "A", timestamp=7)]
         result, views = self.run_with_shifts(jobs, (Shift("R", 0, 3), Shift("R", 10, 20)))
         by_time = {view.time: view for view in views}
@@ -72,6 +75,7 @@ class ShiftSimulationTests(unittest.TestCase):
         # A second incident stays pending while one job spans several shifts.
         # Even with pending work, pure boundaries cannot route or call CP-SAT
         # while the only responder is busy.
+        """Check that commitment survives multiple shift changes and skips empty work."""
         scenario, graph = fixture([incident("first", treatment=6),
                                    incident("second", "A", timestamp=1)])
         shifts = tuple(Shift("R", start, end) for start, end in ((0, 2), (3, 4), (6, 8), (12, 20)))
@@ -87,6 +91,7 @@ class ShiftSimulationTests(unittest.TestCase):
 
     def test_shift_boundaries_without_pending_work_never_route_or_call_dispatcher(self):
         # Shift events still update the final view when there were no incidents.
+        """Check that shift boundaries without pending work never route or call dispatcher."""
         scenario, graph = fixture([])
         dispatcher = CspDispatcher()
         with patch("emergency_response.simulation.ucs") as search:
@@ -98,6 +103,7 @@ class ShiftSimulationTests(unittest.TestCase):
     def test_initial_readiness_and_shift_start_are_independent(self):
         # Readiness during the shift and readiness before the shift both need
         # the later of the two conditions before dispatch is legal.
+        """Being free and being on duty are separate conditions for dispatch."""
         for ready, start, dispatch in ((2, 5, 5), (5, 2, 5), (5, 5, 5)):
             with self.subTest(ready=ready, start=start):
                 result, _ = self.run_with_shifts(
@@ -108,6 +114,7 @@ class ShiftSimulationTests(unittest.TestCase):
     def test_completion_and_release_at_shift_boundary_are_batched(self):
         # The first job finishes at 7. A second call at 7 is eligible only if
         # duty is active then, including when a new shift starts at that instant.
+        """Check that completion and release at shift boundary are batched."""
         jobs = [incident("first"), incident("second", "B", timestamp=7, deadline=7, treatment=0)]
         for roster, expected in ((((0, 2), (7, 9)), ["first", "second"]),
                                  (((0, 7),), ["first"]),
@@ -121,6 +128,7 @@ class ShiftSimulationTests(unittest.TestCase):
     def test_off_duty_requests_and_forged_candidates_are_rejected(self):
         # A scripted request cannot bypass simulator eligibility, and the CSP
         # validator also rejects a candidate with a tampered duty flag.
+        """Check that off duty requests and forged candidates are rejected."""
         scenario, graph = fixture([incident()])
         with self.assertRaisesRegex(ValueError, "Ineligible dispatch"):
             scripted(replace(scenario, shifts=()), graph, {0: [("R", "I")]})
@@ -133,6 +141,7 @@ class ShiftSimulationTests(unittest.TestCase):
     def test_generated_day_horizon_does_not_limit_rostered_dispatch(self):
         # The incident is known before 43,200, but an on-duty responder can
         # still reach it after that time while its deadline remains open.
+        """A responder may dispatch beyond the generator's release horizon if their shift permits it."""
         result, _ = self.run_with_shifts(
             [incident(location="A", timestamp=43199, deadline=43210)], (Shift("R", 43201, 43220),))
         self.assertEqual([a.departure_time for a in result.assignments], [43201])
@@ -140,6 +149,7 @@ class ShiftSimulationTests(unittest.TestCase):
     def test_shift_state_resets_between_simulation_runs(self):
         # Running a day with no roster intervals in between two identical
         # rostered days must not affect the later starting state or decisions.
+        """Check that shift state resets between simulation runs."""
         jobs = [incident()]
         shifts = (Shift("R", 2, 20),)
         first, _ = self.run_with_shifts(jobs, shifts)
@@ -151,6 +161,7 @@ class ShiftSimulationTests(unittest.TestCase):
     def test_multiskill_inputs_wait_for_team_dispatch(self):
         # Reject the unfinished combination explicitly rather than quietly
         # producing a plan that omits all multi-skill incidents.
+        """Check that multi-skill inputs wait for team dispatch."""
         scenario, graph = fixture([incident(capability="First aid;Rescue")])
         with self.assertRaisesRegex(ValueError, "single-skill"):
             simulate(replace(scenario, shifts=(Shift("R", 0, 20),)), graph, lambda _: ())

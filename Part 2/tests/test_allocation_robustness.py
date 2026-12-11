@@ -14,6 +14,7 @@ from experiments.late_admission.common import save_json
 
 class WorkloadTests(unittest.TestCase):
     def test_interleaving_and_paired_ids(self):
+        """The mixed-workload sequence interleaves demand levels and pairs the intended seed and day indices."""
         groups = {(seed, w):[(seed, i, w) for i in range(24)]
                   for seed in range(4) for w in WORKLOADS}
         days = mixed_order(groups)
@@ -24,6 +25,7 @@ class WorkloadTests(unittest.TestCase):
         self.assertEqual([(s,i) for s,i,_ in days], [(s,i) for s in range(4) for i in range(24)])
 
     def test_workload_features_extend_original_and_ignore_future(self):
+        """The workload-aware model preserves the original features and ignores unreleased calls."""
         responders = (SimpleNamespace(can_dispatch=True,on_duty=True),
                       SimpleNamespace(can_dispatch=False,on_duty=True),
                       SimpleNamespace(can_dispatch=False,on_duty=False))
@@ -44,6 +46,7 @@ class WorkloadTests(unittest.TestCase):
             AllocationQ((0.,)*10,shared=True,workload_aware=True)
 
     def test_checkpoint_loading_requires_matching_schema(self):
+        """Reject an allocation checkpoint when its feature schema does not match the learner."""
         with TemporaryDirectory() as work:
             root=Path(work)
             learner=AllocationQ(shared=True,workload_aware=True)

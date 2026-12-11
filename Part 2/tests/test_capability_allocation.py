@@ -19,12 +19,14 @@ def team(incident, response, *members):
 
 class CapabilityAllocationTests(unittest.TestCase):
     def test_substitution_preserves_incidents_and_excludes_conflicts(self):
+        """Check that substitution preserves incidents and excludes conflicts."""
         normal = (team("x", 5, "a"), team("y", 10, "b"))
         feasible = team("x", 65, "c")
         options = (*normal, feasible, team("x", 64, "b"), team("y", 71, "c"), team("z", 1, "c"))
         self.assertEqual(list(scan_substitutions(normal, options)), [(feasible, normal[1])])
 
     def test_scarcity_and_features_use_dispatchable_providers(self):
+        """Check that scarcity and features use free, on-duty responders with the skill."""
         roster = [SimpleNamespace(id="a", can_dispatch=True, capabilities={"rare", "common"}),
                   SimpleNamespace(id="b", can_dispatch=True, capabilities={"common"}),
                   SimpleNamespace(id="c", can_dispatch=False, capabilities={"rare"})]
@@ -44,6 +46,7 @@ class CapabilityAllocationTests(unittest.TestCase):
                                1 + .5 * model.value(vectors["strict"]))
 
     def test_generated_policies_and_frozen_weights(self):
+        """Run the allocation policies on generated calls and check that frozen evaluation keeps the learned weights."""
         with TemporaryDirectory() as root:
             training, validation = Path(root)/"training", Path(root)/"validation"
             generator.write_scenario(training, seed=311, demand_scale=.1)
@@ -58,6 +61,7 @@ class CapabilityAllocationTests(unittest.TestCase):
             self.assertEqual(model.weights, (0.,)*24)
 
     def test_overtime_guard_rejects_team_with_additional_overtime(self):
+        """Check that overtime guard rejects team with additional overtime."""
         normal = team("x", 5, "a")
         replacement = team("x", 10, "b")
         for choice in (normal, replacement):
@@ -69,6 +73,7 @@ class CapabilityAllocationTests(unittest.TestCase):
         self.assertEqual(list(scan_substitutions((normal,), (normal,replacement), overtime_roster=shifts)), [])
 
     def test_shared_checkpoint_and_future_exclusion(self):
+        """Reload the shared-feature model and verify that unreleased incidents cannot change its inputs."""
         model = AllocationQ(shared=True)
         record = {"weights": model.weights, "feature_names": model.feature_names,
                   "feature_version": model.feature_version, "alpha": model.alpha, "gamma": model.gamma,

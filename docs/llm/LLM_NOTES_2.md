@@ -1103,7 +1103,7 @@ We stopped at two rounds. The second round gave useful evidence of policy change
 
 The reproduction script and artifact directory are in the repository. The full suites passed all 295 tests, 176 in Part 1 and 119 in Part 2. The three added commented tests cover trace matching, diagnostic counts, and reward-only checkpoint selection with the Critical floor intact. The implementation and baselines for dispatch were unchanged.
 
-The runner independently replayed all 128 training episodes. A separate validator process passed each of the 29 exported plans, covering the matched fixed policies, all distinct second-round validation runs, and a fresh execution of the recommended saved model on Scenario20. The fresh execution matched its recorded validation actions, rewards, priority outcomes, and workload. The study's verification log and reproduction commands are in [the initialization artifacts](<Part 2/results/late_admission/details/initialization/>) and [experiment guide](experiments/README.md).
+The runner independently replayed all 128 training episodes. A separate validator process passed each of the 29 exported plans, covering the matched fixed policies, all distinct second-round validation runs, and a fresh execution of the recommended saved model on Scenario20. The fresh execution matched its recorded validation actions, rewards, priority outcomes, and workload. The study's verification log and reproduction commands are in [the initialization artifacts](<../../Part 2/results/late_admission/details/initialization/>) and [experiment guide](../../experiments/README.md).
 
 ## Dispatch performance optimization
 
@@ -1113,7 +1113,7 @@ The router now shares identical startup city evidence across days, reuses valida
 
 On the same workstation the 32-day, two-round fit fell from 24:32.20 to 10:19.64 with one worker. Four frozen validation workers reduced it to 7:29.22 cold and 6:41.33 with the preserve cache populated. All four executions reproduced 44,539 updates, both checkpoint files, and the archived Critical-36 history, including the round-1 primary checkpoint. The two-day fit fell from 307.89 to 84.85 seconds cold and took 31.68 seconds with the preserve cache populated. Repeating the complete late-admitting validation day fell from 93.36 to 9.72 seconds. All 302 tests passed. I kept the original experiment directories and used generated training and validation streams only.
 
-The [performance report](experiments/benchmarks/PERFORMANCE.md) records reproduction commands, profiling, memory, timings and equivalence checks.
+The [performance report](../../experiments/benchmarks/PERFORMANCE.md) records reproduction commands, profiling, memory, timings and equivalence checks.
 
 ## Automated RL experiments
 
@@ -1121,7 +1121,7 @@ Codex inspected the saved training histories and checkpoints, the generator, the
 
 The new workflow verifies and reuses historical fits, reproduces them in isolated directories on request, and prepares familiar-day, additional validation, and explicitly held-out comparisons. The held-out stress condition raises the generator demand scale to 1.25 on paired day indices. The brief leaves the changed requirement in the oral defence to the assessors. The workflow retains the existing training, allocation, and simulation algorithms. Optional decision analysis records observed choices and work attributed to their additional assignments, with counterfactual effects left open.
 
-Verification used Bash syntax checks, Python compilation, dry runs, lightweight reporting tests, and CSV extraction and stream fingerprint checks against existing inputs and artifacts. No training, simulator experiments, policy evaluations, or benchmarks ran during this reorganization. The [experiment guide](experiments/README.md) documents commands, outputs and interpretation.
+Verification used Bash syntax checks, Python compilation, dry runs, lightweight reporting tests, and CSV extraction and stream fingerprint checks against existing inputs and artifacts. No training, simulator experiments, policy evaluations, or benchmarks ran during this reorganization. The [experiment guide](../../experiments/README.md) documents commands, outputs and interpretation.
 
 ## Simplified experiment outputs
 
@@ -1134,14 +1134,14 @@ I asked to make the repository easier to explain and reproduce before investigat
 
 Codex checked the Desktop revision against GitHub and traced how the launchers, trainer, caches, datasets and checkpoints depend on each other. The cleanup put the existing learning code in the late-admission package and kept the experiment launchers with their support code. It consolidated the results into summaries, canonical fits and supporting details, keeping the original checkpoint metadata and laptop paths for provenance. Existing experiment results can be checked and reused. An explicit reproduction writes to a fresh directory. The cleanup used saved evidence and regression checks. It did not fit a policy, open the held-out split or develop a relocation strategy.
 
-The [experiment guide](experiments/README.md) records the current reproduction commands and the links to the original results.
+The [experiment guide](../../experiments/README.md) records the current reproduction commands and the links to the original results.
 
 
 ## Proactive responder relocation
 
 I approved a version I could explain from the course. My implementation prompt included “Use the same fundamental learning equations as our existing late-admission RL implementation” and “Do not introduce joint multi-responder relocation optimization in the initial version.” For the reward I specified “reward = on_time_incident_points - relocation_cost - overtime_cost” and asked to normalize it by 12. I asked to run the actual experiments myself and review the heuristic comparison before starting the training pilot.
 
-Codex implemented explicit non-interruptible trip events, independent replay, separate workload, a deterministic coverage heuristic, and ordinary epsilon-greedy approximate Q-learning with a separate feature layout. The coverage scores use fixed priority deadlines and historical counts, with uniform districts. I asked for the heuristic and learned policies to face the same feasible action mask. The source-capability veto and emergency priority rules are tested separately from the training equations. The commands and parameter choices are in the [experiment guide](experiments/README.md#proactive-responder-relocation). No full relocation training, heuristic study or held-out evaluation was executed during the implementation session.
+Codex implemented explicit non-interruptible trip events, independent replay, separate workload, a deterministic coverage heuristic, and ordinary epsilon-greedy approximate Q-learning with a separate feature layout. The coverage scores use fixed priority deadlines and historical counts, with uniform districts. I asked for the heuristic and learned policies to face the same feasible action mask. The source-capability veto and emergency priority rules are tested separately from the training equations. The commands and parameter choices are in the [experiment guide](../../experiments/README.md#proactive-responder-relocation). No full relocation training, heuristic study or held-out evaluation was executed during the implementation session.
 
 
 ## Experiment 4 — Balanced relocation exploration
@@ -1183,3 +1183,12 @@ Codex added the opt-in workload interactions and executed controlled learner-see
 ### Submission cleanup and reproducibility
 
 Codex restored missing generated inputs from tracked manifests, verified archived relocation receipts across line-ending conversions, added tracked evaluation overlap checks, and provided a targeted command that reproduces the selected allocation checkpoint byte-for-byte. The archived results, training choices and selected policy were preserved. The experiment guide records the exact feature derivation and separates selection, confirmation and previously evaluated seed-73 results.
+
+### Final submission navigation
+
+Codex added the interactive Part 2 launcher, single-day allocation comparison and
+offline archive browser, and documented the existing tests. The browser data comes
+from the saved CSVs and checkpoint. The simulator, learning code, generator, weights
+and archived measurements were preserved. The report's four-policy comparison was
+checked against the saved normal-demand results. The training reproduction command
+writes a separate copy and checks its byte-for-byte match to the selected checkpoint.

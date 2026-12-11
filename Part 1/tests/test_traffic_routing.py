@@ -45,6 +45,7 @@ def network(arcs, **options):
 
 class TrafficRoutingTests(unittest.TestCase):
     def test_frozen_graph_routes_match_uncached_queries_and_respect_budget(self):
+        """Check that frozen graph routes match queries run without a cache and respect budget."""
         arcs = [("A", "B", 10, .9), ("B", "D", 10, .9),
                 ("A", "C", 10, .1), ("C", "D", 11, .1), ("D", "A", 0, 0)]
         graph, _, router = network(arcs, policy="bounded", max_extra_fraction=.05)
@@ -69,6 +70,7 @@ class TrafficRoutingTests(unittest.TestCase):
             router(graph, "A", "D")
 
     def test_wider_bounded_result_is_reused_only_when_it_still_fits(self):
+        """Check that wider bounded result is reused only when it still fits."""
         graph, _, router = network(
             [("A", "B", 10, .9), ("B", "D", 10, .9),
              ("A", "C", 10, .1), ("C", "D", 10.5, .1)],
@@ -82,6 +84,7 @@ class TrafficRoutingTests(unittest.TestCase):
             self.assertEqual(search.call_count, 2)
 
     def test_cli_bounded_run_and_explicit_configuration(self):
+        """Run bounded HMM routing from the command line and check the recorded policy settings."""
         args=[sys.executable,str(ROOT/"run.py"),str(ROOT/"Part 1/Scenarios/Scenario3"),
               "--routing-policy","bayesian","--block-threshold",".2",
               "--traffic-policy","hmm-bounded","--max-extra-fraction",".05","--route","N3","H1"]
@@ -94,6 +97,7 @@ class TrafficRoutingTests(unittest.TestCase):
         self.assertNotEqual(invalid.returncode,0)
 
     def test_metadata_and_reverse_direction_checked(self):
+        """Validate routing metadata and distinguish forward roads from reverse roads."""
         graph,roads,router=network([("A","B",1,.9),("B","A",1,.1)])
         self.assertEqual(router.exposure(router(graph,"A","B")),.9)
         self.assertEqual(router.exposure(router(graph,"B","A")),.1)
@@ -105,6 +109,7 @@ class TrafficRoutingTests(unittest.TestCase):
             router(bad,"A","B")
 
     def test_exact_tie_chooses_lower_exposure(self):
+        """Check that exact tie chooses lower exposure."""
         graph, roads, router = network([("A","B",10,.9),("B","D",10,.9),
                                        ("A","C",10,.1),("C","D",10,.1)])
         self.assertEqual(ucs(graph,"A","D").nodes, ("A","B","D"))
@@ -115,11 +120,13 @@ class TrafficRoutingTests(unittest.TestCase):
         self.assertEqual(ucs(graph,"A","D").seconds,20)
 
     def test_near_tie_is_not_exact_tie(self):
+        """A tiny travel-time difference still takes priority over traffic exposure in tie mode."""
         graph, _, router = network([("A","B",1,.9),("B","D",1,.9),
                                    ("A","C",1,0),("C","D",1.0000000001,0)])
         self.assertEqual(router(graph,"A","D").nodes, ("A","B","D"))
 
     def test_bounded_acceptance_time_cap_and_improvement_gate(self):
+        """Bounded routing accepts only a detour within the travel budget that sufficiently reduces traffic exposure."""
         arcs = [("A","B",10,.9),("B","D",10,.9),("A","C",10,.1),("C","D",11,.1)]
         graph, _, router = network(arcs, policy="bounded", max_extra_fraction=.05)
         route = router(graph,"A","D")
@@ -133,6 +140,7 @@ class TrafficRoutingTests(unittest.TestCase):
         self.assertEqual(router(graph,"A","D").seconds,20)
 
     def test_pareto_labels_preserve_faster_dirty_and_slower_clean_prefix(self):
+        """Check that pareto labels preserve faster dirty and slower clean prefix."""
         graph, _, router = network([("A","B",1,1),("B","X",1,1),
             ("A","C",1,0),("C","X",2,0),("X","D",20,0)],
             policy="bounded",max_extra_fraction=.05)
@@ -141,6 +149,7 @@ class TrafficRoutingTests(unittest.TestCase):
         self.assertEqual(route.seconds,23)
 
     def test_zero_exposure_zero_cost_cycles_start_goal_and_direction(self):
+        """Check routes with free cycles, no exposure, identical endpoints, and one-way roads."""
         graph, _, router = network([("A","B",0,0),("B","A",0,0),("B","D",1,0)],
             policy="bounded",max_extra_fraction=.05)
         self.assertEqual(router(graph,"A","D").seconds,1)
@@ -148,6 +157,7 @@ class TrafficRoutingTests(unittest.TestCase):
         self.assertIsNone(router(graph,"D","A"))
 
     def test_label_guard_and_settings(self):
+        """Enforce the traffic route search's label limit and reject unsupported routing settings."""
         arcs = [("A","B",1,.9),("B","D",1,.9)]
         graph, _, router = network(arcs,policy="bounded",max_extra_fraction=.05,label_limit=1)
         with self.assertRaises(TrafficSearchLimit):
@@ -158,6 +168,7 @@ class TrafficRoutingTests(unittest.TestCase):
                 network(arcs,**options)
 
     def test_bounded_matches_exhaustive_simple_paths(self):
+        """Compare the bounded traffic route against every simple path in a small graph."""
         rng = random.Random(274)
         for trial in range(30):
             arcs = [(str(a),str(b),rng.randint(1,10),rng.random()) for a in range(5)
@@ -178,6 +189,7 @@ class TrafficRoutingTests(unittest.TestCase):
             self.assertEqual((actual.seconds,router.exposure(actual)),expected[:2])
 
     def test_simulation_uses_selected_travel_seconds_and_deadline_cap(self):
+        """Check that simulation uses selected travel seconds and deadline limit."""
         arcs=[("A","B",10,.9),("B","D",10,.9),("A","C",10,.1),("C","D",11,.1)]
         graph, roads, router=network(arcs,policy="bounded",max_extra_fraction=.05)
         base=load_scenario(ROOT/"Part 1/Scenarios/Scenario1")
@@ -201,6 +213,7 @@ class TrafficRoutingTests(unittest.TestCase):
             simulate(scenario,graph,NearestDispatcher(),route_planner=forged)
 
     def test_actual_scenarios_tie_and_bounded_preserve_bayesian_times(self):
+        """On supplied scenarios, replay tie and bounded HMM routes using the Bayesian road times."""
         for number in (1,2,3):
             scenario=load_scenario(ROOT/f"Part 1/Scenarios/Scenario{number}")
             graph=build_bayesian_graph(scenario,infer_scenario(scenario),blocked_threshold=.2)

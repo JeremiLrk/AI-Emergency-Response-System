@@ -23,6 +23,7 @@ class TeamReplayTests(unittest.TestCase):
     def test_reconstructs_full_skill_coverage_independently_of_simulation(self):
         # Two separate source roads give arrivals at 2 and 7. Both responders
         # remain occupied until treatment ends at 10, and the incident counts once.
+        """The validator reconstructs when the full team covers every required skill using only the exported plan and scenario."""
         scenario, _ = team_fixture([team_call(deadline=7, treatment=3)])
         with (
             patch("emergency_response.simulation._Simulator._member_arrived",
@@ -44,6 +45,7 @@ class TeamReplayTests(unittest.TestCase):
 
     def test_tied_member_arrivals_are_grouped_before_covering_skills(self):
         # The members' input order cannot change coverage when they arrive together.
+        """Check that tied member arrivals are grouped before covering skills."""
         scenario, _ = fixture([team_call(deadline=2, treatment=0)], responders=specialists(),
                               edges=(("A", "C", 2), ("B", "C", 2)))
         report = validate_plan(scenario, list(reversed(original_team_plan())), team_plan=True)
@@ -53,6 +55,7 @@ class TeamReplayTests(unittest.TestCase):
     def test_roster_checked_at_departure_and_shared_completion_controls_reuse(self):
         # Aid's first shift ends while waiting. The next assignment must wait
         # for shared completion and the next shift, and must depart from C.
+        """Check that shift roster checked at departure and shared completion controls reuse."""
         shifts = (Shift("aid", 0, 3), Shift("aid", 11, 20), Shift("rescue", 0, 5))
         calls = [team_call(treatment=3), incident("next", "C", treatment=0)]
         scenario, _ = team_fixture(calls, shifts=shifts)
@@ -68,6 +71,7 @@ class TeamReplayTests(unittest.TestCase):
     def test_deadline_is_measured_for_full_coverage_in_both_modes(self):
         # Aid reaches before the deadline but Rescue does not. Strict replay
         # rejects the team, while allow-late replay records one late incident.
+        """Check that deadline is measured for full coverage in both modes."""
         scenario, _ = team_fixture([team_call(deadline=5, treatment=3)])
         strict = validate_plan(scenario, original_team_plan(), team_plan=True)
         self.assertEqual([error.code for error in strict.errors], ["deadline"])
@@ -81,6 +85,7 @@ class TeamReplayTests(unittest.TestCase):
 
     def test_invalid_group_members_departures_and_partial_coverage(self):
         # Team rows are one synchronized commitment rather than separate jobs.
+        """Reject group members departures and partial coverage."""
         scenario, _ = team_fixture([team_call()])
         first, second = original_team_plan()
         for rows, code in (([first], "capability"), ([first, first], "duplicate_member"),
@@ -93,6 +98,7 @@ class TeamReplayTests(unittest.TestCase):
     def test_redundant_member_is_rejected_even_when_arriving_before_treatment_ends(self):
         # A solo responder already has full skill coverage at t=2. A redundant
         # specialist must be rejected both before and after the hypothetical t=5 finish.
+        """Check that redundant member is rejected even when arriving before treatment ends."""
         solo = replace(responder("solo", "A"), capabilities=frozenset({"First aid", "Rescue"}))
         _, rescue = specialists()
         for travel in (3, 10):
@@ -108,6 +114,7 @@ class TeamReplayTests(unittest.TestCase):
     def test_invalid_route_in_one_member_does_not_reserve_another_member(self):
         # The bad route invalidates the whole team. Aid is still available at A
         # for the next incident rather than moved or occupied by a partial replay.
+        """Reject route in one member does not reserve another member."""
         scenario, _ = team_fixture([team_call(), incident("retry", "A", timestamp=1)])
         first, second = original_team_plan()
         plan = [first, {**second, "path": ["B", "A", "C"]}, entry("aid", "retry", ["A"], time=1)]
@@ -119,6 +126,7 @@ class TeamReplayTests(unittest.TestCase):
     def test_constituent_paths_use_original_bayesian_costs_and_threshold(self):
         # Both routes use the independent posterior formula. An excluded edge
         # on just one member's route invalidates the entire team.
+        """Check that constituent paths use original bayesian costs and threshold."""
         scenario, _ = team_fixture([team_call(deadline=10, treatment=1)])
         beliefs = {("A", "C"): {"Open": .5, "Congested": .5, "Blocked": 0.},
                    ("B", "C"): {"Open": .4, "Congested": .4, "Blocked": .2}}
@@ -138,6 +146,7 @@ class TeamExportTests(unittest.TestCase):
     def test_zero_duration_commit_order_is_preserved_in_export_and_replay(self):
         # The zero-time team moves Aid to C before another departure at time 0.
         # Sorting by incident ID would reverse that causal order and break replay.
+        """Keep the original order of zero-duration assignments so independent replay can reuse responders correctly."""
         first = replace(team_call("z_first", deadline=0, treatment=0), priority="Critical")
         second = incident("a_second", "B", deadline=1)
         scenario, graph = fixture([first, second], responders=specialists(),
@@ -158,6 +167,7 @@ class TeamExportTests(unittest.TestCase):
     def test_late_team_export_statistics_match_independent_replay(self):
         # The on-time first member cannot turn the late incident into an on-time
         # completion, and the two member rows must not count as two incidents.
+        """Check that late team export statistics match independent replay."""
         scenario, graph = team_fixture([team_call(deadline=5)])
         result = simulate_teams(scenario, graph, strict_deadlines=False)
         with TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
@@ -171,6 +181,7 @@ class TeamExportTests(unittest.TestCase):
     def test_export_rejects_tampered_member_and_team_times_before_writing(self):
         # A member timestamp, shared completion, or team membership can be
         # corrupted in memory even though the path-only JSON looks valid.
+        """Check that export rejects tampered member and team times before writing."""
         scenario, graph = team_fixture([team_call()])
         result = simulate_teams(scenario, graph)
         first, second = result.assignments

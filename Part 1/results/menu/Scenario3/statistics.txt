@@ -30,7 +30,7 @@ Incidents handled by priority
 --------------------------------------------------------
 How to read these numbers
 --------------------------------------------------------
-  Handled means a responder completed treatment.
+  Handled means treatment was completed.
   The deadline is the latest time a responder can arrive and still be on time.
   Average response time includes waiting and travel for handled incidents only.
 

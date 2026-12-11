@@ -1,0 +1,11 @@
+{
+  "reason": "Learner docstrings and inline comments. Learner executable AST unchanged.",
+  "before": {
+    "emergency_response/learning/relocation/learner.py": "af969dfda0ec784bd275e5aede9642305e80cad7aa31de4a82e087ab6162826e",
+    "experiments/relocation/workflow.py": "90089b8647147eeab57563d012041a1ac04df77aeb12c4e925607872c5d606e5"
+  },
+  "after": {
+    "emergency_response/learning/relocation/learner.py": "ca93f38880e41e4112ac6bc9b8742b3063859686e666edd99772bb00f8b301d6",
+    "experiments/relocation/workflow.py": "6f69c7013b973c9641992b99e9496bd26c5418b4e8d9e64a28fe1a97fa24244d"
+  }
+}

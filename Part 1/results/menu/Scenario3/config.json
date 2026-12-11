@@ -1,0 +1,20 @@
+{
+  "traffic_policy": "hmm-bounded",
+  "max_extra_fraction": 0.05,
+  "min_exposure_reduction": 0.1,
+  "scenario": "Scenario3",
+  "allocator": "csp",
+  "python_version": "3.12.13",
+  "ortools_version": "9.15.6755",
+  "solver_workers": 1,
+  "solver_seed": 0,
+  "response_scale": 1000,
+  "deterministic_work_limit": null,
+  "solver_time_limit_seconds": 2.0,
+  "assignment_part": 1,
+  "scenario_directory": "../../../Scenarios/Scenario3",
+  "team_plan": false,
+  "routing_policy": "bayesian",
+  "blocked_threshold": 0.2,
+  "strict_deadlines": true
+}

@@ -3,7 +3,7 @@
 
 This document describes the architecture, algorithms, planning rules and assumptions of the Emergency Response System.
 
-[CODE_GUIDE.md](CODE_GUIDE.md) explains where these components are implemented. [TESTING.md](TESTING.md) documents the tests and experimental results. [LLM_NOTES.md](LLM_NOTES.md) describes the development process and collaboration with the LLM.
+[CODE_GUIDE.md](CODE_GUIDE.md) explains where these components are implemented. [TESTING.md](TESTING.md) documents the tests and experimental results. [LLM_NOTES.md](../docs/llm/LLM_NOTES.md) describes the development process and collaboration with the LLM.
 
 ## The normal run in one minute
 
@@ -1846,4 +1846,4 @@ The tests and measured results are documented in [TESTING.md](TESTING.md).
 
 Installation and execution instructions are available in [README.md](README.md).
 
-The development discussions, rejected suggestions and LLM collaboration are documented separately in [LLM_NOTES.md](LLM_NOTES.md).
+The development discussions, rejected suggestions and LLM collaboration are documented separately in [LLM_NOTES.md](../docs/llm/LLM_NOTES.md).

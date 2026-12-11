@@ -17,6 +17,7 @@ class ObservationTests(unittest.TestCase):
     def test_capacity_delay_combines_busy_time_with_public_shift_gaps(self):
         # R finishes at 30, during a gap. Its skill is next dispatchable at 40,
         # thirty seconds from this decision. An unrelated skill cannot fill it.
+        """Check that capacity delay combines busy time with public shift gaps."""
         busy = replace(responder_view("R", "A", "First aid", status="treating"), available_at=30)
         helper = responder_view("other", "A", "Rescue")
         call = replace(incident(deadline=100), priority="Critical")
@@ -31,6 +32,7 @@ class ObservationTests(unittest.TestCase):
     def test_unreleased_incidents_do_not_change_encoded_decision_prefix(self):
         # The two scenarios diverge after time zero. Their first observation,
         # available action labels and feature values must all be identical.
+        """Check that unreleased incidents do not change encoded decision prefix."""
         captured = []
         for later in (incident("later", "C", timestamp=20), incident("different", "A", timestamp=30)):
             scenario, graph = fixture([incident(deadline=2), later])
@@ -48,6 +50,7 @@ class ObservationTests(unittest.TestCase):
     def test_configurable_weights_accumulate_until_read(self):
         # Two completion events can belong to one transition. Reading the
         # buffer resets pending points and preserves the episode total.
+        """Check that configurable weights accumulate until read."""
         ledger = CompletionRewards(RewardTable(on_time=(8, 4, 2, 1)))
         ledger.completed("Critical", True)
         ledger.completed("High", False)
@@ -64,6 +67,7 @@ class LearnerTests(unittest.TestCase):
     def test_numeric_update_masks_high_unavailable_value_and_terminates(self):
         # The unavailable coordinate is worth 100, but the available next value
         # is 4. With current Q=2 and r=3, the error is 5. Terminal has no bootstrap.
+        """The Q update ignores infeasible next actions and uses zero future value at termination."""
         learner = LinearQ(alpha=.1, weights=(2, 4, 100) + (0,) * (len(FEATURE_NAMES) - 3))
         error = learner.update(basis(0), 3, {"accept_one": basis(1)})
         self.assertEqual(error, 5)
@@ -74,6 +78,7 @@ class LearnerTests(unittest.TestCase):
     def test_toy_delayed_reward_beats_immediate_reward(self):
         # Two known transitions give an immediate 0.2 or a later 1.0.
         # The max target should rank preservation above early acceptance.
+        """Check that toy delayed reward beats immediate reward."""
         learner = LinearQ(alpha=.5)
         options = {"preserve": basis(0), "accept": basis(1)}
         for _ in range(20):
@@ -85,6 +90,7 @@ class LearnerTests(unittest.TestCase):
     def test_exploration_is_seeded_and_forced_choice_consumes_no_draw(self):
         # Exploration can pick only distinct available labels, and a forced
         # decision must not shift the sequence used for actual choices.
+        """Check that exploration is seeded and forced choice consumes no draw."""
         learner = LinearQ()
         rng = Random(21)
         other = Random(21)
@@ -98,6 +104,7 @@ class LearnerTests(unittest.TestCase):
     def test_random_training_ties_do_not_change_frozen_or_forced_choices(self):
         # With zero weights, exact greedy ties can explore both canonical
         # labels. The frozen API keeps preserve-first ordering.
+        """Check that random training ties do not change frozen or forced choices."""
         learner = LinearQ()
         options = {"preserve": basis(0), "accept_one": basis(1)}
         rng = Random(21)
@@ -115,6 +122,7 @@ class LearnerTests(unittest.TestCase):
         # There is one team dispatch, two member arrivals, and a treatment
         # completion after the deadline. Reward is based on coverage by the
         # deadline and is applied once at terminal, even with no later decision.
+        """Check that multi member completion after last decision flushes once."""
         call = replace(team_call(deadline=7, treatment=15), priority="Critical")
         scenario, graph = team_fixture([call])
         learner = LinearQ()
@@ -138,6 +146,7 @@ class LearnerTests(unittest.TestCase):
         # A release while the unit is busy and an unreachable pending call
         # produce no decision. The first job's completion is paid at the next
         # real decision and the second job's completion is paid at termination.
+        """Check that completion reward survives skipped allocator events."""
         calls = (incident(), incident("unreachable", "C", timestamp=3),
                  incident("next", "B", timestamp=10))
         scenario, graph = fixture(calls)
@@ -157,6 +166,7 @@ class LearnerTests(unittest.TestCase):
     def test_frozen_episode_leaves_weights_and_rng_untouched(self):
         # Greedy frozen execution accumulates measured outcomes but never
         # modifies the supplied model or consumes exploratory randomness.
+        """Check that frozen episode leaves weights and random number generator untouched."""
         scenario, graph = fixture([incident(deadline=2)])
         learner = LinearQ()
         rng = Random(12)

@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class DiagnosticTests(unittest.TestCase):
     def test_reason_changes_from_busy_to_late(self):
+        """A missed call can first have a busy responder and later have too little time left to reach it."""
         scenario, graph = fixture([incident(deadline=7)], [responder(ready=5, busy=True)])
         result = simulate(scenario, graph, CspDispatcher())
         explanation, = result.unhandled_explanations
@@ -47,6 +48,7 @@ class DiagnosticTests(unittest.TestCase):
         self.assertLess(len(text.splitlines()), 18)
 
     def test_eligible_on_time_candidate_loses_competing_assignment(self):
+        """Report a timely team as feasible even when another assignment uses one of its members."""
         critical = replace(incident("C", deadline=6, treatment=20), priority="Critical")
         scenario, graph = fixture([critical, incident("H", deadline=6)])
         result = simulate(scenario, graph, CspDispatcher())
@@ -63,6 +65,7 @@ class DiagnosticTests(unittest.TestCase):
         self.assertIn("Different earlier assignments", text)
 
     def test_missing_skill_and_disconnected_route_are_distinct(self):
+        """Check that missing skill and disconnected route are distinct."""
         scenario, graph = fixture([incident("skill", capability="CPR"), incident("road", location="C")])
         result = simulate(scenario, graph, CspDispatcher())
         explanations = {e.incident_id: e for e in result.unhandled_explanations}
@@ -72,6 +75,7 @@ class DiagnosticTests(unittest.TestCase):
         self.assertIsNone(explanations["road"].earliest_checked_arrival)
 
     def test_no_responders_still_records_actual_decisions(self):
+        """Record allocation decisions even on a day with no responders."""
         scenario, graph = fixture([incident()], responders=[])
         explanation, = simulate(scenario, graph, CspDispatcher()).unhandled_explanations
         self.assertTrue(explanation.decisions)
@@ -79,6 +83,7 @@ class DiagnosticTests(unittest.TestCase):
         self.assertIsNone(explanation.earliest_checked_arrival)
 
     def test_deadline_before_release_has_no_invented_check(self):
+        """A call released after its deadline cannot gain a fictional on-time allocation check."""
         scenario, graph = fixture([incident(timestamp=10, deadline=9)])
         explanation, = simulate(scenario, graph, CspDispatcher()).unhandled_explanations
         self.assertEqual(explanation.decisions, ())
@@ -86,6 +91,7 @@ class DiagnosticTests(unittest.TestCase):
         self.assertIn("before any assignment check", "\n".join(render_explanations((explanation,))))
 
     def test_late_candidate_is_not_called_on_time(self):
+        """A feasible late team is recorded separately from an on-time team."""
         scenario, graph = fixture([incident(deadline=1)])
         result = simulate(scenario, graph, lambda snapshot: (), strict_deadlines=False)
         explanation, = result.unhandled_explanations
@@ -96,6 +102,7 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual(explanation.closure_reason, "no_more_events_unassigned")
 
     def test_solver_budget_exhaustion_is_visible(self):
+        """Check that solver work budget exhaustion is visible."""
         scenario, graph = fixture([incident()])
         result = simulate(scenario, graph, CspDispatcher(time_limit_seconds=0))
         explanation, = result.unhandled_explanations
@@ -105,6 +112,7 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual(explanation.decisions[0].selected_assignments, ())
 
     def test_no_additional_searches_or_dispatcher_calls(self):
+        """Check that there are no additional searches or dispatcher calls."""
         scenario, graph = fixture([incident()])
         observed = []
         for enabled in (False, True):
@@ -118,6 +126,7 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual(observed[0], observed[1])
 
     def test_zero_time_decisions_have_distinct_indices_and_no_future_calls(self):
+        """Decisions at the same clock time have distinct IDs and cannot inspect future releases."""
         scenario, graph = fixture([incident("A", location="A", treatment=0),
                                    incident("B", capability="CPR"),
                                    incident("future", timestamp=10, capability="CPR")])
@@ -133,6 +142,7 @@ class DiagnosticTests(unittest.TestCase):
         self.assertFalse(any(d.time > 100 for d in explanations["B"].decisions))
 
     def test_exports_add_diagnostics_without_changing_plan_or_metrics(self):
+        """Check that exports add diagnostics without changing plan or metrics."""
         scenario, graph = fixture([incident(deadline=1)])
         result = simulate(scenario, graph, CspDispatcher())
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
@@ -144,6 +154,7 @@ class DiagnosticTests(unittest.TestCase):
             self.assertEqual(exported["validation"]["statistics"], asdict(summarize(result)))
 
     def test_all_three_scenarios_recording_on_off_are_identical(self):
+        """Detailed diagnostics leave execution and metrics unchanged for all three supplied scenarios."""
         for number in (1, 2, 3):
             scenario = load_scenario(ROOT / f"Part 1/Scenarios/Scenario{number}")
             graph = build_bayesian_graph(scenario, infer_scenario(scenario), blocked_threshold=.2)
@@ -160,6 +171,7 @@ class DiagnosticTests(unittest.TestCase):
                     self.assertEqual(len(results[1].unhandled_explanations), summarize(results[1]).unhandled)
 
     def test_recording_flag_requires_bool(self):
+        """Accept only a Boolean when turning detailed decision recording on or off."""
         scenario, graph = fixture([incident()])
         with self.assertRaises(ValueError):
             simulate(scenario, graph, lambda snapshot: (), record_diagnostics=1)

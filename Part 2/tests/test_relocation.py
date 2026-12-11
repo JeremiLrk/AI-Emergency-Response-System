@@ -35,6 +35,7 @@ class RelocationSimulationTests(unittest.TestCase):
 
     def test_move_consumes_travel_and_emergency_waits_for_arrival(self):
         # The call is released during travel. It can dispatch only at the destination on arrival.
+        """Check that move consumes travel and emergency waits for arrival."""
         s, graph = fixture([incident(location="B", timestamp=2, deadline=25)])
         result, diagnostics = self.run_fixture(s, graph, settings(staging=("B",)))
         move, = result.relocations
@@ -46,6 +47,7 @@ class RelocationSimulationTests(unittest.TestCase):
 
     def test_busy_off_duty_and_unreachable_are_masked(self):
         # Isolate all three failures at time zero with a public roster and a directed dead end.
+        """Exclude relocation choices for busy or off-duty responders and moves with no road route."""
         s, graph = fixture([], [responder("busy", ready=5, busy=True),
                                 responder("off"), responder("free", location="C")])
         s = replace(s, shifts=(Shift("busy", 0, 30), Shift("free", 0, 30)))
@@ -56,6 +58,7 @@ class RelocationSimulationTests(unittest.TestCase):
 
     def test_invalid_staging_or_policy_action_is_rejected(self):
         # The simulator rejects bad configuration and cannot be bypassed by its chooser.
+        """Reject staging or policy action is rejected."""
         s, graph = fixture([])
         with self.assertRaisesRegex(ValueError, "Unknown relocation staging"):
             self.run_fixture(s, graph, settings(staging=("unknown",)))
@@ -64,6 +67,7 @@ class RelocationSimulationTests(unittest.TestCase):
 
     def test_gap_blocks_trip_but_contiguous_shift_allows_it(self):
         # A given five-second route spans a gap in one roster and adjacent duty in the other.
+        """A trip cannot cross a gap in duty, but it may span adjacent shifts without a gap."""
         s, graph = fixture([])
         gaps = replace(s, shifts=(Shift("R", 0, 3), Shift("R", 4, 6)))
         continuous = replace(s, shifts=(Shift("R", 0, 3), Shift("R", 3, 5)))
@@ -80,6 +84,7 @@ class RelocationSimulationTests(unittest.TestCase):
 
     def test_release_at_tick_dispatches_first(self):
         # The only eligible responder becomes busy before the policy is called.
+        """Check that release at tick dispatches first."""
         s, graph = fixture([incident(timestamp=0)])
         result, _ = self.run_fixture(s, graph, settings(staging=("B",), horizon=1))
         self.assertFalse(result.relocations)
@@ -87,6 +92,7 @@ class RelocationSimulationTests(unittest.TestCase):
 
     def test_pending_timely_team_vetoes_move_without_an_extra_solver_attempt(self):
         # A fixture allocator deliberately leaves work pending, including at the later pure tick.
+        """Block relocation when a pending incident has a timely team without calling the solver again."""
         from emergency_response.allocation import CspTeamAllocator
         class LeaveWork(CspTeamAllocator):
             def __init__(self):
@@ -106,6 +112,7 @@ class RelocationSimulationTests(unittest.TestCase):
 
     def test_cooldown_is_from_arrival_not_departure(self):
         # A return at t=10 is too early after arrival at t=5, but t=20 is allowed.
+        """Check that cooldown is from arrival not departure."""
         s, graph = fixture([])
         result, info = self.run_fixture(s, graph, settings(staging=("A", "B"), horizon=24))
         self.assertEqual([m.departure_time for m in result.relocations], [0, 20])
@@ -113,6 +120,7 @@ class RelocationSimulationTests(unittest.TestCase):
 
     def test_stay_ticks_leave_strict_dispatch_and_finish_time_unchanged(self):
         # The first deadline is already obsolete at a relocation tick while another call is pending.
+        """Check that stay ticks leave strict dispatch and finish time unchanged."""
         s, graph = fixture([incident(deadline=10, treatment=6),
                             incident("I2", "C", 1, 21, 0), incident("I3", "A", 12, 14, 0)])
         strict = simulate_teams(s, graph)
@@ -123,6 +131,7 @@ class RelocationSimulationTests(unittest.TestCase):
 
     def test_future_incidents_do_not_change_pre_release_choices(self):
         # The same public prefix offers the same moves and commits the same path.
+        """Check that future incidents do not change pre release choices."""
         a, graph = fixture([incident("future", "B", 25, 30)])
         b = replace(a, incidents=(incident("different", "A", 25, 39),))
         ra, _ = self.run_fixture(a, graph)
@@ -132,6 +141,7 @@ class RelocationSimulationTests(unittest.TestCase):
 
     def test_guard_preserves_joint_medical_and_rescue_coverage(self):
         # Both singles are reachable at the origin medoid; moving the only medic vetoes the trip.
+        """Block a move that would remove joint Medical emergency and Rescue coverage at the source."""
         first = replace(responder("medic"), capabilities=frozenset({"Medical emergency"}))
         second = replace(responder("rescue"), capabilities=frozenset({"Rescue"}))
         s, graph = fixture([], [first, second])
@@ -154,6 +164,7 @@ class RelocationReplayTests(unittest.TestCase):
                              relocation_settings=self.rules, relocations=self.moves if moves is None else moves)
 
     def test_mixed_plan_and_export_reconstruct_both_workloads(self):
+        """Replay exported relocation and emergency travel and recover both workload totals."""
         report = self.validate()
         self.assertTrue(report.valid)
         self.assertEqual(report.relocation_workload.relocation_seconds, 5)
@@ -168,17 +179,20 @@ class RelocationReplayTests(unittest.TestCase):
 
     def test_fabricated_arrival_invalid_edge_and_wrong_location_fail(self):
         # Each damaged copy is validated from original roads and roster independently.
+        """Check that fabricated arrival invalid edge and wrong location fail."""
         for change in ({"arrival_time": 6}, {"path": ["A", "C", "B"]}, {"origin": "C", "path": ["C", "B"]}):
             with self.subTest(change=change):
                 move = {**self.moves["moves"][0], **change}
                 self.assertFalse(self.validate(moves={"version": 1, "moves": [move]}).valid)
 
     def test_overlap_and_off_duty_fail(self):
+        """Reject a relocation that overlaps another commitment or travels outside scheduled duty."""
         self.assertFalse(self.validate(plan=[{**self.plan[0], "time": 3}]).valid)
         self.assertFalse(self.validate(scenario=replace(self.s, shifts=(Shift("R", 0, 4),))).valid)
 
     def test_replay_checks_trip_cooldown(self):
         # The return trip is otherwise legal, but departure at 10 is before t=20.
+        """Check that replay checks trip cooldown."""
         rules = settings(staging=("A", "B"))
         first = self.moves["moves"][0]
         early_return = {"responder_id": "R", "origin": "B", "destination": "A",
@@ -188,12 +202,14 @@ class RelocationReplayTests(unittest.TestCase):
         self.assertTrue(any("cooldown" in error.message for error in report.errors))
 
     def test_missing_sidecar_is_invalid(self):
+        """Reject a plan that references relocation but omits the relocation records."""
         self.assertFalse(validate_plan(self.s, self.plan, team_plan=True, relocation_settings=self.rules).valid)
 
 
 class RelocationLearningTests(unittest.TestCase):
     def test_frequencies_and_complete_skill_coverage(self):
         # Fit only the labelled training calls and fall back for an empty clock block.
+        """Use observed capability frequencies and require all skills for a coverage check."""
         i = incident(capability="Medical emergency;Rescue")
         demand = fit_demand([("training", [i])])
         self.assertEqual(demand.blocks[0], demand.blocks[4])
@@ -206,6 +222,7 @@ class RelocationLearningTests(unittest.TestCase):
 
     def test_move_changes_destination_and_origin_with_time_cost(self):
         # Slow travel between centers makes immediate coverage disappear while a mover is en route.
+        """A move changes coverage at both ends of a trip and includes travel time in its features."""
         from emergency_response.relocation import RelocationRecord
         from emergency_response.search import Route
         i = replace(incident(capability="First aid"), priority="Critical")
@@ -228,6 +245,7 @@ class RelocationLearningTests(unittest.TestCase):
         self.assertEqual(heuristic(snapshot, actions, (), destination), action)
 
     def test_q_values_and_update_match_hand_calculation(self):
+        """Check that Q-values and update match hand calculation."""
         vector = (1.0, 0.5, *([0.0] * (len(FEATURE_NAMES) - 2)))
         q = LinearQ(weights=(0.2, 0.4, *([0.0] * (len(FEATURE_NAMES) - 2))), alpha=0.1)
         self.assertAlmostEqual(q.value(vector), 0.4)
@@ -237,6 +255,7 @@ class RelocationLearningTests(unittest.TestCase):
 
     def test_training_reward_forced_stays_terminal_and_frozen(self):
         # The forced tick consumes no reward or RNG. Only the terminal update books the example.
+        """Rewards survive forced stays, reach the terminal update and cannot change frozen weights."""
         from emergency_response.relocation import RelocationRecord
         from emergency_response.search import Route
         from emergency_response.simulation_models import AssignmentRecord
@@ -270,6 +289,7 @@ class RelocationLearningTests(unittest.TestCase):
                     self.assertEqual(q.weights, (0,) * len(FEATURE_NAMES))
 
     def test_epsilon_explores_only_given_options_and_frozen_ties_stay(self):
+        """Check that epsilon explores only given options and frozen ties stay."""
         q = LinearQ()
         vector = (0,) * len(FEATURE_NAMES)
         choices = {STAY: vector, ("R", "A"): vector}
@@ -287,6 +307,7 @@ class RelocationExplorationTests(unittest.TestCase):
 
     def test_ordinary_exploration_preserves_original_seeded_choices(self):
         # Both selected actions and the draw sequence match the Experiment 3 rule.
+        """Check that ordinary exploration preserves original seeded choices."""
         learner = LinearQ(weights=(0, 0, 0, 0, 0, 1, 0, 0, 0, 0))
         reference, current = Random(32), Random(32)
         for _ in range(100):
@@ -299,6 +320,7 @@ class RelocationExplorationTests(unittest.TestCase):
 
     def test_balanced_exploration_samples_stay_or_only_feasible_moves(self):
         # Force each half of the exploratory branch and inspect the candidate list.
+        """Check that balanced exploration samples stay or only feasible moves."""
         from unittest.mock import Mock
 
         learner = LinearQ()
@@ -315,6 +337,7 @@ class RelocationExplorationTests(unittest.TestCase):
 
     def test_balanced_greedy_branch_uses_the_same_feasible_maximum(self):
         # A non-exploratory choice takes the same ranked action with one RNG draw.
+        """Check that balanced greedy branch uses the same feasible maximum."""
         from unittest.mock import Mock
 
         learner = LinearQ(weights=(0, 0, 0, 0, 0, 1, 0, 0, 0, 0))
@@ -328,6 +351,7 @@ class RelocationExplorationTests(unittest.TestCase):
 
     def test_balanced_forced_stay_neither_draws_nor_updates(self):
         # A one-action tick keeps the pending reward and previous decision intact.
+        """Check that balanced forced stay neither draws nor updates."""
         from unittest.mock import Mock
 
         rng, coverage = Mock(), Mock()
@@ -346,6 +370,7 @@ class RelocationExplorationTests(unittest.TestCase):
 
     def test_frozen_balanced_policy_keeps_tie_order_and_weights(self):
         # Frozen evaluation invokes the real episode chooser without consuming a draw.
+        """Check that frozen balanced policy keeps tie order and weights."""
         from unittest.mock import Mock
 
         learner, coverage, rng = LinearQ(), Mock(), Mock()
@@ -371,6 +396,7 @@ class RelocationExplorationTests(unittest.TestCase):
 class RelocationRunnerTests(unittest.TestCase):
     def test_tiny_round_exports_replayable_plans_and_reloads_frozen_weights(self):
         # Exercise the actual runner with two tiny input objects, not generated experimental cohorts.
+        """Check that tiny round exports replayable plans and reloads frozen weights."""
         from unittest.mock import patch
         from emergency_response.learning.relocation.training import Day, Pilot, fit, load_model, write_json
 
@@ -406,6 +432,7 @@ class RelocationRunnerTests(unittest.TestCase):
 class BalancedComparisonTests(unittest.TestCase):
     def test_move_diagnostics_ignore_coverage_rounding(self):
         # A tiny float difference must not be reported as a coverage loss.
+        """Classify changes in relocation coverage using the underlying values."""
         from types import SimpleNamespace
         from emergency_response.learning.relocation.training import AuditedCoverage
 
@@ -420,6 +447,7 @@ class BalancedComparisonTests(unittest.TestCase):
 
     def test_comparison_row_separates_frozen_choices_and_training_diagnostics(self):
         # Frozen decision counts and historical training TDs belong in separate columns.
+        """Check that comparison row separates frozen choices and training diagnostics."""
         import json
         from experiments.relocation.balanced import comparison_row, OUTCOME_METRICS
 
@@ -446,6 +474,7 @@ class BalancedComparisonTests(unittest.TestCase):
 
     def test_saved_round_checkpoint_without_exploration_mode_still_loads(self):
         # Historical checkpoint shape predates the new exploration metadata.
+        """Check that saved round checkpoint without exploration mode still loads."""
         from dataclasses import asdict
         from emergency_response.learning.relocation.training import Pilot, ROUTING, SOLVER, load_model, write_json
         from emergency_response.learning.relocation.coverage import THRESHOLDS

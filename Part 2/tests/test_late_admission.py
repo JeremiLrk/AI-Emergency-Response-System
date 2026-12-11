@@ -32,6 +32,7 @@ def portfolio_fixture():
 
 class LateAdmissionTests(unittest.TestCase):
     def test_deterministic_cache_preserves_phase_evidence_and_respects_budget(self):
+        """Cached solver results keep the original phase diagnostics and cannot bypass the work limit."""
         snapshot, teams = portfolio_fixture()
         memo = AllocationMemo()
         allocator = LateAdmissionAllocator("accept", optional_work_limit=.03, memo=memo)
@@ -75,6 +76,7 @@ class LateAdmissionTests(unittest.TestCase):
     def test_policies_share_an_identical_anchor_and_atomic_batch_extension(self):
         # A late team cannot reuse the anchored responder or replace the
         # anchored incident. Both fixed policies see the same two optional jobs.
+        """Check that policies share an identical anchor and atomic batch extension."""
         snapshot, teams = portfolio_fixture()
         preserve = LateAdmissionAllocator("preserve")
         accept = LateAdmissionAllocator("accept")
@@ -93,6 +95,7 @@ class LateAdmissionTests(unittest.TestCase):
 
     def test_prepared_and_direct_solve_apply_every_fixed_policy(self):
         # Prepared candidates must follow the same policy and expire with their scope.
+        """Check that prepared and direct solve apply every fixed policy."""
         snapshot, teams = portfolio_fixture()
         for policy, expected in (("preserve", ("anchor",)), ("accept_one", ("anchor", "late-b")),
                                  ("accept", ("anchor", "late-b", "late-c"))):
@@ -111,6 +114,7 @@ class LateAdmissionTests(unittest.TestCase):
     def test_anchor_uses_same_deterministic_budget_as_late_extension(self):
         # Script two proven anchor phases that spend the entire decision budget.
         # The allocator retains the anchor and records an unavailable extension.
+        """Check that anchor uses same deterministic budget as late extension."""
         snapshot, teams = portfolio_fixture()
         allocator = LateAdmissionAllocator("accept")
         phases = [FakeSolver(allocator.cp), FakeSolver(allocator.cp)]
@@ -132,6 +136,7 @@ class LateAdmissionTests(unittest.TestCase):
     def test_solver_reported_overrun_is_visible_and_blocks_further_phases(self):
         # A phase can report more work than requested. Record the request and actual
         # work separately, and do not try to solve the full extension afterwards.
+        """Check that solver reported overrun is visible and blocks further phases."""
         snapshot, teams = portfolio_fixture()
         allocator = LateAdmissionAllocator("accept_one")
         phases = [FakeSolver(allocator.cp), FakeSolver(allocator.cp)]
@@ -153,6 +158,7 @@ class LateAdmissionTests(unittest.TestCase):
     def test_accept_one_prioritizes_occupation_after_incident_priority(self):
         # All three teams are late. The lower-priority team uses fewer seconds;
         # of the two High incidents, the shorter occupation wins despite a longer wait.
+        """Accept-one ranks candidate priority before comparing the responders' commitment time."""
         graph, _, _ = network([("A", "X", 1, 0), ("B", "Y", 2, 0), ("C", "Z", 0, 0)])
         calls = [
             incident("old", "X", deadline=8, treatment=0),
@@ -173,6 +179,7 @@ class LateAdmissionTests(unittest.TestCase):
     def test_fixed_preserve_can_skip_late_candidates_without_changing_execution(self):
         # Preserve leaves the expired call pending while dispatching the timely one at
         # a later event. Skipping late routes must leave assignments and events intact.
+        """Check that fixed preserve can skip late candidates without changing execution."""
         scenario, graph = fixture([incident("expired", deadline=2),
                                    incident("timely", "A", timestamp=3, deadline=4)])
         full = simulate_late_admission(scenario, graph, LateAdmissionAllocator("preserve"))
@@ -185,6 +192,7 @@ class LateAdmissionTests(unittest.TestCase):
     def test_uncapped_hmm_cache_is_local_to_one_run(self):
         # The same late route is reconsidered at release and deadline. It is
         # computed once per run with the built-in router and never reused across days.
+        """Check that uncapped HMM cache is local to one run."""
         scenario, graph = fixture([incident(deadline=2)])
         _, _, router = network([("A", "B", 5, 0), ("B", "A", 3, 0)])
         original = TrafficRouter.__call__
@@ -206,6 +214,7 @@ class LateAdmissionTests(unittest.TestCase):
     def test_route_preference_respects_feasible_deadline_only_in_opt_in_mode(self):
         # An exposure-saving detour takes 21 seconds. The prototype uses the
         # timely 20-second path where possible and permits the detour otherwise.
+        """Check that route preference respects deadline feasibility only in opt-in mode."""
         graph, _, router = network([("A", "B", 10, .9), ("B", "D", 10, .9),
                                    ("A", "C", 10, .1), ("C", "D", 11, .1)],
                                   policy="bounded", max_extra_fraction=.05)
@@ -222,6 +231,7 @@ class LateAdmissionTests(unittest.TestCase):
     def test_empty_preserve_reconsiders_the_incident_at_a_shift_start(self):
         # At time zero only the slow responder can be sent. A new shift at
         # time three makes the same incident feasible on time at its own node.
+        """Check that a preserve decision that commits nobody reconsiders the incident at a shift start."""
         scenario, graph = fixture([incident(location="C", deadline=5)],
                                   [responder("slow", "A"), responder("fast", "C")],
                                   edges=(("A", "C", 9),))
@@ -240,6 +250,7 @@ class LateAdmissionTests(unittest.TestCase):
         # The only responder comes on duty when a zero-duration Critical call
         # is released. Once it completes, the responder can take the earlier
         # late call at the same timestamp. Export must preserve this order.
+        """Check that same-time completion reopens a deferred optional dispatch."""
         calls = [incident("a-late", "C", deadline=1, treatment=0),
                  replace(incident("z-critical", "C", timestamp=2, deadline=2, treatment=0),
                          priority="Critical")]
@@ -256,6 +267,7 @@ class LateAdmissionTests(unittest.TestCase):
     def test_optional_multiskill_job_commits_the_whole_team(self):
         # Two responders are required. The faster member waits for the second
         # and both stay occupied through treatment, even after their shifts end.
+        """Check that optional multi-skill job commits the whole team."""
         aid = responder("aid", "A")
         rescue = replace(responder("rescue", "B"), capabilities=frozenset({"Rescue"}))
         scenario, graph = fixture([incident(location="C", deadline=2, treatment=5,
@@ -270,6 +282,7 @@ class LateAdmissionTests(unittest.TestCase):
     def test_empty_preserve_closes_pending_work_when_event_queue_drains(self):
         # Rechecking at the deadline still yields an empty action. It neither
         # reschedules itself nor repeatedly calls CP-SAT at that timestamp.
+        """Check that a preserve decision that commits nobody closes pending work when event queue drains."""
         scenario, graph = fixture([incident(deadline=2)])
         allocator = LateAdmissionAllocator("preserve")
         result = simulate_late_admission(scenario, graph, allocator)

@@ -38,6 +38,7 @@ class ReplayableReportingTests(unittest.TestCase):
         # then two singleton jobs take 2 each. Only one singleton departs overdue.
         # Aid incurs 3 off-duty seconds. Extra contributes 4 initially busy
         # on-duty seconds to utilization only, giving (21 + 4) / 45.
+        """Check the denominators for each priority, the busy and scheduled time totals, and the overdue subset."""
         scenario, graph = reporting_day()
         result = simulate_teams(scenario, graph, strict_deadlines=False)
         replay = validate_plan(scenario, make_plan(result), strict_deadlines=False, team_plan=True)
@@ -65,6 +66,7 @@ class ReplayableReportingTests(unittest.TestCase):
     def test_no_roster_and_empty_roster_have_distinct_workload_statistics(self):
         # Legacy work still contributes occupation. A supplied empty roster
         # schedules zero seconds; neither case has a defined utilization rate.
+        """An absent shift roster and a roster with nobody on duty produce different workload statistics."""
         scenario, graph = fixture([incident(location="A")])
         legacy = summarize(simulate_teams(scenario, graph))
         empty_scenario = replace(scenario, shifts=())
@@ -78,6 +80,7 @@ class ReplayableReportingTests(unittest.TestCase):
     def test_execution_and_replay_use_the_same_exact_float_boundary(self):
         # The reconstructed 0.1 + 0.2 is one ULP above 0.3. Both paths reject
         # the late arrival under the tighter deadline and accept exact equality.
+        """Check that execution and replay use the same exact float boundary."""
         departure = 0.1
         for deadline, accepted in ((0.3, False), (nextafter(0.3, inf), True)):
             with self.subTest(deadline=deadline):
@@ -94,6 +97,7 @@ class ReplayableReportingTests(unittest.TestCase):
     def test_written_report_labels_replayable_and_decision_metrics(self):
         # Export still cross-checks the core statistics. The text gives the
         # deadline and workload metrics their units and labels barriers as observations.
+        """Distinguish report metrics the validator can replay from metrics recorded during dispatch."""
         scenario, graph = reporting_day()
         result = simulate_teams(scenario, graph, strict_deadlines=False)
         with TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
@@ -109,6 +113,7 @@ class DecisionReportingTests(unittest.TestCase):
     def test_feasible_solo_can_be_selected_for_another_call(self):
         # A specialist team covers the Critical call, leaving the feasible
         # solo responder available for the distinct Security call.
+        """Check that feasible solo can be selected for another call."""
         solo = replace(responder("solo", "C"), capabilities=frozenset({"First aid", "Rescue", "Security"}))
         calls = [replace(team_call("critical"), priority="Critical"),
                  incident("security", "B", capability="Security")]
@@ -126,6 +131,7 @@ class DecisionReportingTests(unittest.TestCase):
     def test_only_late_solo_does_not_count_as_on_time_alternative(self):
         # The allow-late policy sees the slow solo, while still choosing the
         # on-time team. The solo counter and on-time solo counter must differ.
+        """A one-person option that arrives late cannot replace a timely team in the on-time diagnostics."""
         aid, rescue = specialists()
         solo = replace(responder("solo", "A"), capabilities=frozenset({"First aid", "Rescue"}))
         scenario, graph = fixture([team_call(deadline=5)],
@@ -139,6 +145,7 @@ class DecisionReportingTests(unittest.TestCase):
     def test_skipped_batches_record_busy_and_off_duty_without_routing(self):
         # The only responder is busy before shift end and off duty afterward.
         # Observing either skipped state must not invoke generation at all.
+        """Check that skipped batches record busy and off duty without routing."""
         scenario, graph = fixture([incident(location="A", deadline=3)],
                                   responders=[responder(busy=True, ready=5)])
         scenario = replace(scenario, shifts=(Shift("R", 0, 2),))
@@ -153,6 +160,7 @@ class DecisionReportingTests(unittest.TestCase):
 
     def test_observed_roster_route_and_deadline_barriers_stay_distinct(self):
         # All four calls expire, but each had a different barrier during checks.
+        """Check that observed shift roster route and deadline barriers stay distinct."""
         unscheduled = replace(responder("unscheduled", "C"), capabilities=frozenset({"Security"}))
         calls = [incident("absent", "A", deadline=1, capability="CPR"),
                  incident("unscheduled", "C", deadline=1, capability="Security"),
@@ -167,6 +175,7 @@ class DecisionReportingTests(unittest.TestCase):
     def test_feasible_conflict_and_unproven_solver_are_separate_evidence(self):
         # A proven Critical dispatch uses the only resource. With a zero budget,
         # the same eligible options exist but the solver selects nobody.
+        """Distinguish a known feasible competing team from a decision whose solver stopped without proof."""
         critical = replace(incident("critical", "A", treatment=5), priority="Critical")
         competing = incident("competing", "A", deadline=0)
         scenario, graph = fixture([critical, competing])
@@ -185,6 +194,7 @@ class DecisionReportingTests(unittest.TestCase):
     def test_summary_suppresses_history_without_changing_decisions_or_metrics(self):
         # Retention affects only reporting. Compare full commitments, operational
         # events and metrics from independently reset engines with the same budget.
+        """Check that summary suppresses history without changing decisions or metrics."""
         scenario, graph = reporting_day()
         light = CspTeamAllocator(deterministic_work_limit=1)
         full = CspTeamAllocator(deterministic_work_limit=1)

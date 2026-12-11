@@ -59,6 +59,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_disjoint_options_for_the_same_incident_cannot_both_be_selected(self):
         # The responder constraints alone would allow both singleton teams.
         # One incident can contribute only one coverage unit.
+        """Check that disjoint options for the same incident cannot both be selected."""
         graph, _, _ = network([("A", "D", 1, 0), ("B", "D", 2, 0)])
         snapshot = decision([incident(location="D")], [responder_view("a", "A", "First aid"),
                                                      responder_view("b", "B", "First aid")])
@@ -69,6 +70,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_critical_team_can_use_two_responders_instead_of_two_lower_priority_calls(self):
         # Serving the Critical team consumes both responders. Two High calls
         # would give higher raw coverage but must lose the Critical phase.
+        """The priority objective can dispatch a two-person Critical team ahead of two lower-priority calls."""
         graph, _, _ = network([("A", "D", 2, 0), ("B", "D", 2, 0),
                                ("A", "H1", 1, 0), ("B", "H2", 1, 0)])
         calls = [replace(incident("critical", "D", capability="First aid;Rescue"), priority="Critical"),
@@ -82,6 +84,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_slower_critical_team_leaves_solo_responder_free_for_high_call(self):
         # Choosing both Critical options would double-count the incident and
         # would reuse the solo responder if also sent to the High call.
+        """Check that slower critical team leaves solo responder free for high call."""
         snapshot, candidates = contested_decision()
         result = CspTeamAllocator().solve(snapshot, candidates)
         self.assertEqual(selection(result), {"critical": ("aid", "rescue"), "high": ("solo",)})
@@ -92,6 +95,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_three_members_count_one_incident_and_one_response_including_wait(self):
         # At time 10 the call has waited eight seconds. Full coverage takes five
         # more seconds, and all three members still contribute a single cost.
+        """Count a three-person team as one handled incident, and measure response through the final team arrival."""
         graph, _, _ = network([("A", "D", 1, 0), ("B", "D", 4, 0), ("C", "D", 5, 0)])
         call = incident(location="D", timestamp=2, deadline=30, treatment=100,
                         capability="First aid;Rescue;Security")
@@ -105,6 +109,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_current_objective_can_prefer_more_responders_for_a_tiny_gain(self):
         # Preserve the baseline objective as requested. It has no responder
         # or occupation cost, so a barely faster two-person team can win.
+        """Check that current objective can prefer more responders for a tiny gain."""
         graph, _, _ = network([("S", "D", 10.02, 0), ("A", "D", 9, 0), ("B", "D", 10.01, 0)])
         snapshot = decision([incident(location="D", capability="First aid;Rescue")],
                             [responder_view("solo", "S", "First aid", "Rescue"),
@@ -116,6 +121,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_allow_late_can_trade_critical_timeliness_for_more_total_coverage(self):
         # The Critical count is tied. High coverage wins before the on-time
         # phases. Strict mode excludes the late pair and keeps Critical on time.
+        """Allow-late can accept a Critical delay when the documented objective handles more incidents overall."""
         late, late_candidates = contested_decision(strict=False, deadline=15)
         strict, strict_candidates = contested_decision(deadline=15)
         allocator = CspTeamAllocator()
@@ -127,6 +133,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_allow_late_protects_critical_timeliness_when_coverage_is_tied(self):
         # Both decisions serve both calls. The faster total would make Critical
         # late, so the on-time Critical phase selects the slower total instead.
+        """Check that allow late protects critical timeliness when coverage is tied."""
         critical = replace(incident("critical", "C", deadline=5), priority="Critical")
         high = incident("high", "H", deadline=15)
         graph, _, _ = network([("A", "C", 4, 0), ("B", "C", 6, 0),
@@ -140,6 +147,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_seeded_small_batches_match_exhaustive_allocation_scores(self):
         # Check the whole lexicographic vector in both modes. Comparing scores
         # permits different selected IDs when the model has a genuine tie.
+        """Check that seeded small batches match exhaustive allocation scores."""
         rng = random.Random(20261206)
         skills = ("First aid", "Rescue", "Security")
         levels = ("Critical", "High", "Medium", "Low")
@@ -165,6 +173,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_singleton_teams_match_the_legacy_dispatcher_objectives(self):
         # Give both adapters the same single-responder options and compare
         # phase values, which are independent of equivalent tie choices.
+        """Check that one-person teams match the legacy dispatcher objectives."""
         graph, _, _ = network([("A", "C", 1, 0), ("B", "C", 2, 0),
                                ("A", "D", 2, 0), ("B", "D", 5, 0)])
         snapshot = decision([incident("one", "C"), incident("two", "D", deadline=3)],
@@ -183,6 +192,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_candidate_validation_rejects_bad_coverage_members_and_times(self):
         # Prepared choices must not carry forged skills, reused members,
         # inconsistent timestamps, an unknown responder, or a duplicate team.
+        """Reject a candidate with incomplete skill coverage, invalid team members, or inconsistent travel times."""
         snapshot, candidates = contested_decision()
         team = next(t for t in candidates if len(t.members) == 2)
         first, second = team.members
@@ -209,6 +219,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_rejects_ineligible_future_and_late_candidates(self):
         # Reusing a preview under a stricter or different snapshot must fail
         # rather than silently offering the stale team to the optimizer.
+        """Reject ineligible future and late candidates."""
         snapshot, candidates = contested_decision(strict=False, deadline=15)
         team = next(t for t in candidates if len(t.members) == 2)
         allocator = CspTeamAllocator()
@@ -225,6 +236,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_prepared_batch_can_be_resolved_without_validating_again(self):
         # The prepared object freezes the choices and is reusable for later
         # alternatives without invoking the candidate validator again.
+        """Check that already prepared batch can be resolved without validating again."""
         snapshot, candidates = contested_decision()
         allocator = CspTeamAllocator()
         prepared = allocator.prepare(snapshot, candidates)
@@ -239,6 +251,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_interrupted_phases_retain_incumbent_without_claiming_proof(self):
         # UNKNOWN cannot expose solution values. Preserve the proven earlier
         # coverage incumbent, report the interrupted phase and name skipped phases.
+        """A solver phase stopped by its budget returns its best feasible batch without claiming optimality."""
         snapshot, candidates = contested_decision(strict=False)
         allocator = CspTeamAllocator()
         proven = FakeSolver(allocator.cp, selected=False)
@@ -258,6 +271,7 @@ class TeamAllocationTests(unittest.TestCase):
     def test_feasible_incumbent_and_exhausted_budget_are_reported_separately(self):
         # FEASIBLE gives a usable yet unproven team. A zero budget offers no
         # incumbent, while an empty candidate set has no phases to optimize.
+        """Check that feasible incumbent and exhausted budget are reported separately."""
         snapshot, candidates = contested_decision()
         team = next(t for t in candidates if len(t.members) == 2)
         allocator = CspTeamAllocator()

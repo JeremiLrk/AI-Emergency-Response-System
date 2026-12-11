@@ -5,6 +5,7 @@ from experiments.allocation.generalization_reports import paired_aggregate, rate
 
 class RobustnessReportingTests(unittest.TestCase):
     def test_rates_keep_priority_denominators(self):
+        """Check that rates keep priority denominators."""
         row = dict(critical_on_time=2, critical_released=5, high_on_time=3, high_released=4,
                    medium_on_time=0, medium_released=0, low_on_time=1, low_released=4,
                    on_time=6, released=13)
@@ -12,6 +13,7 @@ class RobustnessReportingTests(unittest.TestCase):
                                          low_rate=25., total_rate=600/13))
 
     def test_overtime_counts_lower_as_win(self):
+        """In paired results, fewer overtime seconds count as a win."""
         rows = [dict(cohort="held-out", workload=1., reference="strict", overtime_seconds_base=60,
                      overtime_seconds_delta=delta) for delta in (-10, 0, 20)]
         from experiments.allocation.generalization_reports import METRICS

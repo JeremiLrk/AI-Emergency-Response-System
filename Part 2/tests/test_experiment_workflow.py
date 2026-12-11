@@ -32,6 +32,7 @@ def record(responses, on_time, occupied, scheduled, *, policy="preserve"):
 
 class WorkflowTests(unittest.TestCase):
     def test_comparison_exports_complete_csv_set_from_records(self):
+        """Build the expected comparison CSVs from recorded evaluation rows."""
         names = (*FIXED, "learned_s57")
         records = [dict(record([1], [True], 2, 4, policy=name), scenario="Scenario97", day_index=0,
                         input_signature="checked", optional_decisions=[]) for name in names]
@@ -45,6 +46,7 @@ class WorkflowTests(unittest.TestCase):
             self.assertTrue((output / "evaluation.json").is_file())
 
     def test_pooled_metrics_and_utilization_use_original_denominators(self):
+        """Check that pooled metrics and utilization use original denominators."""
         rows = [record([100], [False], 5, 10), record([1] * 19, [True] * 19, 9, 90)]
         summary = summarize_records(rows)
         self.assertEqual(summary["p90_response_seconds"], 1)
@@ -57,6 +59,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertIsNone(summary["action_accept"])
 
     def test_pairing_uses_seed_day_and_scale(self):
+        """Check that pairing uses seed day and scale."""
         rows = []
         for seed, scale, times in ((42, 1, 2), (101, 1, 0), (42, 1.25, 1)):
             for policy in (*FIXED, "learned"):
@@ -72,6 +75,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual((outcomes["improved"], outcomes["matched"], outcomes["worsened"]), (1, 0, 1))
 
     def test_reproduction_path_never_uses_historical_model(self):
+        """A training reproduction uses its own model path, leaving the historical model available."""
         with TemporaryDirectory() as work:
             self.assertEqual(fit_path(SEED_FITS[0], Path(work)),
                              Path(work) / "models" / SEED_FITS[0].run)
@@ -79,6 +83,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_historical_reports_include_all_completed_experiments(self):
         # The archive checks both the saved CSVs and their supporting file fingerprints.
+        """Each completed experiment has a report in the historical manifest."""
         for number in range(1, 8):
             with self.subTest(number=number):
                 self.assertTrue(historical_report(number).is_file())
@@ -86,6 +91,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_checkout_lock_releases_after_failure(self):
         # A concurrent launcher cannot enter, and the next run can acquire the lock.
+        """Check that checkout lock releases after failure."""
         with TemporaryDirectory() as work, patch("experiments.late_admission.launcher.OUTPUT", Path(work)):
             with checkout_lock():
                 with self.assertRaises(RuntimeError), checkout_lock():
@@ -94,6 +100,7 @@ class WorkflowTests(unittest.TestCase):
                 self.assertTrue((Path(work) / ".workflow.lock").exists())
 
     def test_round_zero_reuses_preserve_without_invoking_simulator(self):
+        """The round-zero checkpoint can reuse the recorded preserve assessment without running the simulator."""
         spec = DaySpec(Path("Scenario1"), 137, "validation", 0, 1.0, "input-hash")
         model = dict(best_round=0, weights=[0.0] * 61, optional_work_limit=.03)
         source = {"signature": "anchor", "runtime": {"simulation_seconds": 1.0}, "wall_seconds": 2.0}

@@ -28,6 +28,7 @@ class Once(CspTeamAllocator):
 
 class DeferralTests(unittest.TestCase):
     def test_explicit_reconsideration_runs_without_release_or_completion(self):
+        """Check that explicit reconsideration runs without release or completion."""
         call = replace(incident(deadline=1000), priority="Medium")
         s, graph = fixture([call])
         allocator = Once(WAIT)
@@ -50,6 +51,7 @@ class DeferralTests(unittest.TestCase):
                                           deterministic_work_limit=1)
 
     def test_real_deferral_records_once_and_preserves_input(self):
+        """A real deferral is logged once and keeps the original incident data."""
         s, graph, allocator = self.scenario()
         result = simulate_deferrals(s, graph, allocator, reporting="summary")
         self.assertEqual(allocator.deferrals, {"flexible": 10})
@@ -60,6 +62,7 @@ class DeferralTests(unittest.TestCase):
         self.assertTrue(validate_plan(s, make_plan(result), team_plan=True).valid)
 
     def test_no_deferral_of_urgent_or_small_slack(self):
+        """Do not intentionally delay urgent calls or calls with too little time left to reach them."""
         for priority, deadline in (("High", 1000), ("Critical", 1000), ("Medium", 500)):
             with self.subTest(priority=priority, deadline=deadline):
                 s, graph, allocator = self.scenario(priority, deadline)
@@ -68,6 +71,7 @@ class DeferralTests(unittest.TestCase):
                 self.assertEqual(result.assignments[1].departure_time, 10)
 
     def test_reward_buffer_and_terminal_feedback(self):
+        """Rewards accumulate between choices, and the final update includes the remaining reward."""
         q = AllocationQ(shared=True)
         episode = Episode(q, None, training=True, epsilon=0., rng=Random(31), variant="preservation")
         zero = (0.,)*10
