@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from emergency_response import cli_menu
-from experiments.allocation.menu import existing_day, saved, select
+from experiments.allocation.menu import existing_day, generate_day, saved, select
 from experiments.allocation.saved_results import allocation_summary, comparison_rows, strict_differences
 
 
@@ -35,6 +35,53 @@ class SubmissionMenuTests(unittest.TestCase):
                   redirect_stdout(StringIO()) as output):
                 self.assertEqual(existing_day(), seed / "Scenario16")
             self.assertNotIn("Scenario20", output.getvalue())
+
+    def test_generated_standalone_day_can_be_browsed(self):
+        """Generate a validation day and load its actual directory without a batch prompt."""
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            with (patch.object(cli_menu, "PART2_GENERATED", root),
+                  patch("builtins.input", side_effect=["2", "7777", "3", "0.75", "1", "validation", "1"]),
+                  redirect_stdout(StringIO())):
+                generated = generate_day()
+                loaded = existing_day()
+            self.assertEqual(loaded, generated)
+            self.assertTrue((loaded / "incidents.csv").is_file())
+
+    def test_standalone_days_can_be_browsed_beyond_first_page(self):
+        """Show later standalone days even when more than 15 share the same split."""
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            for index in range(16):
+                day = root / "Interactive" / f"seed-7777-training-day{index:02d}"
+                day.mkdir(parents=True)
+                for name in ("incidents.csv", "shifts.csv"):
+                    (day / name).touch()
+            with (patch.object(cli_menu, "PART2_GENERATED", root),
+                  patch("builtins.input", side_effect=["1", "training", "n", "1"]),
+                  redirect_stdout(StringIO())):
+                self.assertEqual(existing_day(), root / "Interactive/seed-7777-training-day15")
+
+    def test_split_filter_uses_manifest_and_rejects_nonmatching_batch_day(self):
+        """A batch named training may contain validation days listed only in its manifest."""
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            batch = root / "Study/seed-137-training"
+            for index in (1, 2, 3):
+                scenario = batch / f"Scenario{index}"
+                scenario.mkdir(parents=True)
+                for name in ("incidents.csv", "shifts.csv"):
+                    (scenario / name).touch()
+            (batch / "splits.csv").write_text(
+                "scenario,split\nScenario1,training\nScenario2,validation\nScenario3,validation\n",
+                encoding="utf-8")
+            with (patch.object(cli_menu, "PART2_GENERATED", root),
+                  patch("builtins.input", side_effect=["1", "validation", "1", "1", "validation", "1", "3"]),
+                  redirect_stdout(StringIO()) as output):
+                self.assertEqual(existing_day(), batch / "Scenario3")
+            self.assertIn("2 matching days", output.getvalue())
+            self.assertIn("Scenario1 is absent or does not match", output.getvalue())
+            self.assertIn("Generator split validation, day index 1", output.getvalue())
 
     def test_report_values_and_relative_differences(self):
         """Check saved CSV rows against all four absolute comparison rows in the submitted report."""

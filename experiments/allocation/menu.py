@@ -55,26 +55,41 @@ def type_path():
     return path
 
 
-def describe(path):
+SPLITS = ("training", "validation", "evaluation")
+
+
+def named_split(path):
+    """Infer the split from the path when no manifest entry is available."""
+    return next((name for name in SPLITS if re.search(rf"\b{name}\b", path.as_posix())), None)
+
+
+def describe(path, split=None):
+    """Label an existing day or batch with its available generator information."""
     demand = re.search(r"load-([\d.]+)", path.as_posix())
     seed = re.search(r"seed-?(-?\d+)", path.as_posix())
-    split = next((name for name in ("training", "validation", "evaluation")
-                  if re.search(rf"\b{name}\b", path.as_posix())), None)
-    if not seed:
-        return path.as_posix()
-    return f"{path.as_posix()} · seed {seed[1]} · {split or 'see cohort manifest'} · demand {demand[1] if demand else 'see cohort manifest'}"
+    labels = [path.as_posix()]
+    if seed:
+        labels.append(f"seed {seed[1]}")
+    if split:
+        labels.append(split)
+    if demand:
+        labels.append(f"demand {demand[1]}")
+    return " · ".join(labels)
 
 
-def batch_day(path, index):
-    print(f"Loading {path.name} from {describe(path.parent)}")
-    manifest = path.parent / "splits.csv"
+def split_entries(directory):
+    """Read each scenario's split and zero-based index within that split."""
+    manifest = directory / "splits.csv"
+    entries = {}
+    counts = dict.fromkeys(SPLITS, 0)
     if manifest.is_file():
-        rows = read_rows(manifest)
-        split = next((row["split"] for row in rows if row["scenario"] == path.name), None)
-        if split:
-            day = sum(row["split"] == split for row in rows[:index - 1])
-            print(f"Generator split {split}, day index {day} (zero-based)")
-    return path
+        for row in read_rows(manifest):
+            split = row.get("split", "").strip().lower()
+            name = row.get("scenario", "").strip()
+            if name and split in counts:
+                entries[name] = (split, counts[split])
+                counts[split] += 1
+    return entries
 
 
 def existing_day():
@@ -102,27 +117,67 @@ def existing_day():
     if choice == "p":
         return type_path()
     candidates = options[paths[int(choice) - 1]]
+    manifests = {parent: split_entries(root / parent) for parent in {path.parent for path in candidates}}
+    recorded = {path: manifests[path.parent].get(path.name) for path in candidates}
+    splits = {path: recorded[path][0] if recorded[path] else named_split(path) for path in candidates}
     while True:
         term = input("Filter by seed, split, or demand (blank for all): ").strip().lower()
-        matches = [path for path in candidates if term in describe(path).lower()]
-        batches = sorted({path.parent for path in matches if path.parent != Path(".")})
-        if batches:
-            choice = select("Choose a scenario batch",
-                            {str(i): describe(path) for i, path in enumerate(batches, 1)})
-            batch = batches[int(choice) - 1]
-            index = cli_menu._number("Scenario number in this batch (Scenario1 = 1)", 1, int, minimum=1)
-            path = root / batch / f"Scenario{index}"
-            if scenario_path(path):
-                return batch_day(path, index)
-            print(f"Scenario{index} was not generated in that batch.")
-        elif 0 < len(matches) <= 15:
-            choice = select("Choose a generated day",
-                            {str(i): describe(path) for i, path in enumerate(matches, 1)})
-            return root / matches[int(choice) - 1]
+        if term in SPLITS:
+            matches = [path for path in candidates if splits[path] == term]
         else:
-            print(f"{len(matches)} days match. Enter a more specific filter or enter a path directly.")
-            if select("Find a day", {"1": "Change filter", "2": "Enter a scenario directory"}, default="1") == "2":
-                return type_path()
+            matches = [path for path in candidates if term in describe(path, splits[path]).lower()]
+        batches = {}
+        standalone = []
+        for path in matches:
+            if path.parent != Path(".") and re.fullmatch(r"Scenario[1-9]\d*", path.name):
+                batches.setdefault(path.parent, set()).add(path)
+            else:
+                standalone.append(path)
+        if matches:
+            path = choose_day_or_batch(batches, standalone, splits)
+            if path is None:
+                continue
+            if path in batches:
+                index = cli_menu._number("Scenario number in this batch (Scenario1 = 1)", 1, int, minimum=1)
+                day = path / f"Scenario{index}"
+                if day not in batches[path]:
+                    print(f"{day.name} is absent or does not match the filter.")
+                    continue
+                path = day
+            print(f"Loading {describe(path, splits[path])}")
+            if recorded[path]:
+                print(f"Generator split {recorded[path][0]}, day index {recorded[path][1]} (zero-based)")
+            return root / path
+        print(f"{len(matches)} days match. Enter a more specific filter or enter a path directly.")
+        if select("Find a day", {"1": "Change filter", "2": "Enter a scenario directory"}, default="1") == "2":
+            return type_path()
+
+
+def choose_day_or_batch(batches, standalone, splits):
+    """Offer matching batches and pages of standalone days."""
+    page_size = 15
+    start = 0
+    while True:
+        entries = [*sorted(batches), *standalone[start:start + page_size]]
+        labels = {}
+        for i, path in enumerate(entries, 1):
+            label = (f"{describe(path)} ({len(batches[path])} matching days)" if path in batches
+                     else describe(path, splits[path]))
+            labels[str(i)] = label
+        if start:
+            labels["b"] = "Previous standalone days"
+        if start + page_size < len(standalone):
+            labels["n"] = "More standalone days"
+        labels["f"] = "Change filter"
+        choice = select("Choose a generated day or batch", labels)
+        if choice == "n":
+            start += page_size
+        elif choice == "b":
+            start -= page_size
+        elif choice == "f":
+            return None
+        else:
+            return entries[int(choice) - 1]
 
 
 def generate_day():
